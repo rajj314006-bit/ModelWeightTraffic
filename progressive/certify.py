@@ -55,7 +55,7 @@ def inputs():
         return h, head, tg["logits"][idx].argmax(1)
 
 
-def margins(features, packets, classes=4):
+def block_margins(features, packets, classes=4):
     """Exact lower and upper dot-product bounds over compatible block values.
 
     Enforce the known maximum of each block. The best/worst point may need
@@ -86,9 +86,14 @@ def margins(features, packets, classes=4):
         # The sentinel is strictly larger than any 2*|BF16|^2 in integer units.
         penalty = np.where(possible, fixed - minimum, 1 << 524).min(2)
         gap = np.where(possible, maximum - fixed, 1 << 524).min(2)
-        lows.append((minimum.sum(2) + penalty).sum(1))
-        highs.append((maximum.sum(2) - gap).sum(1))
+        lows.append(minimum.sum(2) + penalty)
+        highs.append(maximum.sum(2) - gap)
     return np.stack(lows), np.stack(highs)
+
+
+def margins(features, packets, classes=4):
+    lower, upper = block_margins(features, packets, classes)
+    return lower.sum(2), upper.sum(2)
 
 
 def decisions(lows, highs):

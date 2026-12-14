@@ -2,7 +2,7 @@
   "test": {
     "count": 112,
     "criterion": "8-bit readout with strict unique winner for every compatible completion",
-    "method_sha256": "d9defaf0aa8b3ba4da20bd88304d70f6606dc4c191336e934c005237b5a40a5c",
+    "method_sha256": "25481e1ab802df06fbfb0350e38bb7d6cab1711319258934adbe0bc80a7c5ff7",
     "suite": "SmolLM3 held-out routing with fixed complete hidden states",
     "total": 192
   },

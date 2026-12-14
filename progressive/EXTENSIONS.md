@@ -34,3 +34,16 @@ as early only if the worker returned before **both** the sender's final
 write and the receiving loop's final stage timestamp. Report every trial.
 Elapsed time varies under shared CPU load. Speeds refer to application
 bytes, without TCP or TLS overhead.
+
+## Can a single public order avoid client-specific requests?
+
+Added after the adaptive and ordered batch results. A private query could
+influence which block indices are requested, making the order itself
+sensitive. Derive one fixed order using the disjoint 128 reference vectors.
+Run the same adaptive rule on those public inputs. Append any unrequested
+blocks in ascending order. Apply that order unchanged to the 192 tests.
+Charge 128 bytes for the permutation when sending refinements, and no
+request indices. Also compare with a sequential broadcast costing no
+permutation. Neither broadcast needs a query-dependent request. For a
+continuous broadcast the byte count is a decision position. The sender
+can finish sending every byte regardless of the local result.
