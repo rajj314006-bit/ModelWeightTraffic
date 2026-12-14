@@ -139,7 +139,7 @@ def rates(y, estimates, indices):
     return rows
 
 
-def score(records, budget):
+def score(records, budget, extract=fields):
     seen = [r for r in records if r["model"] in SIZES]
     new = [r for r in records if r["model"] not in SIZES]
     groups = np.asarray([r["model"] for r in seen])
@@ -147,7 +147,7 @@ def score(records, budget):
     grid = np.searchsorted(np.unique(steps), steps)
     if len(set(zip(groups, steps, strict=True))) != 96 or len(seen) != 96 or len(set(steps)) != 24:
         raise ValueError("Expected the complete fixed panel")
-    x, meta = map(np.asarray, zip(*(fields(r, budget) for r in seen), strict=True))
+    x, meta = map(np.asarray, zip(*(extract(r, budget) for r in seen), strict=True))
     y = np.array([measure(r) for r in seen])
     results = {}
     for split in ("cross", "within"):
@@ -178,7 +178,7 @@ def score(records, budget):
             "forecasts": {name: values.tolist() for name, values in out.items()},
         }
     if new:
-        z, newmeta = map(np.asarray, zip(*(fields(r, budget) for r in new), strict=True))
+        z, newmeta = map(np.asarray, zip(*(extract(r, budget) for r in new), strict=True))
         estimates = predict(x, y, meta, z, newmeta)
         results["external"] = {
             r["model"]: dict(
