@@ -2,7 +2,8 @@
 
 A user can identify **candidates** early, estimate a limited property of
 related releases, or run an approximate model if the publisher cooperates.
-Those are three different capabilities. None is a general safety classifier.
+A fourth approach uses ordinary HTTP ranges for exact tests with a fixed
+set of inputs. None is a general safety classifier.
 
 [Offline interactive replay](../reports/download-lab.html) ·
 [Site-independent local checker](../docs/DOWNLOADS.md) ·
@@ -165,6 +166,17 @@ The [primary 3B test](PLAN.md) and [Theta comparison](THETA-PLAN.md)
 are separate runs. The numbers above describe the smaller releases only. See the plan
 for the primary targets.
 
+## D · Exact results without a custom model format
+
+A downloader can ask an ordinary server for selected byte ranges. With
+trusted range digests and a public test set, [four live Pythia downloads](RANGES.md)
+reproduced all 2,744 full-vocabulary next-token decisions per model after
+70.04% to 84.42% of each file. Each model also reproduced its four-way
+routing scores after 24.35% to 60.65%. All four always chose A on the
+routing task, so task accuracy was just 25%. The experiment establishes
+which weights were needed for fixed computations. It leaves questions
+about speed, free-form generation and arbitrary files open.
+
 ## A restricted proof and a general limit
 
 When hidden vectors are already exactly known, [integer projection bounds](certify.py)
@@ -207,6 +219,7 @@ python -m progressive.guard_trials
 python -m progressive.forecast
 python -m progressive.analysis
 python -m progressive.stages
+python -m progressive.dependencies
 python -m progressive.certify
 python -m unittest discover -s tests -p "test_progressive.py"
 ```

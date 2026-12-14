@@ -2,11 +2,12 @@
 
 **How much can you learn about an AI model before its download finishes?**
 
-This project tests three ways to answer that question. A local checker
+This project tests four ways to answer that question. A local checker
 recognizes weight files across sites. A neural predictor estimates a narrow
 language metric from the beginning of an ordinary file. A cooperating publisher
 can send a rough version of every layer first so the recipient can run it.
-Each provides a different kind of evidence.
+A client can also request selected parts of an ordinary file to run an
+[exact, fixed test](progressive/RANGES.md) before fetching the remaining weights.
 
 [Interactive evidence](reports/download-lab.html) ·
 [Download checker and Windows guide](docs/DOWNLOADS.md) ·
@@ -43,6 +44,7 @@ or block downloads. Unknown models remain available.
 | --- | --- | --- |
 | Can a client recognize a file before completion? | [Three live public transfers](progressive/evidence/downloads.json) from GitHub and Hugging Face produced candidates after 32,792 to 41,264 bytes. | A changed last bit still produced the same candidate. Only the complete hash detected the difference. |
 | Can an ordinary prefix predict behavior? | On 96 related Pythia checkpoints a small neural model estimated language loss with [0.190 bits/byte mean absolute error](progressive/README.md) versus 0.555 for a training mean. | A simpler linear model did better on the late-only comparison. There are only four training trajectories. |
+| Can I run an exact test on an ordinary file? | On four Pythia releases, [selected HTTP ranges](progressive/RANGES.md) reproduced all 10,976 next-token choices after 70–84% of each file. | Known layout, trusted range digests and fixed input texts. The separate four-choice test always returned A. |
 | Can any early decisions be proved? | Given complete hidden states, [112 of 192](progressive/evidence/projection.json) four-choice decisions were certain using 8,448 of 16,384 raw readout bytes. | This bound covers the final projection alone. A whole-model preview has different hidden states. |
 
 A [privacy experiment](progressive/PRIVACY.md) tested one delivery order for

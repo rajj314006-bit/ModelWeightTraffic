@@ -74,5 +74,6 @@ test-downloads:
 	$(PYTHON) -m unittest discover -s tests -p test_review.py
 	$(PYTHON) -m unittest discover -s tests -p test_progressive.py
 	$(PYTHON) -m unittest discover -s tests -p test_refinement.py
+	$(PYTHON) -m unittest discover -s tests -p test_dependencies.py
 	$(PYTHON) -m progressive.audit
 	$(PYTHON) -m progressive.explorer --check

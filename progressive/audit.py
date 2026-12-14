@@ -12,7 +12,7 @@ import json
 
 from traffic_weights.artifacts import Catalog
 
-from . import analysis, broadcast, certify, forecast, refine, stages, theta
+from . import analysis, broadcast, certify, dependencies, forecast, refine, stages, theta
 from .estimate import EVIDENCE, read_records
 from .ranges import key
 from .stages import file
@@ -119,6 +119,9 @@ def main():
     records = panel()
     print("PASS", len(records), "checkpoint records, prefix ranges, fold forecasts and metrics")
     controls(records)
+    ranges = dependencies.summary()
+    check(all(t["direct_choices"] == 192 for t in ranges.values()), "Full projection differs")
+    print("PASS", len(ranges), "exact range schedules, controls and independent loads")
     projections()
     previews()
     if (EVIDENCE / "theta.jsonl").is_file():
