@@ -1,5 +1,7 @@
 # What the experiment can establish
 
+The [download proofs and counterexample](progressive/WIRE.md) cover a separate question about receiving model files. This page covers model formation from events.
+
 We use **formation** to mean that a declared computation at a receiver
 reaches a specified inference state at an observation boundary. A
 **behavior** is a measurable output under stated inputs, modes and decoding

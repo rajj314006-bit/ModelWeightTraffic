@@ -3,9 +3,10 @@ PYTHON ?= python
 export OPENBLAS_NUM_THREADS := 1
 export TORCHINDUCTOR_COMPILE_THREADS := 1
 
-.PHONY: help build wheel demo compile native exact proofs test test-all check verify web check-web report replay research
+.PHONY: downloads test-downloads help build wheel demo compile native exact proofs test test-all check verify web check-web report replay research
 
 help:
+	@echo 'Downloads:   make downloads | test-downloads'
 	@echo 'Core:        make build | demo | exact | proofs | test | check | verify'
 	@echo 'Packaging:   make wheel        (pip and a setuptools build environment)'
 	@echo 'Compiler:    make compile | native  (see REPRODUCE.md for dependencies)'
@@ -62,3 +63,15 @@ replay:
 
 research:
 	$(PYTHON) reproduce.py --out rerun --compile --whole
+
+downloads:
+	$(PYTHON) -m traffic_weights.guard check data/replay/base_128.safetensors --require-match
+	$(PYTHON) -m progressive.guard_trials
+	$(PYTHON) -m progressive.forecast
+
+test-downloads:
+	$(PYTHON) -m unittest discover -s tests -p test_artifacts.py
+	$(PYTHON) -m unittest discover -s tests -p test_review.py
+	$(PYTHON) -m unittest discover -s tests -p test_progressive.py
+	$(PYTHON) -m progressive.stages
+	$(PYTHON) -m progressive.certify

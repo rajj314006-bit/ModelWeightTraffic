@@ -1,0 +1,21 @@
+{
+  "case": "pythia-160m-143000",
+  "split": "different sizes and disjoint step indices",
+  "input": "HTTPS 206",
+  "fit_checkpoints": 36,
+  "bytes": 410168,
+  "pct_file": 0.06316995018123335,
+  "metrics": [
+    "bits_per_byte",
+    "top1_pct"
+  ],
+  "prediction": [
+    1.34435511993081,
+    13.145153080291792
+  ],
+  "observed": [
+    1.5349032238892113,
+    13.666180758017493
+  ],
+  "scope": "Aggregate synthetic probe scores only. No file verification or safety verdict."
+}

@@ -1,0 +1,695 @@
+[
+  {
+    "case": "pythia-14m-0",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "9386c469694b3fe72f7279463408718e8771decbda9a818eef6eb58c3268ec2d",
+    "seconds": 0.2573563500009186
+  },
+  {
+    "case": "pythia-14m-4",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "775d6214c92cda6fea90ff11ddcf3078e20ef1b961fe51773890fe1413b3b7ed",
+    "seconds": 0.23570075499810628
+  },
+  {
+    "case": "pythia-14m-16",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "42a7cf2eefdbd9fe8855e93e2c2aadb2d80c2f66f6dd89511d3fcdaea2c5138a",
+    "seconds": 1.787597968999762
+  },
+  {
+    "case": "pythia-14m-32",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "06ff4288b1c895cfe3561055004aebe49b74d3bb230f657bf013eb2ceec2ba9e",
+    "seconds": 0.5683688850003819
+  },
+  {
+    "case": "pythia-14m-64",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "080132988cdfc28e238e76b1369770d014479b8204b2099ab1c1a442e0b40f7d",
+    "seconds": 0.21180659400124568
+  },
+  {
+    "case": "pythia-14m-128",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "c46bf874b012dfc3be6824aa0cab936f837f7fa17ffca0cbe989a2a5ac31f87c",
+    "seconds": 0.5915161199991417
+  },
+  {
+    "case": "pythia-14m-256",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "1d6074a666fe24e025b8459300906885cbbf677ba533379cf4ab9551e356c0f5",
+    "seconds": 0.39641403700079536
+  },
+  {
+    "case": "pythia-14m-512",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "c782bd0ef5cf69fd30a510ddd2c0c81a18af1a0f57735ef3a83ba8fd3a3ac7eb",
+    "seconds": 0.4970232239975303
+  },
+  {
+    "case": "pythia-14m-1000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "fcb6a7fd08c2a7baed59cfac66f724d50a3c66d50633c3ef390cbc0b686e9d27",
+    "seconds": 0.21083371200074907
+  },
+  {
+    "case": "pythia-14m-2000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "297da2bd27259588cfa0ac747ae0a293ecf39b545fd4b8b73cdb66b223774195",
+    "seconds": 0.3244143520023499
+  },
+  {
+    "case": "pythia-14m-3000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "101034e0b12e9ca2df3e0f307e9e63d02edc5abd49ce613a9938fb090572f105",
+    "seconds": 0.20786341999701108
+  },
+  {
+    "case": "pythia-14m-4000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "5ea92ca6b930053652b35fc8436aff6aa21b7c01b8edf06a893d3da8fe3554a9",
+    "seconds": 0.6167780790019606
+  },
+  {
+    "case": "pythia-14m-8000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "3617bbf10b23c49339bb1418693a2f128febe2caf8132808e26acf557c858184",
+    "seconds": 0.5011186209994776
+  },
+  {
+    "case": "pythia-14m-12000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "7b9ef8eefb1f16c02a80fc87b56bb92f4d684b3f403947221a42b2e4f1a2c6ce",
+    "seconds": 0.40818569799739635
+  },
+  {
+    "case": "pythia-14m-16000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "a12ffc3ad02914807fb20f6b336523361e0cffd1410cb524124d5c02f7a035e7",
+    "seconds": 0.37459771700014244
+  },
+  {
+    "case": "pythia-14m-24000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "fd54595be476b1ef04ce3f5148699b23ef965a52b096f440188af21f1303b851",
+    "seconds": 0.38252030100193224
+  },
+  {
+    "case": "pythia-14m-32000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "5a01eb49c78e7371e6d84f04fb07e452555904e4fc420a0d4b5ea853dde7dc48",
+    "seconds": 0.4512965110006917
+  },
+  {
+    "case": "pythia-14m-48000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "d3bc587fa3cea9fc0c6a5eb2d25e056fd3e6d8308e2628f72e0b2b544e630d36",
+    "seconds": 0.24726668299990706
+  },
+  {
+    "case": "pythia-14m-64000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "c49e946fd48ac8efcfba674bfce4470ecf69e48c2cff24b3c57d4ca340c2b041",
+    "seconds": 0.38133672699768795
+  },
+  {
+    "case": "pythia-14m-80000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "8c6ad0cb61cab6a3ca0a4b478c429e074e7e9a8960cb172cb552f805bea2e241",
+    "seconds": 0.6641937370004598
+  },
+  {
+    "case": "pythia-14m-96000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "bf05b44ddab153edcf914507ec1bfac5c081bf98e482c3f8e949e9fb8d94c3d4",
+    "seconds": 0.32036790299753193
+  },
+  {
+    "case": "pythia-14m-112000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "0beb218d00e01f03c76f9e2422a5316e82ee6f210056463ded0ee889cc1012d9",
+    "seconds": 0.17570862000138732
+  },
+  {
+    "case": "pythia-14m-128000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "e94c33bc744c5a0775c3acbf51630d76eb54f0f8cdc317f1c1be8611bfb8d8ec",
+    "seconds": 0.4501665139978286
+  },
+  {
+    "case": "pythia-14m-143000",
+    "mode": "HTTPS-206",
+    "bytes": 41264,
+    "sha256": "6b1abb02bec8486e9b52863a292e68fff6b749122175d860b131f5fb973b7ebe",
+    "seconds": 0.16823845999897458
+  },
+  {
+    "case": "pythia-31m-0",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "53fa9cd6bc9e85aa586387f3acfd47dc6c48969d34a9fda3380da02346a0af12",
+    "seconds": 0.3987392449998879
+  },
+  {
+    "case": "pythia-31m-4",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "7c7f1178e01b0748d61608f6b7e56e9e95bb886f6aab3a431bcb2532a30354c7",
+    "seconds": 0.27156504999948083
+  },
+  {
+    "case": "pythia-31m-16",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "d66f371f7c46aa88e579ca253c877424c73d17a970eddb500b053e0a961033c5",
+    "seconds": 0.3204852769995341
+  },
+  {
+    "case": "pythia-31m-32",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "8438fc029a28cc41745cd6d5bf7c07778925cc205ef2217aba1b1be14853faa8",
+    "seconds": 0.18323906799923861
+  },
+  {
+    "case": "pythia-31m-64",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "84f1da600fb007f64c0310af0b2de120f3f8b53c5027e8805232ba6fd1a4baf3",
+    "seconds": 0.35764879700218444
+  },
+  {
+    "case": "pythia-31m-128",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "e16ec29cb090b071fd9d078678d30c172c9ffa88e8d54f809b91ab8c1cab2a5e",
+    "seconds": 0.3077240350030479
+  },
+  {
+    "case": "pythia-31m-256",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "4d2c4ab585cfde8b7c73f6b41d93afdb766ee40d1e95cea30a4b5b4fe48e5560",
+    "seconds": 0.28815061199929914
+  },
+  {
+    "case": "pythia-31m-512",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "a064292da7d85a821ccc80e3d330d362c38f869a97be8de9a8a9c69fd1f7a7ef",
+    "seconds": 0.3827227309993759
+  },
+  {
+    "case": "pythia-31m-1000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "e4cb10f159c91120322191d87b377222b6cc71a1861c96c1adf79a58e129055e",
+    "seconds": 0.2598603070000536
+  },
+  {
+    "case": "pythia-31m-2000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "d1a7acfa6654aca2bd2c1df1d445ad48686128d781bb1d06efa173548e36b697",
+    "seconds": 0.20405522999863024
+  },
+  {
+    "case": "pythia-31m-3000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "bad4c2f388691596ed1ba00b4f176068110fa5daadd3d5cf3092bd8a3d0691c6",
+    "seconds": 0.35613549199842964
+  },
+  {
+    "case": "pythia-31m-4000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "5e205dc14fc54b5ad3064cc3b40e0531b020e8c403644e33e55a94bbf9a4a12d",
+    "seconds": 0.26127592099874164
+  },
+  {
+    "case": "pythia-31m-8000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "31959a6d2d7017fcc7ea62bc81ba3825f13b4171e3926411191e7a5c9a5fc522",
+    "seconds": 0.24112644800334238
+  },
+  {
+    "case": "pythia-31m-12000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "2a65c47b0c5aece106469a2b7a63efee04853a02b349c06a1e75f92eea635a10",
+    "seconds": 0.50288472900138
+  },
+  {
+    "case": "pythia-31m-16000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "fc1720859e8c353a31a4ae8018a4f004970258b9a1c133a584d69bb1c5b4de04",
+    "seconds": 0.394314231001772
+  },
+  {
+    "case": "pythia-31m-24000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "16f6ebdf859f24737db3a8a1a5117fa9dfe33aa748be4ca1c4c7e3ca26bc1b65",
+    "seconds": 0.2907812119992741
+  },
+  {
+    "case": "pythia-31m-32000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "a68e5a7412f78c7a41ae2cc21bcc550bb81e8030d64a5a4053f57de4e14349b1",
+    "seconds": 0.39605229399967357
+  },
+  {
+    "case": "pythia-31m-48000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "551d8c9c45e71a09dfe9cc4ee4d69a4e4231ce08b2e1419b8cdea1605cbbe5bd",
+    "seconds": 0.31234572299945285
+  },
+  {
+    "case": "pythia-31m-64000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "5c9f7de4295077b8629357efcd03933cd05639c36803b3dba588ec546156bef1",
+    "seconds": 0.18295568300163723
+  },
+  {
+    "case": "pythia-31m-80000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "aedcb7b47b3ff4100d9c72311f38be22811bec143ccc7e353c7cb91455176c7f",
+    "seconds": 0.2100427609984763
+  },
+  {
+    "case": "pythia-31m-96000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "903ea3c6810ed13c67f5876d73f2e0c8ced0959867d7e7028dcdac5ab15a4101",
+    "seconds": 0.6595166250008333
+  },
+  {
+    "case": "pythia-31m-112000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "06a84775018b3c3e8564e4107a051635bf1ee92bbaf7de64b5f86c525101388d",
+    "seconds": 0.4798199510005361
+  },
+  {
+    "case": "pythia-31m-128000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "b40ccf288388903f2d0a1ef7250282990729a8844c58f40967df99b0a6633003",
+    "seconds": 0.20125014500081306
+  },
+  {
+    "case": "pythia-31m-143000",
+    "mode": "HTTPS-206",
+    "bytes": 74056,
+    "sha256": "7a7711ebf8b64f0d9c31bd9148c061df69cea7d27d9af2092bcab4df95b1186e",
+    "seconds": 0.15189823499895283
+  },
+  {
+    "case": "pythia-70m-0",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "fed71eb7a8751ff8d8626ddfcaa444a498b48404ad791ee18045dc928faeca84",
+    "seconds": 0.2423710939983721
+  },
+  {
+    "case": "pythia-70m-4",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "0c038d59917ef9382ee51fe89fb2120fc391b5604753a62891b556b6d3f5d0b9",
+    "seconds": 0.21438206499806256
+  },
+  {
+    "case": "pythia-70m-16",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "3d0d751e4374bd98941852a71ad973bcc95702b78bb2be7c6efac4e61ab27b31",
+    "seconds": 0.20192243400015286
+  },
+  {
+    "case": "pythia-70m-32",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "44bd0c7beec3245bf3ec235eb909ef6a390ddc07e91dbafd2541df60dfef44b7",
+    "seconds": 0.1591856330014707
+  },
+  {
+    "case": "pythia-70m-64",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "0d3fbdecade7c84678721720e4f3f7ffede3f53cee9fe45b1ecea240eeefe908",
+    "seconds": 0.16247101000044495
+  },
+  {
+    "case": "pythia-70m-128",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "d7cba46be6f1130e146f9a38bcdb2ae4b6f5d2bb7431477a81877a5fc1a5f837",
+    "seconds": 0.3139520980002999
+  },
+  {
+    "case": "pythia-70m-256",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "69e3e7e04159f038b366c1b432e6d8c015320dbf415a997c84df62e95c4eefa4",
+    "seconds": 0.1791690310019476
+  },
+  {
+    "case": "pythia-70m-512",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "0e77d970f34bcbe199a2ee25fbe0da73b1b2c0f544ae3fc7a664ad70af46790a",
+    "seconds": 0.28754769599981955
+  },
+  {
+    "case": "pythia-70m-1000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "692f161e17fdd427f466358f41f58d05b2b218afe6a1090b8027609dcfaea695",
+    "seconds": 0.15316324500236078
+  },
+  {
+    "case": "pythia-70m-2000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "4c6e6811893cc834173644a315e65dc2b57db9621e7ac1dad50ad7b9f818ed55",
+    "seconds": 0.1641319640002621
+  },
+  {
+    "case": "pythia-70m-3000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "13d52502b1c82a2dae57d67af6a09b8e56c26582cc81d91e94668f5704a9adb4",
+    "seconds": 0.21688196499962942
+  },
+  {
+    "case": "pythia-70m-4000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "473a79988aea01c7997a1c7c05633d4b63331e137aa1ccce90cc206344aba2a0",
+    "seconds": 0.19034016899968265
+  },
+  {
+    "case": "pythia-70m-8000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "56646a74fb29fdd7430258a9e4e7340ae1931319cc0f88017f65f4335e3eedf2",
+    "seconds": 0.23920100499890395
+  },
+  {
+    "case": "pythia-70m-12000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "64138780818f325236623af15660a3021fce3aa3973d4a4775d12134f1f6205c",
+    "seconds": 0.2875433389999671
+  },
+  {
+    "case": "pythia-70m-16000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "66639c6e8d0c7acfc4eece2743dedb245f60a37de5b745136c0b988ecf04af64",
+    "seconds": 0.37345630699928734
+  },
+  {
+    "case": "pythia-70m-24000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "69125dbbd12cb814645f3fad442ec31d86fa9099c97313fcfd569abb91c836e8",
+    "seconds": 0.5115336330018181
+  },
+  {
+    "case": "pythia-70m-32000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "cc9c7a89395d1c317e1138279ffee5ed199a5dcfc3c43ac2e3c22435145c9e5c",
+    "seconds": 0.22737017599865794
+  },
+  {
+    "case": "pythia-70m-48000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "a2bc31b8d4ab0ee70804b856d45710c0422ffe1a7a537880d36def4da6e950c9",
+    "seconds": 0.31143086399970343
+  },
+  {
+    "case": "pythia-70m-64000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "dbda6730329c3ff61e9fd91354eb3d17cbf2be1996901d0a506b7a39af93cf39",
+    "seconds": 0.4728449489994091
+  },
+  {
+    "case": "pythia-70m-80000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "5c4e46cb6a37c3b76527e560cc077db8fe7f850c2a5a2375a99d0d5428fe4f60",
+    "seconds": 0.2666820039994491
+  },
+  {
+    "case": "pythia-70m-96000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "48b5582f7b28c5572af7045216b223461309adfd8a69e4dffb325cbca3e47ddb",
+    "seconds": 0.353409137998824
+  },
+  {
+    "case": "pythia-70m-112000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "3c342a6821268094e4be70f3be91ae38e8bed1fbe47cb5c6404dfe4d746e3860",
+    "seconds": 0.33576849099699757
+  },
+  {
+    "case": "pythia-70m-128000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "9e05562cee077227e186eec36c4e1cb99cce06d274824c89fe706b41fd3a579a",
+    "seconds": 0.2700635090004653
+  },
+  {
+    "case": "pythia-70m-143000",
+    "mode": "HTTPS-206",
+    "bytes": 270824,
+    "sha256": "9e91c946ba7f0663f93097685d4b146c00989bc0310a3f1738be430ffcfda5da",
+    "seconds": 0.1880013570007577
+  },
+  {
+    "case": "pythia-160m-0",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "9386240a896c75bf09a7c2daa45dd0eb6aa1b9f744d7e9e4ddb13e09a48855a7",
+    "seconds": 0.2144462550022581
+  },
+  {
+    "case": "pythia-160m-4",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "2894aef56457a86e65f720134c6de5823dc2a46c11be695d946eaf31e223626b",
+    "seconds": 0.400728151002113
+  },
+  {
+    "case": "pythia-160m-16",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "f300119def3d3faebad2aee088b9cde3c1e93a5ceb220c53cf5c15bcaf5b3a56",
+    "seconds": 0.2834597869987192
+  },
+  {
+    "case": "pythia-160m-32",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "a27b14b6fc6485189a12a0026c0865e9dbeabdc163567cb0b99bf7f7e9e5179d",
+    "seconds": 0.46538795700325863
+  },
+  {
+    "case": "pythia-160m-64",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "63a5e2ebf6a8b1bd7c4fc3528ccd0b3c2ba2ac644631cae3483b3111e74f73d0",
+    "seconds": 0.37937868799781427
+  },
+  {
+    "case": "pythia-160m-128",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "55fa06fcf81781cee74f9983289646ebe97ddec16c719f4d80e1919951f4acdc",
+    "seconds": 0.25589744199896813
+  },
+  {
+    "case": "pythia-160m-256",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "88754623c2aba8ebb653a55aefa2e0dfca405b5d2b36183c3d6fade71d9f1a8b",
+    "seconds": 0.3171721280014026
+  },
+  {
+    "case": "pythia-160m-512",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "30ed318fc97bfa1024ee9716599ed63cef6a004003bdd5a211ab605331b22806",
+    "seconds": 0.171523947003152
+  },
+  {
+    "case": "pythia-160m-1000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "300b08768a3d15e16fe732f522807bde31ea94cc76f050395c001e94210cef8e",
+    "seconds": 0.49456650700085447
+  },
+  {
+    "case": "pythia-160m-2000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "4dab81d387197bd35cea5a1f5788c6c44795f12e09e8e49e6fee2fcbe1e2d96f",
+    "seconds": 0.531583452000632
+  },
+  {
+    "case": "pythia-160m-3000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "602d54d9b976d162f14dd20288fe5359b06d6bb1a7d53ef673060dcb7820eaab",
+    "seconds": 0.26137903700146126
+  },
+  {
+    "case": "pythia-160m-4000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "f434136331ed591735775a2bb35bac7f379352019741a09d7e9bf25166135d2b",
+    "seconds": 0.40210934500282747
+  },
+  {
+    "case": "pythia-160m-8000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "509a206e79d4c50ca53c78343d3313a5354a7c1be3696a5dfeebb48fe282cff5",
+    "seconds": 0.3750453229986306
+  },
+  {
+    "case": "pythia-160m-12000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "b66bb1437f223c3561937d344bdb6301e390a68f5ab0d5641c0d5a612c1bcb56",
+    "seconds": 0.31435947800127906
+  },
+  {
+    "case": "pythia-160m-16000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "7f7f04a43bcbddae45abdfcd5f1adace416c982b2331a4b4096701a32449a781",
+    "seconds": 0.34789860700038844
+  },
+  {
+    "case": "pythia-160m-24000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "91901700b221db8cc89e089a831703cf025addb2bd967c4e5a9c62d466d974d2",
+    "seconds": 0.6195452920001117
+  },
+  {
+    "case": "pythia-160m-32000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "be950b2ea0d530365dc3df683c3436da706066cbe303c5f69b72bcfd3b1f0776",
+    "seconds": 0.3640978109979187
+  },
+  {
+    "case": "pythia-160m-48000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "7d2188c4e6f753681031d2cb6095ef57fc20c9419e646e996dba01725ee01684",
+    "seconds": 0.3487874849997752
+  },
+  {
+    "case": "pythia-160m-64000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "df380037fa562883f5dbb3f46a664eb1c7a093be40a57a84f5d052b50c4b89f9",
+    "seconds": 0.384934345001966
+  },
+  {
+    "case": "pythia-160m-80000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "bf499b475ece649be116154a791882de27f5ec04ac219a0c3917545133859597",
+    "seconds": 0.5781030239995744
+  },
+  {
+    "case": "pythia-160m-96000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "41c2cc8c0f67228b3567e942f8d17a3b5d70420f62e3d4af47172998476829f4",
+    "seconds": 0.5158410869989893
+  },
+  {
+    "case": "pythia-160m-112000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "37a44688c69d4da9e7572e53d28beea1104e15d222be33df608c7d955ddd528c",
+    "seconds": 0.4642679179996776
+  },
+  {
+    "case": "pythia-160m-128000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "6369a9a57afc546f178945aea8472561b7e4e81fdfd9c0ac688dfd811f265c6f",
+    "seconds": 0.6327784439999959
+  },
+  {
+    "case": "pythia-160m-143000",
+    "mode": "HTTPS-206",
+    "bytes": 410168,
+    "sha256": "85633eadaa110fd0753a13eb355d80d02de3909b7f90d5725bcdae215dfce6ee",
+    "seconds": 0.4541190899981302
+  },
+  {
+    "case": "SmolLM2-135M",
+    "mode": "HTTPS-206",
+    "bytes": 177992,
+    "sha256": "7755da602a061891d66cc9091a4a625dd8f6a43874e008362df59c9ff36dc725",
+    "seconds": 0.42722033000245574
+  },
+  {
+    "case": "SmolLM2-360M",
+    "mode": "HTTPS-206",
+    "bytes": 278432,
+    "sha256": "54aefafbf98705337d8d739d43af84b897d5c94ebb1f942d55412b042f443713",
+    "seconds": 0.39501743899745634
+  },
+  {
+    "case": "Qwen2.5-0.5B",
+    "mode": "HTTPS-206",
+    "bytes": 261664,
+    "sha256": "086b9ee30362e93b04e75f7bc595e701cc55c3c8a55c3ce5e1f1cb2981e33e3c",
+    "seconds": 0.6786229140016076
+  }
+]

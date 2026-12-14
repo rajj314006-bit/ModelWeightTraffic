@@ -49,3 +49,21 @@ The two out-of-sample validations use the hybrid synthetic
 Only aggregate computational results are included for these checks.
 The archive excludes raw Bitext prompts and answers. Source metadata, SHA-256
 and sampling procedures are recorded in src/external.py and src/shift.py.
+
+## Model download study
+
+The additional public releases list Apache 2.0 in their pinned model
+metadata. The repository contains identifiers, digests, computed features,
+model decisions on synthetic text and evaluation summaries. It excludes
+the external checkpoint files, downloaded prefix bodies and tokenizers.
+
+- EleutherAI [Pythia](https://github.com/EleutherAI/pythia), 14M, 31M, 70M and 160M at 24 steps each.
+- Hugging Face [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) and [SmolLM2-360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M).
+- [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B).
+- [Bartowski's GGUF conversion of SmolLM2-135M-Instruct](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/tree/09816acd5d99df7be770d85ea30822623dab342c) for an HTTPS file check only.
+
+[Checkpoint pins](progressive/releases.json) · [GGUF pin](progressive/gguf.json)
+· [Local public catalog](traffic_weights/public-weights.json). The MIT
+license covers the original implementation. Each publisher's terms
+continue to apply to the underlying assets. The local checker has no
+affiliation with the services used for integration checks.

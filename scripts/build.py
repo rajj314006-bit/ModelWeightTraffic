@@ -17,7 +17,7 @@ def build(destination):
     package = ROOT / "traffic_weights"
     for p in [
         *sorted(package.glob("*.py")),
-        *sorted(package.glob("theta-*.json")),
+        *sorted(package.glob("*.json")),
         ROOT / "LICENSE",
         ROOT / "licenses" / "WeightSpace-Labs-MIT.txt",
     ]:

@@ -1,5 +1,7 @@
 # Reproduce the experiments
 
+For the download monitor, file-prefix studies and staged model transfers use [the separate reproduction guide](progressive/README.md). This page covers the event compiler.
+
 This lab tests three ways a model and a network exchange can be related.
 It uses the released **Theta-3B weight autoencoder**, **SmolLM3-3B** as
 a local four-choice language service, and two releases of a complete **247,680-parameter

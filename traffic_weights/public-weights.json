@@ -1,0 +1,824 @@
+{
+  "format": "mwt-local-v1",
+  "entries": [
+    {
+      "label": "lab/alternate_128",
+      "bytes": 992216,
+      "sha256": "512f8d93824ff13b440da7be3d3010398010528fe3308ec1c6942ddf5337c03c",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "95da56f0baf3817b2d13fea248afe5b0ed8b23dc4e5639f56664ce4653817b75"
+    },
+    {
+      "label": "lab/base_000",
+      "bytes": 992216,
+      "sha256": "a3f702f63447cbea5af500dcacd23a8ce27526dc5fb773d9d67512b213c068b1",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "26c27e56136f4913a67ba4f8ac033940162be95e6d243771c8e637352e78bd32"
+    },
+    {
+      "label": "lab/base_016",
+      "bytes": 992216,
+      "sha256": "1fa2a093d78135db0f0440985e68953b92538ae71ee972cbd093afc7fc255fd1",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "87bfc52ef63bd6b1f5fa30ae600f596fb6e72f65bb573ff24160b829c36e8b50"
+    },
+    {
+      "label": "lab/base_064",
+      "bytes": 992216,
+      "sha256": "245139e23d82693c9140d72a6682d9b22e6f2d76722c1406a4683925b1f5b6e6",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "1b1bc26bb9b8519556d8fa3f2d60fb11d764334131627d5158134e45e391edbd"
+    },
+    {
+      "label": "lab/base_112",
+      "bytes": 992216,
+      "sha256": "6349b447784f58374d6d99db635b8182b8969fddb281b4b2136a4c15695acd74",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "deb11aaa6b5622a5b55df5a99e892ac749683a285b9f9171250cad10270b0deb"
+    },
+    {
+      "label": "lab/base_127",
+      "bytes": 992216,
+      "sha256": "6696a98754c3b553e6b717e1904702615a18948a8c49f119c5616af528529271",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "80f67b9724d77dab4bfebb356be91d6088d3417542cfa0591f7b23a593dbb035"
+    },
+    {
+      "label": "lab/base_128",
+      "bytes": 992216,
+      "sha256": "d6780cb485baead88d486c776cce9b05add1edcf076a3be80dd11c455a5c8dfd",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "6f92e40c3b1ffcff98bf2bff3ede08e81feab1eab6fd1b661ac87cab11f6da1a"
+    },
+    {
+      "label": "lab/base_129",
+      "bytes": 992216,
+      "sha256": "efc43d98d1e39dbd2582bcfe69537a3a9db2bbeccd6dae58c8bf2ae5c77a0a45",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "beddce68efd74468f8c2e539391c1e45a4e068b8397056e082f9b9e9e8e7255f"
+    },
+    {
+      "label": "lab/base_144",
+      "bytes": 992216,
+      "sha256": "28a02b6f0c9cf8b2306d1437e0b166f994d0434a89a14683273ab122142f8834",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "33dc7e7844d4961bf874dd08aea83fc97b28a47c8c15c811d0bf541f6954d096"
+    },
+    {
+      "label": "lab/subject-changed",
+      "bytes": 992216,
+      "sha256": "497defeff47fe8aa65ddaa953409d1b100e14d4b74a77ca21d11fc1bd862a4ee",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "f607de56dcdffd0e6d849a86871d592bcac8b6c2c495aba99d560952591411fe"
+    },
+    {
+      "label": "lab/subject-receiver",
+      "bytes": 992216,
+      "sha256": "70e7ba45b6597a4717c595307ff2e853aa2791e0672088717d2f2347f6b1e655",
+      "prefix_bytes": 34264,
+      "prefix_sha256": "70120ef0f3ad066b76842de0f6bb92a6bf86c87cca80e69e01d07d69e66db76b"
+    },
+    {
+      "label": "SmolLM3-3B/model-00001-of-00002.safetensors",
+      "bytes": 4966315264,
+      "sha256": "e5eed4113a925264c33e3cdf76cd9f547c06a207ef2270914a7274a2bf685ffd",
+      "prefix_bytes": 62720,
+      "prefix_sha256": "1cfb3f92e077711e2919f8ade8f17d717409921a98200274c2c591329ec02008"
+    },
+    {
+      "label": "SmolLM3-3B/model-00002-of-00002.safetensors",
+      "bytes": 1183919744,
+      "sha256": "6c3ad90646457295723e4da5ee8afac47006e20407b122df5174693dd8d68a43",
+      "prefix_bytes": 40576,
+      "prefix_sha256": "cef00100c7417fc12a8536a1236f5229e0501a5869b7175ebef4bcc737bc2439"
+    },
+    {
+      "label": "all-MiniLM-L6-v2/model.safetensors",
+      "bytes": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "prefix_bytes": 44184,
+      "prefix_sha256": "462f7e664a70a487cb039796fa456b67dc7616ccabf8843b27f24e3ace1f80fc"
+    },
+    {
+      "label": "theta-3B/model/model.safetensors",
+      "bytes": 13069345312,
+      "sha256": "648278f7303f30085f74d9a8131416c2c0d782ba0c32cb8c626ab05d648dce8b",
+      "prefix_bytes": 67616,
+      "prefix_sha256": "e41c4b83da4f0754d6a3cb688347ec2d6bc35a2b2e1453335ff2999540d7599e"
+    },
+    {
+      "label": "theta-3B/preprocessing/lape.safetensors",
+      "bytes": 1628102752,
+      "sha256": "cec11468762c75ee42fb50ecc1a275e3705b546671613ec472113d44dc173178",
+      "prefix_bytes": 32864,
+      "prefix_sha256": "288af705cab5a28322b213418720bf99e90db83ba0076e3335ddf64cde8a0a83"
+    },
+    {
+      "label": "Qwen3-Embedding-0.6B/model.safetensors",
+      "bytes": 1191586416,
+      "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+      "prefix_bytes": 66160,
+      "prefix_sha256": "caff19ab917f9d9ccb0038fd0803ddc118a8d5662bbd03727faebaf4b7a68f90"
+    },
+    {
+      "label": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "bytes": 105454432,
+      "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+      "prefix_bytes": 32792,
+      "prefix_sha256": "474a1ebce7d9613567efd7c4f581fa4f4003bed71fcf99b2471867dd93d7e6e8"
+    },
+    {
+      "label": "pythia-14m-0",
+      "bytes": 28143920,
+      "sha256": "495e509ae82ddbe9cf39558a13b10973822c7bcedd0c6fd7d3225620b9e2edb5",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "9386c469694b3fe72f7279463408718e8771decbda9a818eef6eb58c3268ec2d"
+    },
+    {
+      "label": "pythia-14m-4",
+      "bytes": 28143920,
+      "sha256": "dd73d4daf939090799305b159558e955b57a9553bdd6e76ae35b87e2bd8f4118",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "775d6214c92cda6fea90ff11ddcf3078e20ef1b961fe51773890fe1413b3b7ed"
+    },
+    {
+      "label": "pythia-14m-16",
+      "bytes": 28143920,
+      "sha256": "4a8158144b747a0bb249f5d5e6e91c68b78602305d92251907c646826d937f51",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "42a7cf2eefdbd9fe8855e93e2c2aadb2d80c2f66f6dd89511d3fcdaea2c5138a"
+    },
+    {
+      "label": "pythia-14m-32",
+      "bytes": 28143920,
+      "sha256": "88a3985e028657fa5754b0132eb49570e22fdbb8def2d8211c89a507e00bfcf7",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "06ff4288b1c895cfe3561055004aebe49b74d3bb230f657bf013eb2ceec2ba9e"
+    },
+    {
+      "label": "pythia-14m-64",
+      "bytes": 28143920,
+      "sha256": "d8d2526f37980c0a8fc402ccd8d9360217a1d5591c1d4f5ba979e443e6c73df1",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "080132988cdfc28e238e76b1369770d014479b8204b2099ab1c1a442e0b40f7d"
+    },
+    {
+      "label": "pythia-14m-128",
+      "bytes": 28143920,
+      "sha256": "21111152279ffd687f9b0275229e00595585b4ea1f6a64fc2c7f0622fb48a467",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "c46bf874b012dfc3be6824aa0cab936f837f7fa17ffca0cbe989a2a5ac31f87c"
+    },
+    {
+      "label": "pythia-14m-256",
+      "bytes": 28143920,
+      "sha256": "e8e5503624ed604b466c13f893ef5affa50b46139fc2719f86989f662f4105a6",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "1d6074a666fe24e025b8459300906885cbbf677ba533379cf4ab9551e356c0f5"
+    },
+    {
+      "label": "pythia-14m-512",
+      "bytes": 28143920,
+      "sha256": "79bc00ca3a953c902efa9fc2a322b6590749af213ca97129e903d1859d655353",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "c782bd0ef5cf69fd30a510ddd2c0c81a18af1a0f57735ef3a83ba8fd3a3ac7eb"
+    },
+    {
+      "label": "pythia-14m-1000",
+      "bytes": 28143920,
+      "sha256": "acc2b8045b54b406bcec99962f91e60202d448a00231669ee3674cab234eb244",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "fcb6a7fd08c2a7baed59cfac66f724d50a3c66d50633c3ef390cbc0b686e9d27"
+    },
+    {
+      "label": "pythia-14m-2000",
+      "bytes": 28143920,
+      "sha256": "37b7abc5bc4c0a884c8fbf959e0278d549af2fcea8eb40f21e8f56a84ce05ac7",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "297da2bd27259588cfa0ac747ae0a293ecf39b545fd4b8b73cdb66b223774195"
+    },
+    {
+      "label": "pythia-14m-3000",
+      "bytes": 28143920,
+      "sha256": "9ba55ad68bf42d96f696b70bfc38628f75a6dcbfc55d076023018edf252b66ec",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "101034e0b12e9ca2df3e0f307e9e63d02edc5abd49ce613a9938fb090572f105"
+    },
+    {
+      "label": "pythia-14m-4000",
+      "bytes": 28143920,
+      "sha256": "80cafd66efcd3c44d192677725b8b0eadd33403a3b3799acc152a43bcdf3e91b",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "5ea92ca6b930053652b35fc8436aff6aa21b7c01b8edf06a893d3da8fe3554a9"
+    },
+    {
+      "label": "pythia-14m-8000",
+      "bytes": 28143920,
+      "sha256": "69635c20add8f9482b8f3778fef6b1c299b2ed93a5461b462b062a155f84756d",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "3617bbf10b23c49339bb1418693a2f128febe2caf8132808e26acf557c858184"
+    },
+    {
+      "label": "pythia-14m-12000",
+      "bytes": 28143920,
+      "sha256": "9b7e9ad2676cd984e759a3d9ded969cfe713fcb9909d3edc4ed9a7d71d5c9e8d",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "7b9ef8eefb1f16c02a80fc87b56bb92f4d684b3f403947221a42b2e4f1a2c6ce"
+    },
+    {
+      "label": "pythia-14m-16000",
+      "bytes": 28143920,
+      "sha256": "9a6b6e44eb4bfcd4eeb838ebd6787d29f5d32c7007cdce49c9431355d6a18875",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "a12ffc3ad02914807fb20f6b336523361e0cffd1410cb524124d5c02f7a035e7"
+    },
+    {
+      "label": "pythia-14m-24000",
+      "bytes": 28143920,
+      "sha256": "e572e5cfbd422c173f8af10d6b47e5b40e56b6323add51e48ed5891940ed8a8c",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "fd54595be476b1ef04ce3f5148699b23ef965a52b096f440188af21f1303b851"
+    },
+    {
+      "label": "pythia-14m-32000",
+      "bytes": 28143920,
+      "sha256": "1623e76922e57ca6a069dd63421d6e5d551f0b3560efab6dfaacdb1e98a8f567",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "5a01eb49c78e7371e6d84f04fb07e452555904e4fc420a0d4b5ea853dde7dc48"
+    },
+    {
+      "label": "pythia-14m-48000",
+      "bytes": 28143920,
+      "sha256": "ef883e42c275e2f7d1a9946d07b7df1d4d94e8f91f725f7f7a7f450f16bc569c",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "d3bc587fa3cea9fc0c6a5eb2d25e056fd3e6d8308e2628f72e0b2b544e630d36"
+    },
+    {
+      "label": "pythia-14m-64000",
+      "bytes": 28143920,
+      "sha256": "b0a3043c5439763023203afb86a4c1edc1ed2cca3a4b32f165361baaaf9c9880",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "c49e946fd48ac8efcfba674bfce4470ecf69e48c2cff24b3c57d4ca340c2b041"
+    },
+    {
+      "label": "pythia-14m-80000",
+      "bytes": 28143920,
+      "sha256": "6c98c053d5593735f4743cac96692414a922a1321bae7ebeec7e3e5496fa9723",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "8c6ad0cb61cab6a3ca0a4b478c429e074e7e9a8960cb172cb552f805bea2e241"
+    },
+    {
+      "label": "pythia-14m-96000",
+      "bytes": 28143920,
+      "sha256": "3caacc92360ba9dfd8ad851d61ac6ae47e4855fd801c5c7fdc5e6fedc0c98edf",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "bf05b44ddab153edcf914507ec1bfac5c081bf98e482c3f8e949e9fb8d94c3d4"
+    },
+    {
+      "label": "pythia-14m-112000",
+      "bytes": 28143920,
+      "sha256": "94c3134d157ac3e1c6fe7140c0788d79a27b57b32f1b966454ebb93afcf21df8",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "0beb218d00e01f03c76f9e2422a5316e82ee6f210056463ded0ee889cc1012d9"
+    },
+    {
+      "label": "pythia-14m-128000",
+      "bytes": 28143920,
+      "sha256": "fabbf03d511d37360e9acf3b90049b5551813789cc32e9655013a7023990b946",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "e94c33bc744c5a0775c3acbf51630d76eb54f0f8cdc317f1c1be8611bfb8d8ec"
+    },
+    {
+      "label": "pythia-14m-143000",
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "prefix_bytes": 41264,
+      "prefix_sha256": "6b1abb02bec8486e9b52863a292e68fff6b749122175d860b131f5fb973b7ebe"
+    },
+    {
+      "label": "pythia-31m-0",
+      "bytes": 60997960,
+      "sha256": "a826e0c48ca8edfb508c5e81bb65d25b1fd2a9fa019e432231deccdd51f00ce1",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "68ff3da5f9be414f7a8e975a7d8dc0d013f9f5db8bbe7a9f0f00940ef15e9d99"
+    },
+    {
+      "label": "pythia-31m-4",
+      "bytes": 60997960,
+      "sha256": "34d5058a502824b1431808177e2400ace3d99d7d612d445858df8880546957c7",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "125be963230cd3f0ed83baadf9809749b7b9ef181bd239b462bc60e3aff25a5c"
+    },
+    {
+      "label": "pythia-31m-16",
+      "bytes": 60997960,
+      "sha256": "9ca1a8191bc5e43c1b6626aa4d855a84370fb97e6df48ca774aa5108acbab516",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "09723588021b60e5b8acc1547f07b18bb422f36a27f6f88ad6a6175befc813ab"
+    },
+    {
+      "label": "pythia-31m-32",
+      "bytes": 60997960,
+      "sha256": "9ef717d6a7fa46b5856dd45885c0ac293831c9fef47e9570f5621785f0485404",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "7d78492f3b33126b43bf7f2c04ff7179cef31af0912f451cf40fd845f42158e2"
+    },
+    {
+      "label": "pythia-31m-64",
+      "bytes": 60997960,
+      "sha256": "f13cc616a47fb8fc51971af46a5599099d90541630b3231b7c1f7f6c1dfd2444",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "539bd169ff12e2ebe04209d57c87d330c339ba4b65aefb72c2cbd492fbbf9407"
+    },
+    {
+      "label": "pythia-31m-128",
+      "bytes": 60997960,
+      "sha256": "4e7b9ff75a013cdab7595868cb9a7bc90d1634ad7d994c52faa090dd97327c39",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "6df0e77e213fd5f1ffbdc0ceaeb2b404a2e41a9653ac416db8a4501287dcc16a"
+    },
+    {
+      "label": "pythia-31m-256",
+      "bytes": 60997960,
+      "sha256": "19d8b6ec40ab196b3ec0c6018db7ceae1b0256af32a562692eb3dbb0bda35e95",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "8b0399eb448a399caf84f27befb977b8bc8f1aa437988f52da4296465d1b7b3b"
+    },
+    {
+      "label": "pythia-31m-512",
+      "bytes": 60997960,
+      "sha256": "ed9f31aea14f15a3ed009a88a17faa51ad85256a8482323447a241f32cf1d0cc",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "d5511cede0445546145ce3ccb5bc423d87448a85955718e04e7a9d3c497a29ec"
+    },
+    {
+      "label": "pythia-31m-1000",
+      "bytes": 60997960,
+      "sha256": "cbcef31e715195092c81ae9c5617301c2709ef035cbe4081ac7e35691accafc3",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "82b7eac4cc9eacfd957e01274c71328e5bd49a1115793df12b57b9a30f8c0fc3"
+    },
+    {
+      "label": "pythia-31m-2000",
+      "bytes": 60997960,
+      "sha256": "47a24131eefd6df24354b60de09ede6b594f4fcb56ee61d938c2a8e0967c6e11",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "9c4dbe5d63b14b029f5013fcda1ccda3ca0ae5c315d7cabf2dba015a9f6cf1a4"
+    },
+    {
+      "label": "pythia-31m-3000",
+      "bytes": 60997960,
+      "sha256": "38f0775e15d3296872989ce5ddf5ddce959e59def7c18d4f2596e7ab66974d67",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "341583ba5eedf4b3c91a4eb6fe724c427535df2644589417d6265f9bb25534f7"
+    },
+    {
+      "label": "pythia-31m-4000",
+      "bytes": 60997960,
+      "sha256": "a52c72040f26905c150840bdc3523d76ff019172eae069e4559f0839492134dc",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "729e1c66b19758149a5cab1bdfc277f1aae6b50a3c297be98049bd80501fadca"
+    },
+    {
+      "label": "pythia-31m-8000",
+      "bytes": 60997960,
+      "sha256": "a1ade3c64e6d231dc699069ccd78309163c989e1257b9ef85f1f5a91ff668365",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "237d83a0139a2d7aab49c21bca38ce763563d3a6d6788b0d3bbd08d391aad809"
+    },
+    {
+      "label": "pythia-31m-12000",
+      "bytes": 60997960,
+      "sha256": "14497c04236cef61ab070785e1c09d3d110957d53e0ac92e126bdf59f138974a",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "c1c0c8d36a9fad076df0f8d347de2c4ebeca5c1673eeffdf6130c9d200c06ebf"
+    },
+    {
+      "label": "pythia-31m-16000",
+      "bytes": 60997960,
+      "sha256": "e7d1748e2b09cae1ecb2cfff9838ffe87f71cd1be3aee5027303946cb0106940",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "3e2dec412f520f5bf9f77bc43ba321f617e5b256509d7f8fa1dc957922261302"
+    },
+    {
+      "label": "pythia-31m-24000",
+      "bytes": 60997960,
+      "sha256": "c804d7e700f72513484b9143c8ed5a848b43136611ad151ca5f462147916c8ce",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "d2218e8c8e531c55d32c8f6826177c63c744cee9e7561ce69e571c9c9154d8bd"
+    },
+    {
+      "label": "pythia-31m-32000",
+      "bytes": 60997960,
+      "sha256": "9474bd6ec84db37111d5c274df07c4100016cda77e2b692598b6e6aad0a05058",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "5777d507943bf92ea56397f8d956db4f7368bf1dd21522c1f95982407c4bcade"
+    },
+    {
+      "label": "pythia-31m-48000",
+      "bytes": 60997960,
+      "sha256": "46ce2ef182b3198f75f6c2cda29a2a33cefc7da943ef40bfe288d4e188ece04a",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "785c48fc6795e55eb3ba0c38052128733247ea21cbc6bcb9fe860d4b32eaffc0"
+    },
+    {
+      "label": "pythia-31m-64000",
+      "bytes": 60997960,
+      "sha256": "8fef9f2632727422105627b1f6f1a0f7c025dbdc69b0c2f249985a2b50bb6c1d",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "13c64b699f06a438571714fd5b768e5a4080487c216aaaac4f0d81c2d8cf50ba"
+    },
+    {
+      "label": "pythia-31m-80000",
+      "bytes": 60997960,
+      "sha256": "09a5bbb04ecc4aec8f7ea0692143c12e12347d4e1079dc82d94cc7c90562c9d0",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "dd6e3bb5ccc82fce4fd4c36f3de8a3520968ada2969780fe40aa3ab4e108d20a"
+    },
+    {
+      "label": "pythia-31m-96000",
+      "bytes": 60997960,
+      "sha256": "431eafa10fc73c84bb7e3a1aa6cfe2ba69ed9a44d1df72888da7687f485be647",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "a914d48392c001f369413976b94a38ba098ee71d697bdc106405c4e2cd883ac0"
+    },
+    {
+      "label": "pythia-31m-112000",
+      "bytes": 60997960,
+      "sha256": "c310d2738a451502f8b7a99b61b58da0df07254f58896f5445972a597684b625",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "42c96a77485e3cf22e733f9f5af2c5f9e16dc516d3b57ce7c0d910f9955e4f1d"
+    },
+    {
+      "label": "pythia-31m-128000",
+      "bytes": 60997960,
+      "sha256": "dd83b746cc0f1f5f50ea403215a2900479602410ef6e77b8480cc479ee57e93e",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "c1826da5e295b2e54402f20688d5623dc1244d640d8b521ce120285ea502b525"
+    },
+    {
+      "label": "pythia-31m-143000",
+      "bytes": 60997960,
+      "sha256": "02ddadd516061264cd44b47c84ae49c6641f869e6d3f06c7d0e4855f31e34059",
+      "prefix_bytes": 41288,
+      "prefix_sha256": "72052f95e52bde6020b789b0e9e4508c5451c5d866713ec14ca123809ead0e7f"
+    },
+    {
+      "label": "pythia-70m-0",
+      "bytes": 281715176,
+      "sha256": "17a077abfddb6c589091e292adfcc2ee82d39bfd839f5dd80aaaea42861aaf8e",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "db7905697f615346b0289561278bbe9c53101d749258e6c7f433d079c4d42230"
+    },
+    {
+      "label": "pythia-70m-4",
+      "bytes": 281715176,
+      "sha256": "cf8a0b16691ab56ed52e5c6ace2c14f99637e7de755eba9ee3b113417d996223",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "7518bed2fa682583dce56e6a978d2508a88ee206cbc93edd4a1e44662011381e"
+    },
+    {
+      "label": "pythia-70m-16",
+      "bytes": 281715176,
+      "sha256": "c93333b4a7b6ca6337b5616167aac28a025c1a9b28763e240c904fc504a3ad09",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "2981fa67282e23c36ae486c566c42facc1c920f4843f82a277d2a92710815666"
+    },
+    {
+      "label": "pythia-70m-32",
+      "bytes": 281715176,
+      "sha256": "9b97d2d5e18bac8840afa849b325560bb9eaa17f74c98043a28a5920e3038fb5",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "b0feb4b0bab4122374a59da8950df37341be1294a31917e51f552b8aba713cfe"
+    },
+    {
+      "label": "pythia-70m-64",
+      "bytes": 281715176,
+      "sha256": "d6091e017aeea5319a2209bf95c71ecfc44a71302eb2553135bce3a834ad4616",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "0de13a454de82b11ac6eea4dafcfc8934308ce397826c185cd29ddc85bc8dbef"
+    },
+    {
+      "label": "pythia-70m-128",
+      "bytes": 281715176,
+      "sha256": "ba9d941fd9c728e7d1922e5238a5572198080eb7b74b33bb6f18ae5fcdba4089",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "dfb010bf9ce40cd860a21b39fb6059a11d4f1e0e7fba6893493258db1736752f"
+    },
+    {
+      "label": "pythia-70m-256",
+      "bytes": 281715176,
+      "sha256": "6a3b6e565abda0ee0144b58b2bfd60d2ee4d3ceacf4d62117a3cd40fb9d3105e",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "cca6a8475a302a0decce893910c22df0aedd1d685404e399dbb3f56f3279bfd6"
+    },
+    {
+      "label": "pythia-70m-512",
+      "bytes": 281715176,
+      "sha256": "a46bd4c254e28664926b12762616596de5783608ca5403765586c126bdf5bcd4",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "7842aa72036f681e2c508c5a7aa89d950225615af68fbe5a2487ea2ef9f30ad4"
+    },
+    {
+      "label": "pythia-70m-1000",
+      "bytes": 281715176,
+      "sha256": "09883f904c4a50de85c682cdfa0434aaf34e62392fe883e58410d12d39b1ee88",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "3c4548f600d69a0a7b818fa7de93a9e0717c158416f1ab04b974f15c2ed5b05b"
+    },
+    {
+      "label": "pythia-70m-2000",
+      "bytes": 281715176,
+      "sha256": "2797aae83a6f65521e58345929853ff176890161743afee9db3d030b72f7bb90",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "afaf8a2fc0ee18e5566e4da7ea1cf4bfc71e765fb8350e8103787237398ce060"
+    },
+    {
+      "label": "pythia-70m-3000",
+      "bytes": 281715176,
+      "sha256": "da2767b663c1a80cecd89c33f182cbba924de43e6474c51f214d1b2e807e7b4a",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "092c19df644927ac222971c49492e8ce743775982f70376952390dced6620ea9"
+    },
+    {
+      "label": "pythia-70m-4000",
+      "bytes": 281715176,
+      "sha256": "b10ada55ab1e229e1d05dab06e9bb965da1c74d161b52843c73e4acba7945f67",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "eb9e0d0b29c92c571aa588ebe15a33e972d7c84f95d38d7b0ac71e996f0f97c7"
+    },
+    {
+      "label": "pythia-70m-8000",
+      "bytes": 281715176,
+      "sha256": "388e90b4782d56d058ebc40a204ab7f6072044aa539116ab425874d9996c1c9e",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "74c8cf32b9ef7b6593c9f3a4191630e04573337bbe62df65eaf98723b9acc12a"
+    },
+    {
+      "label": "pythia-70m-12000",
+      "bytes": 281715176,
+      "sha256": "962c6fac29c05e353b606483d04cad2d39af3a53cee6cbba1903f515c3db9e2a",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "941587ac22ac6a2bf166e3b274b4e6dac04929bfbfc42e6553a8129f0f9d1c04"
+    },
+    {
+      "label": "pythia-70m-16000",
+      "bytes": 281715176,
+      "sha256": "4a4ac1f3df9a08c7a62aaf054d2695a60c433f6237e0fdc18058c119fb61f689",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "134aede40ad624c1cd155ab95ff5a7fa92cbe586c03e33f5246cfe3cc23bca58"
+    },
+    {
+      "label": "pythia-70m-24000",
+      "bytes": 281715176,
+      "sha256": "63eed2e310e488cb847fb9d33baa45355488812f93bef4a07d9c0d4c1dcfcd94",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "e4660962d50da97e588a36da3d35ab47ce52bfe2adda09576d84a077fe0119f7"
+    },
+    {
+      "label": "pythia-70m-32000",
+      "bytes": 281715176,
+      "sha256": "a0ef72a39b1a66d862f577bd1eeec50fa9fcc6ee2a7b460750597654fba10d14",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "2bb6298fba6f671db3346a4a2fd322273dfc9f8fa22ce42ada2d2f9ee59de47a"
+    },
+    {
+      "label": "pythia-70m-48000",
+      "bytes": 281715176,
+      "sha256": "c2b3824c55e84952151e7a39b002591598e83815ec61548c574814f52c31302e",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "a38cccb7382fb4326c5ca6789b9495a16074cb57a5031ef92da83672d02a2db8"
+    },
+    {
+      "label": "pythia-70m-64000",
+      "bytes": 281715176,
+      "sha256": "1f949b05258933218e36155e2e4460e2b1c668caf76b97eac36bac45bffd7bce",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "44d55f66e12792795aefb72aa8f420c93778b666718ece6f03bd888365b151ff"
+    },
+    {
+      "label": "pythia-70m-80000",
+      "bytes": 281715176,
+      "sha256": "9437b8e00456cc67ff34799677e55c19c348262b065d0bae6c9b4cc185e19ecb",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "4e68d18b304513853a6c7b0b71597af5fc95a43c1b2ab146cc0bac9fe82d7d6f"
+    },
+    {
+      "label": "pythia-70m-96000",
+      "bytes": 281715176,
+      "sha256": "bc2cb8f515ff951d6e521ead775c1f917ab2222fd3e95f269cf8a7e93f73693c",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "aeee1a37c9e1bef8a0764306ece1e3f48f34453f4b265781093992f7903b555a"
+    },
+    {
+      "label": "pythia-70m-112000",
+      "bytes": 281715176,
+      "sha256": "b8a11e99e9017868950df87f9a4dac89932f14d728e04dc4e185d7cfff23ac21",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "00665239bb1ee8001604de57e1cdb3e09c329fc4820727bc32389d9c2b584abb"
+    },
+    {
+      "label": "pythia-70m-128000",
+      "bytes": 281715176,
+      "sha256": "107abfd80920def849f3c6f29f4e9912a9ca50113dcc428a564896bf151f4ce6",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "b51054f499e69385b2206be4680a730005ef74d94682da8a431db31ade63dea5"
+    },
+    {
+      "label": "pythia-70m-143000",
+      "bytes": 281715176,
+      "sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+      "prefix_bytes": 41448,
+      "prefix_sha256": "fa323100181b19f2d96a84877ed777068b246379cb90015b7925ed7c7d79b595"
+    },
+    {
+      "label": "pythia-160m-0",
+      "bytes": 649308728,
+      "sha256": "87c169cd152db340535d6f330af0e2eed7578484ef2d23dd44ca90cbcc215ba7",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "e5e2db18eb9befccd86934db20a3026cca65c4d94938bb2fc8d7ffcfed6a7fb6"
+    },
+    {
+      "label": "pythia-160m-4",
+      "bytes": 649308728,
+      "sha256": "f439cca676948fb51e78be61e7780d709f63a3e9a795e881a7340b9c506e5a00",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "df6d830e2174edfbc404e80360e24bdf8f27b07b067c3c17c362e8fc4a395249"
+    },
+    {
+      "label": "pythia-160m-16",
+      "bytes": 649308728,
+      "sha256": "2359ec82f01823c810395efb0c5f639179dac75c4494b14d74006909371d876e",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "3934270672c0388b277974a0fc235d8724d251b34148ad249a713ddd1909285d"
+    },
+    {
+      "label": "pythia-160m-32",
+      "bytes": 649308728,
+      "sha256": "6a1f47731a417a3efdaaa3de442c7f76d8424b8b14bd38caff79ce84a04d15db",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "43ed520fac84e446112356f5a482dc2be12152c298d3940166b66b5c46a5d6bd"
+    },
+    {
+      "label": "pythia-160m-64",
+      "bytes": 649308728,
+      "sha256": "4e35c335ba4a406e601411831145eb388f4cfba4a03055fc981b21f5d114e479",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "730f12afbd380d31bd75f24c40d1511a6f57717a939367ab43afbbc1352d58a6"
+    },
+    {
+      "label": "pythia-160m-128",
+      "bytes": 649308728,
+      "sha256": "94d0111e8ad40960bb7d2e0ad1a62d33101514de43eaa7f27fde9c596f0bd3bc",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "30c1dd62ae022f0e19c9dcd0aff123ed3f434e92978af16c470a39831987d47a"
+    },
+    {
+      "label": "pythia-160m-256",
+      "bytes": 649308728,
+      "sha256": "8df4e9a48f46499c406dcf1b176e24623f2f4e860d3c0982c4714aeb343d8a98",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "0324cf4e9d9f217f5fa2f9a79bdf433ebec57a170a8cfe494ab11a614bc070ce"
+    },
+    {
+      "label": "pythia-160m-512",
+      "bytes": 649308728,
+      "sha256": "5e1361a5f900cfda804cc377c21ca40aea5e6c6ac93f73b81be9f743656036d5",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "3dab21496b6a3fd822583f8f9f0b79d92f26bb69aced8988438dab823b6bb8be"
+    },
+    {
+      "label": "pythia-160m-1000",
+      "bytes": 649308728,
+      "sha256": "a9af4ab58fe527ac0c4bdd43d1834c0a2d2e28ce9527957668353c700b01311a",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "4d426600ba07474810d56f24d0d36dc3cce39b437b46ee6cc7d86c8d780106f2"
+    },
+    {
+      "label": "pythia-160m-2000",
+      "bytes": 649308728,
+      "sha256": "480015741efece1ba8b1463a997e4cc774c7266881f0eb9cde1cbd11b0d5cb07",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "75e9f18bfbf7d60a64696e68b7ea510caaa87603904585c63dfe801a269b286b"
+    },
+    {
+      "label": "pythia-160m-3000",
+      "bytes": 649308728,
+      "sha256": "516ef1d153082fbfbbd6dc0257a693783017d89d2ef3b9c25ab102d8b1584c0e",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "237e77f82b226ff0b2715f1be69edd23d9babfe7ab626527df6e668844b4e19d"
+    },
+    {
+      "label": "pythia-160m-4000",
+      "bytes": 649308728,
+      "sha256": "0857241c666f85302201b5775a7d2921b642c79596486af93b42f6ebd5e423bb",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "a3987a17d5a841790e66482cd7aa94dd9da0533ff278d20adb25bd162115aeb8"
+    },
+    {
+      "label": "pythia-160m-8000",
+      "bytes": 649308728,
+      "sha256": "e4cafcb5b8253abc15de490693dc592b7b7e195c015c5e3c3522d7ad40fbff40",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "632c12ca69d29de69d96119f0806f880469ae28b6fbf41cafa4d4b94768db3b1"
+    },
+    {
+      "label": "pythia-160m-12000",
+      "bytes": 649308728,
+      "sha256": "3d7eb0c352687b2caef86a4ab67d164afb0efd6c6623472de66731849e98d60b",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "dfd7073db344c0a320977bf8df97d37c668301753198ee031fa4d7664e2568b8"
+    },
+    {
+      "label": "pythia-160m-16000",
+      "bytes": 649308728,
+      "sha256": "b9cabaa6801bede34659808394d5b148bc5553eb47191b4c3385106afb34367c",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "fa56a36f4148e4ae347f76834989000efda8e8d559a7f2dd52405ba61ea4a9e7"
+    },
+    {
+      "label": "pythia-160m-24000",
+      "bytes": 649308728,
+      "sha256": "16a7e11b2df928dcf823d22cde751ec3925ff1d410881ef65796bbc1fad8dae0",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "8cf2d693bda03be3d53c9ab74ec8f58849e5cfe0bf129c2b5f81bd34a5254612"
+    },
+    {
+      "label": "pythia-160m-32000",
+      "bytes": 649308728,
+      "sha256": "837a7b56674b9563583343fb532f92704cc394da5970b19f8ac1a443aaeb6f0a",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "1be6e937129da36c8cabd775ece6d51b5047e3c7c1004f0cba697b0f207f785e"
+    },
+    {
+      "label": "pythia-160m-48000",
+      "bytes": 649308728,
+      "sha256": "e6c5da941e54b850636538215dee55b82a58faaa12778dca995cfa4cd6ac7ff8",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "c83fead2625ce5b63c9165ab0509039d68c8478c51037fe03ebcae1d458f1f6c"
+    },
+    {
+      "label": "pythia-160m-64000",
+      "bytes": 649308728,
+      "sha256": "0e054244779c34938b39db958396bf840c0ab22dac4fc172d6cd96d270ce5859",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "3204294352c47c4d7a42de386eb0ffd3c0f8d06952b541aef53dca6ecab70e10"
+    },
+    {
+      "label": "pythia-160m-80000",
+      "bytes": 649308728,
+      "sha256": "d9048c7a95de7a455816d03a55ae7dc9521da0ebed883b23072df7a7d951846f",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "68470070abaa686b8163a408dff8ee66b65c8e328edd9cccf19b1d7a616b0899"
+    },
+    {
+      "label": "pythia-160m-96000",
+      "bytes": 649308728,
+      "sha256": "c0a0cfe72389a4c9fe8d910b4c427bf7b30107b2574d88f9d31907dae3fab5eb",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "5f177e74824709e58a7ec6897f9490b8eed3f8dca580a4b8003c2787d8338f46"
+    },
+    {
+      "label": "pythia-160m-112000",
+      "bytes": 649308728,
+      "sha256": "c37214eeea7514680e940ad9993fd29e7f12eb27ae997b47b3089083da6f1061",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "b5ca47fad743c104e7e89e227d0af72430167906740ca58d5d9c9e2aa304ade9"
+    },
+    {
+      "label": "pythia-160m-128000",
+      "bytes": 649308728,
+      "sha256": "49b4a32e08ceba8e9a3cb9cff0d224868736642afc6ff688c050725cad66e887",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "3eff7ee23179a0db7b90a60429a1dbdbceeb8155432b8e903bfabef10962d3d8"
+    },
+    {
+      "label": "pythia-160m-143000",
+      "bytes": 649308728,
+      "sha256": "d829d1a5cf66032491679d64c5b18e85b82d37833a99c346905668b8553084d5",
+      "prefix_bytes": 49720,
+      "prefix_sha256": "3560d9ee063c5272deae64b9ce1190867ac0afc3914b146530011fd8050e0e02"
+    },
+    {
+      "label": "SmolLM2-135M",
+      "bytes": 269060552,
+      "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+      "prefix_bytes": 63304,
+      "prefix_sha256": "a4f4fc3e5bfb5a6fda4d55ef9ee11792f226696d25ab696dd70261dc0f57bea9"
+    },
+    {
+      "label": "SmolLM2-360M",
+      "bytes": 723674912,
+      "sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f",
+      "prefix_bytes": 65440,
+      "prefix_sha256": "c3c026b7b23a4667731b0171fd60ab6771838b5bdb651a5311d9d35e5b69b727"
+    },
+    {
+      "label": "Qwen2.5-0.5B",
+      "bytes": 988097824,
+      "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+      "prefix_bytes": 65056,
+      "prefix_sha256": "34d7f63a76ca560ba9bb50e3bb3adaf1475210bb71fbf0e8530856acb4df0d3c"
+    }
+  ]
+}

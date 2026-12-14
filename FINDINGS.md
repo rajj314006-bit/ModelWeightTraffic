@@ -1,5 +1,7 @@
 # Can network traffic cause a model to form?
 
+For the newer file-download experiments see [prefix predictions and early execution](progressive/README.md). The results below cover application events.
+
 **Yes, when a receiver knows how to learn from those messages.** In this experiment, two complete language models reached known weights during training. A separate result shows why the messages alone cannot reveal the original service’s weights. We found another model that gave every observed training answer and changed every answer on the test set.
 
 ## Follow one message

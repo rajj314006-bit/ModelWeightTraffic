@@ -1,4 +1,47 @@
-# Traffic Weight Lab
+# ModelWeightTraffic
+
+**How much can you learn about an AI model before its download finishes?**
+
+This project tests three ways to answer that question. A local checker
+recognizes weight files across sites. A neural predictor estimates a narrow
+language metric from the beginning of an ordinary file. A cooperating publisher
+can send a rough version of every layer first so the recipient can run it.
+Each provides a different kind of evidence.
+
+[Download checker and Windows guide](docs/DOWNLOADS.md) ·
+[Experiments and results](progressive/README.md) ·
+[Mathematical limits](progressive/WIRE.md) ·
+[MIT license](LICENSE)
+
+## Try the local checker
+
+Use Python 3.11 or later from the repository root. On Windows, `py` can
+replace `python`. The two commands below use a bundled test file.
+
+```bash
+python -m pip install .
+python -m traffic_weights.guard check data/replay/base_128.safetensors
+```
+
+A complete match reports `byte_match`. To watch a folder you control, run
+`python -m traffic_weights.guard watch PATH_TO_FOLDER` and start a new
+download there. Use Ctrl+C to stop. The observer reads ordinary application
+bytes **after** the client decrypts them. It never sees URLs or sends a
+report. It does not inspect other devices, install a root certificate,
+or block downloads. Unknown models remain available.
+
+| Question | Measured evidence | Limit |
+| --- | --- | --- |
+| Can a client recognize a file before completion? | [Three live public transfers](progressive/evidence/downloads.json) from GitHub and Hugging Face produced candidates after 32,792 to 41,264 bytes. | A changed last bit still produced the same candidate. Only the complete hash detected the difference. |
+| Can an ordinary prefix predict behavior? | On 96 related Pythia checkpoints a small neural model estimated language loss with [0.190 bits/byte mean absolute error](progressive/README.md) versus 0.555 for a training mean. | A simpler linear model did better on the late-only comparison. There are only four training trajectories. |
+| Can any early decisions be proved? | Given complete hidden states, [112 of 192](progressive/evidence/projection.json) four-choice decisions were certain using 8,448 of 16,384 raw readout bytes. | This bound covers the final projection alone. A whole-model preview has different hidden states. |
+
+The download checker compares local file fingerprints. The statistical
+experiments are separate commands. A user can [verify independent signed
+reviews](docs/DOWNLOADS.md#independent-signed-evaluations) and decide what
+evidence to trust. File identity alone says nothing about safety.
+
+## Original study · Traffic Weight Lab
 
 Can an application recognize the moment a local model reaches a known
 weight set, then use that model to predict the next reply?

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "traffic-weight-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compile approved application events into a local model and test exact weight formation and behavior"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -14,6 +14,7 @@ dependencies = ["numpy>=1.26,<3"]
 
 [project.optional-dependencies]
 compiler = ["torch==2.9.1"]
+review = ["cryptography>=43,<51"]
 theta = [
     "torch==2.9.1",
     "wsl-theta==1.0.2",
@@ -25,12 +26,13 @@ theta = [
 
 [project.scripts]
 traffic-weights = "traffic_weights.cli:main"
+traffic-weight-check = "traffic_weights.guard:main"
 
 [tool.setuptools]
 packages = ["traffic_weights"]
 
 [tool.setuptools.package-data]
-traffic_weights = ["theta-release.json","theta-shapes.json"]
+traffic_weights = ["theta-release.json","theta-shapes.json","public-weights.json"]
 
 [tool.ruff]
 line-length = 100

@@ -1,5 +1,7 @@
 # Guide to the lab
 
+Start with [the local file checker](docs/DOWNLOADS.md) and [the partial-transfer research](progressive/README.md) for the new download work. This guide covers the original lab.
+
 Read the [report](reports/traffic-and-model-weights.pdf) for the results and
 [README](README.md) for setup. Build the standalone HTML with `make web`.
 It needs no Python installation to view. [METHODS](METHODS.md) defines the measures.

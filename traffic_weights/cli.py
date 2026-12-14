@@ -120,8 +120,14 @@ def compile_stream(args):
 
 
 def main(argv=None):
+    tokens = sys.argv[1:] if argv is None else argv
+    if tokens and tokens[0] == "guard":
+        from .guard import main as guard_main
+
+        return guard_main(tokens[1:])
     p = argparse.ArgumentParser(prog="traffic-weights", description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
+    sub.add_parser("guard", help="Inspect a local model file, stream or download folder")
     c = sub.add_parser("compile", help="Lower paired JSON lines into a local model")
     c.add_argument("--schema", type=Path, required=True)
     c.add_argument("--events", type=Path, required=True, help="JSONL file or - for standard input")

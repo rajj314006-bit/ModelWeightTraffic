@@ -1,0 +1,354 @@
+{
+  "files": [
+    {
+      "case": "original",
+      "bytes": 992216,
+      "sha256": "d6780cb485baead88d486c776cce9b05add1edcf076a3be80dd11c455a5c8dfd",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 1496,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "seconds": 0.0001664160008658655
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 34264,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.00022898799943504855
+        },
+        {
+          "status": "byte_match",
+          "bytes_checked": 992216,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "matches": [
+            "lab/base_128"
+          ],
+          "seconds": 0.002170699000998866
+        }
+      ]
+    },
+    {
+      "case": "same_prefix_one_bit_changed",
+      "bytes": 992216,
+      "sha256": "d368af3a857fa5a45a0cc4adba71be9209215b39ec0b2fcd21b1c2dc7f7746b8",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 1496,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "seconds": 9.678300193627365e-05
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 34264,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.00014996200116002
+        },
+        {
+          "status": "digest_mismatch",
+          "bytes_checked": 992216,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.0013797900028293952
+        }
+      ]
+    },
+    {
+      "case": "missing_last_byte",
+      "bytes": 992215,
+      "sha256": "2e4f36c4ac590ce59f43cfd68bf3271fefb0e206415284be12d302df4d81a670",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 1496,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "seconds": 5.7515000662533566e-05
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 34264,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.0001031319989124313
+        },
+        {
+          "status": "incomplete",
+          "bytes_checked": 992215,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.001281925000512274
+        }
+      ]
+    },
+    {
+      "case": "trailing_byte",
+      "bytes": 992217,
+      "sha256": "4f7dcef9b2ba3c5a2b478b7ea0d8ecde254c281f9a38eb1e1ae2cafcc2148045",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 1496,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "seconds": 7.63729985919781e-05
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 34264,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.00012319199959165417
+        },
+        {
+          "status": "length_mismatch",
+          "bytes_checked": 992217,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.001429713000106858
+        }
+      ]
+    },
+    {
+      "case": "unlisted_tensor",
+      "bytes": 344,
+      "sha256": "7e584a14c75619b554048b02eb7139041ef781e5ba974ac8b369fac75125837f",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 88,
+          "format": "safetensors",
+          "tensors": 1,
+          "expected_bytes": 344,
+          "seconds": 4.8121000872924924e-05
+        },
+        {
+          "status": "unlisted",
+          "bytes_checked": 344,
+          "format": "safetensors",
+          "tensors": 1,
+          "expected_bytes": 344,
+          "seconds": 5.499200051417574e-05
+        }
+      ]
+    },
+    {
+      "case": "archive",
+      "bytes": 919313,
+      "sha256": "9301aae60f406d63edbe08ef1d4f607444222c8774d456ddd602b3efa8b5297a",
+      "events": [
+        {
+          "status": "unrecognized",
+          "bytes_checked": 919313,
+          "seconds": 0.0011377420014468953
+        }
+      ]
+    },
+    {
+      "case": "ordinary_text",
+      "bytes": 40,
+      "sha256": "71ca500fd3a71ab04569f1bb6d359219e17d8b578c0af55d153a89a4b37245e3",
+      "events": [
+        {
+          "status": "unrecognized",
+          "bytes_checked": 40,
+          "seconds": 6.800000846851617e-06
+        }
+      ]
+    },
+    {
+      "case": "invalid_header",
+      "bytes": 84,
+      "sha256": "7f20b492d500690776109ca9d85c6326cb158d29ef0601044dad551ecd1f1483",
+      "events": [
+        {
+          "status": "unsupported",
+          "bytes_checked": 84,
+          "seconds": 5.408001015894115e-06
+        }
+      ]
+    },
+    {
+      "case": "offline_opaque_control",
+      "bytes": 992216,
+      "sha256": "ad5b0e7b3b46895d6c0b76a26f043f04547d287bfabfc6eebc75771e3a1eabc9",
+      "events": [
+        {
+          "status": "unrecognized",
+          "bytes_checked": 992216,
+          "seconds": 0.0012958959996467456
+        }
+      ]
+    }
+  ],
+  "folder": {
+    "new_files": 6,
+    "preexisting_ignored": 1,
+    "transitions": [
+      "incomplete",
+      "prefix_match",
+      "byte_match"
+    ]
+  },
+  "https": [
+    {
+      "service": "GitHub",
+      "bytes": 992216,
+      "sha256": "d6780cb485baead88d486c776cce9b05add1edcf076a3be80dd11c455a5c8dfd",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 1496,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "seconds": 0.003459749998000916
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 34264,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "seconds": 0.004046163998282282
+        },
+        {
+          "status": "byte_match",
+          "bytes_checked": 992216,
+          "format": "safetensors",
+          "tensors": 16,
+          "expected_bytes": 992216,
+          "candidates": [
+            "lab/base_128"
+          ],
+          "matches": [
+            "lab/base_128"
+          ],
+          "seconds": 0.022779357997933403
+        }
+      ]
+    },
+    {
+      "service": "Hugging Face",
+      "bytes": 28143920,
+      "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 8496,
+          "format": "safetensors",
+          "tensors": 76,
+          "expected_bytes": 28143920,
+          "seconds": 0.0006877939995320048
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 41264,
+          "format": "safetensors",
+          "tensors": 76,
+          "expected_bytes": 28143920,
+          "candidates": [
+            "pythia-14m-143000"
+          ],
+          "seconds": 0.0008086519992502872
+        },
+        {
+          "status": "byte_match",
+          "bytes_checked": 28143920,
+          "format": "safetensors",
+          "tensors": 76,
+          "expected_bytes": 28143920,
+          "candidates": [
+            "pythia-14m-143000"
+          ],
+          "matches": [
+            "pythia-14m-143000"
+          ],
+          "seconds": 1.5463138049999543
+        }
+      ]
+    },
+    {
+      "service": "Hugging Face",
+      "bytes": 105454432,
+      "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+      "events": [
+        {
+          "status": "format_candidate",
+          "bytes_checked": 24,
+          "format": "gguf_header_only",
+          "tensors": 272,
+          "seconds": 0.00017191399820148945
+        },
+        {
+          "status": "prefix_match",
+          "bytes_checked": 32792,
+          "format": "gguf_header_only",
+          "tensors": 272,
+          "candidates": [
+            "SmolLM2-135M-Instruct-Q4_K_M.gguf"
+          ],
+          "seconds": 0.00027828999736811966
+        },
+        {
+          "status": "byte_match",
+          "bytes_checked": 105454432,
+          "format": "gguf_header_only",
+          "tensors": 272,
+          "candidates": [
+            "SmolLM2-135M-Instruct-Q4_K_M.gguf"
+          ],
+          "matches": [
+            "SmolLM2-135M-Instruct-Q4_K_M.gguf"
+          ],
+          "seconds": 6.383721227997739
+        }
+      ]
+    }
+  ]
+}

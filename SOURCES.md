@@ -253,3 +253,54 @@ The release packages a compiled graph as a .pt2 artifact. Our fresh builds run o
 Weinberger et al. · ICML 2009, revised preprint 2010
 
 Section 2 introduces signed hashing. We use a fixed feature map for short requests. Its BLAKE2b convention, dimensions and results are specific to this implementation.
+
+## Model file transfer and early evaluation
+
+**[Pythia](https://arxiv.org/abs/2304.01373)** and the
+[release repository](https://github.com/EleutherAI/pythia)
+
+The public training checkpoints permit a comparison across both size and
+step. The paper describes the original suite. The 14M and 31M releases used
+here are later additions. Shared training trajectories limit the strength
+of any cross-model claim. [Exact pins](progressive/releases.json)
+
+**[Predicting Neural Network Accuracy from Weights](https://arxiv.org/abs/2002.11448)**
+and [Equivariant Architectures for Learning in Deep Weight Spaces](https://arxiv.org/abs/2301.12780)
+
+These studies motivate testing learned representations against simple
+statistics. A prefix of serialized vocabulary weights is a much narrower
+input than a complete network. Permutations and different model families
+can change the relationship between statistics and behavior.
+
+**[Any-Precision LLM](https://arxiv.org/abs/2402.10517)** and
+[Matryoshka Quantization](https://arxiv.org/abs/2502.06786)
+
+Multi-precision representations and nested precision are established
+prior work. The [local codec](progressive/WIRE.md) explores a reversible
+file delivery order, explicit byte accounting and prefix-only evaluation.
+It uses no calibration or retraining. It does not reproduce these papers'
+algorithms, kernels or performance claims.
+
+**[GPTQ](https://arxiv.org/abs/2210.17323)** and
+[LLM in a flash](https://arxiv.org/abs/2312.11514)
+
+Post-training quantization and storage-aware inference offer stronger
+engineering alternatives than a naive byte split. The uniform block
+control here is intentionally simple. No comparison with trained or
+hardware-optimized quantizers has been run.
+
+**[Safetensors layout](https://github.com/huggingface/safetensors#format)**,
+[GGUF layout](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md),
+[HTTP range semantics](https://www.rfc-editor.org/rfc/rfc9110#section-14)
+and [TLS 1.3 records](https://www.rfc-editor.org/rfc/rfc8446#section-5)
+
+The first two describe recognizable file structures. HTTP ranges make
+prefix-only experiments possible. TLS explains why the observer sits
+inside the recipient's application boundary and sees no encrypted traffic.
+
+**[Ed25519](https://www.rfc-editor.org/rfc/rfc8032)** and
+[cryptography verification API](https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/)
+
+The optional [signed-review example](traffic_weights/review.py) verifies
+a specific key and claim locally. Signature validity alone cannot evaluate
+a model or the reviewer's judgment.
