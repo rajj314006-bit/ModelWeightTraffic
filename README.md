@@ -233,4 +233,4 @@ their full weights and the external Bitext records.
 Original code is under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md)
 for third-party licenses and model provenance. Keep those notices with
 redistributions. See [contributing and publication](CONTRIBUTING.md) for
-a clean local release and GitHub setup. A [Twitter / X reply and optional thread](TWITTER.md) summarize the results for sharing after publication.
+a clean local release and GitHub setup.
