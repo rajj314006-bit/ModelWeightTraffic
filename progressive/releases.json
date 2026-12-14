@@ -1,0 +1,646 @@
+{
+  "pythia-14m": {
+    "repo": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "metadata": {
+      "config.json": {
+        "bytes": 698,
+        "sha256": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17"
+      },
+      "tokenizer.json": {
+        "bytes": 2114042,
+        "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4834,
+        "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+      },
+      "special_tokens_map.json": {
+        "bytes": 441,
+        "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+      }
+    },
+    "checkpoints": {
+      "0": {
+        "revision": "56079904bb80b7f36d3b794089f146e7a4d6efae",
+        "bytes": 28143920,
+        "sha256": "495e509ae82ddbe9cf39558a13b10973822c7bcedd0c6fd7d3225620b9e2edb5"
+      },
+      "4": {
+        "revision": "de985e60a7337d37f0eb3bc628d0b16c8202947c",
+        "bytes": 28143920,
+        "sha256": "dd73d4daf939090799305b159558e955b57a9553bdd6e76ae35b87e2bd8f4118"
+      },
+      "16": {
+        "revision": "b3819bb4ea5715cf5b9454428aa746cb6f61c953",
+        "bytes": 28143920,
+        "sha256": "4a8158144b747a0bb249f5d5e6e91c68b78602305d92251907c646826d937f51"
+      },
+      "32": {
+        "revision": "6eae4186e80772e4f571b94526ea7e7348b5e011",
+        "bytes": 28143920,
+        "sha256": "88a3985e028657fa5754b0132eb49570e22fdbb8def2d8211c89a507e00bfcf7"
+      },
+      "64": {
+        "revision": "34ae3b5dc9c67591eaa0d394440b2c2d3752a143",
+        "bytes": 28143920,
+        "sha256": "d8d2526f37980c0a8fc402ccd8d9360217a1d5591c1d4f5ba979e443e6c73df1"
+      },
+      "128": {
+        "revision": "3a5eb43ebee7160010d65f7162fd09eb1ae543e2",
+        "bytes": 28143920,
+        "sha256": "21111152279ffd687f9b0275229e00595585b4ea1f6a64fc2c7f0622fb48a467"
+      },
+      "256": {
+        "revision": "f102f5014c71a573c3dab96838d46989345b9a51",
+        "bytes": 28143920,
+        "sha256": "e8e5503624ed604b466c13f893ef5affa50b46139fc2719f86989f662f4105a6"
+      },
+      "512": {
+        "revision": "64c08eedb345bd7766b4283febb672eb04e993ba",
+        "bytes": 28143920,
+        "sha256": "79bc00ca3a953c902efa9fc2a322b6590749af213ca97129e903d1859d655353"
+      },
+      "1000": {
+        "revision": "5b020995bfc7aee2931b0f35bd70cf7ee8b1db62",
+        "bytes": 28143920,
+        "sha256": "acc2b8045b54b406bcec99962f91e60202d448a00231669ee3674cab234eb244"
+      },
+      "2000": {
+        "revision": "55c108a1bc50cc1c118276ac6c592725636531c7",
+        "bytes": 28143920,
+        "sha256": "37b7abc5bc4c0a884c8fbf959e0278d549af2fcea8eb40f21e8f56a84ce05ac7"
+      },
+      "3000": {
+        "revision": "ce5c3df65194d4e4baab60f677da33e14b8ed030",
+        "bytes": 28143920,
+        "sha256": "9ba55ad68bf42d96f696b70bfc38628f75a6dcbfc55d076023018edf252b66ec"
+      },
+      "4000": {
+        "revision": "b60dbd5b25fd86556d353656317f0f9bddd0116a",
+        "bytes": 28143920,
+        "sha256": "80cafd66efcd3c44d192677725b8b0eadd33403a3b3799acc152a43bcdf3e91b"
+      },
+      "8000": {
+        "revision": "7eaf1fcd5df4240021dad46cf103e58d53ed5f9e",
+        "bytes": 28143920,
+        "sha256": "69635c20add8f9482b8f3778fef6b1c299b2ed93a5461b462b062a155f84756d"
+      },
+      "12000": {
+        "revision": "e70c0676f3e0063cab04bcecf9968bb9106dadb2",
+        "bytes": 28143920,
+        "sha256": "9b7e9ad2676cd984e759a3d9ded969cfe713fcb9909d3edc4ed9a7d71d5c9e8d"
+      },
+      "16000": {
+        "revision": "1832f3521343e1a8f388214152ac72226d7804d5",
+        "bytes": 28143920,
+        "sha256": "9a6b6e44eb4bfcd4eeb838ebd6787d29f5d32c7007cdce49c9431355d6a18875"
+      },
+      "24000": {
+        "revision": "5e3233dc82100c1ee3766a87e29922eaf75fb69d",
+        "bytes": 28143920,
+        "sha256": "e572e5cfbd422c173f8af10d6b47e5b40e56b6323add51e48ed5891940ed8a8c"
+      },
+      "32000": {
+        "revision": "33df84a2cb76e6f4e4ff9d51e2fccd636cd7fcad",
+        "bytes": 28143920,
+        "sha256": "1623e76922e57ca6a069dd63421d6e5d551f0b3560efab6dfaacdb1e98a8f567"
+      },
+      "48000": {
+        "revision": "567c9ae53625f37e4951a7589e8a4c787fe77825",
+        "bytes": 28143920,
+        "sha256": "ef883e42c275e2f7d1a9946d07b7df1d4d94e8f91f725f7f7a7f450f16bc569c"
+      },
+      "64000": {
+        "revision": "7bd2eaaf66022cb4ec8d1811704ba939bc4a53c5",
+        "bytes": 28143920,
+        "sha256": "b0a3043c5439763023203afb86a4c1edc1ed2cca3a4b32f165361baaaf9c9880"
+      },
+      "80000": {
+        "revision": "9c92e49247d7387bb63955f63c124ca92554ba88",
+        "bytes": 28143920,
+        "sha256": "6c98c053d5593735f4743cac96692414a922a1321bae7ebeec7e3e5496fa9723"
+      },
+      "96000": {
+        "revision": "374e0654c525e01c1e55731fb088cf1dd039f472",
+        "bytes": 28143920,
+        "sha256": "3caacc92360ba9dfd8ad851d61ac6ae47e4855fd801c5c7fdc5e6fedc0c98edf"
+      },
+      "112000": {
+        "revision": "621bda8515540f0e73ad39ad09606180d31dca3e",
+        "bytes": 28143920,
+        "sha256": "94c3134d157ac3e1c6fe7140c0788d79a27b57b32f1b966454ebb93afcf21df8"
+      },
+      "128000": {
+        "revision": "db784253a58eeaae4bad0ed27b889da2c542796a",
+        "bytes": 28143920,
+        "sha256": "fabbf03d511d37360e9acf3b90049b5551813789cc32e9655013a7023990b946"
+      },
+      "143000": {
+        "revision": "f1545025bb394553a7f4e547db0874886f05ef9c",
+        "bytes": 28143920,
+        "sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"
+      }
+    }
+  },
+  "pythia-31m": {
+    "repo": "EleutherAI/pythia-31m",
+    "revision": "e556ace21b489575e94e9d50b6dad2fcc7419679",
+    "metadata": {
+      "config.json": {
+        "bytes": 699,
+        "sha256": "ce09b4fa1e222251cda8f5cf0c279b6e45ceb28979ffa1465bd081d045ca3b4b"
+      },
+      "tokenizer.json": {
+        "bytes": 2114042,
+        "sha256": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
+      },
+      "tokenizer_config.json": {
+        "bytes": 4834,
+        "sha256": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+      },
+      "special_tokens_map.json": {
+        "bytes": 441,
+        "sha256": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c"
+      }
+    },
+    "checkpoints": {
+      "0": {
+        "revision": "6c31e2ad5cd19cbd49bff6f9cb44a4666cdb9d3b",
+        "bytes": 60997960,
+        "sha256": "a826e0c48ca8edfb508c5e81bb65d25b1fd2a9fa019e432231deccdd51f00ce1"
+      },
+      "4": {
+        "revision": "8bca1b45a46411bd734985a82a614924b031d225",
+        "bytes": 60997960,
+        "sha256": "34d5058a502824b1431808177e2400ace3d99d7d612d445858df8880546957c7"
+      },
+      "16": {
+        "revision": "899d28a30547348ca6d982562d6496978295392d",
+        "bytes": 60997960,
+        "sha256": "9ca1a8191bc5e43c1b6626aa4d855a84370fb97e6df48ca774aa5108acbab516"
+      },
+      "32": {
+        "revision": "1275c8cb3a6a6e1eb93627dd793fce2c512de6ed",
+        "bytes": 60997960,
+        "sha256": "9ef717d6a7fa46b5856dd45885c0ac293831c9fef47e9570f5621785f0485404"
+      },
+      "64": {
+        "revision": "c24dc9a0c2c3c0e0b13b9f235c868df5351fbfe5",
+        "bytes": 60997960,
+        "sha256": "f13cc616a47fb8fc51971af46a5599099d90541630b3231b7c1f7f6c1dfd2444"
+      },
+      "128": {
+        "revision": "c59327bf5ac7e6bec99c07d3bc6a3090ec3ea6b2",
+        "bytes": 60997960,
+        "sha256": "4e7b9ff75a013cdab7595868cb9a7bc90d1634ad7d994c52faa090dd97327c39"
+      },
+      "256": {
+        "revision": "72ee7ffb98c058254b309c12d37badb24967c933",
+        "bytes": 60997960,
+        "sha256": "19d8b6ec40ab196b3ec0c6018db7ceae1b0256af32a562692eb3dbb0bda35e95"
+      },
+      "512": {
+        "revision": "592753ea46063c0ecf5b55a08a69ca8b5720f4fc",
+        "bytes": 60997960,
+        "sha256": "ed9f31aea14f15a3ed009a88a17faa51ad85256a8482323447a241f32cf1d0cc"
+      },
+      "1000": {
+        "revision": "19fc7af4937db4f375e7d2bdaed1703cc8d7b48c",
+        "bytes": 60997960,
+        "sha256": "cbcef31e715195092c81ae9c5617301c2709ef035cbe4081ac7e35691accafc3"
+      },
+      "2000": {
+        "revision": "4dce242b89305c167a248d6b86b5658161790384",
+        "bytes": 60997960,
+        "sha256": "47a24131eefd6df24354b60de09ede6b594f4fcb56ee61d938c2a8e0967c6e11"
+      },
+      "3000": {
+        "revision": "2754b9acfb8643bbb52d457088b32cf0af2e4402",
+        "bytes": 60997960,
+        "sha256": "38f0775e15d3296872989ce5ddf5ddce959e59def7c18d4f2596e7ab66974d67"
+      },
+      "4000": {
+        "revision": "bbfa2881d8e598ad6dde840d85003daa42a72ef0",
+        "bytes": 60997960,
+        "sha256": "a52c72040f26905c150840bdc3523d76ff019172eae069e4559f0839492134dc"
+      },
+      "8000": {
+        "revision": "dd882b8e530f447d32dc8a0ee94a30552f49fc75",
+        "bytes": 60997960,
+        "sha256": "a1ade3c64e6d231dc699069ccd78309163c989e1257b9ef85f1f5a91ff668365"
+      },
+      "12000": {
+        "revision": "527b17377c230f6cf7fa4e412e2c94e7443a1b38",
+        "bytes": 60997960,
+        "sha256": "14497c04236cef61ab070785e1c09d3d110957d53e0ac92e126bdf59f138974a"
+      },
+      "16000": {
+        "revision": "833809a9886fc07bb29bf8758041c41a084613bc",
+        "bytes": 60997960,
+        "sha256": "e7d1748e2b09cae1ecb2cfff9838ffe87f71cd1be3aee5027303946cb0106940"
+      },
+      "24000": {
+        "revision": "b60b907a7f8437b190fadbd53102f1f8c2f91696",
+        "bytes": 60997960,
+        "sha256": "c804d7e700f72513484b9143c8ed5a848b43136611ad151ca5f462147916c8ce"
+      },
+      "32000": {
+        "revision": "c42e022e9e8007ce289d58e8b54593dc3a7615b3",
+        "bytes": 60997960,
+        "sha256": "9474bd6ec84db37111d5c274df07c4100016cda77e2b692598b6e6aad0a05058"
+      },
+      "48000": {
+        "revision": "f270d62d48ff36d13b6e105e9902a8522fba1849",
+        "bytes": 60997960,
+        "sha256": "46ce2ef182b3198f75f6c2cda29a2a33cefc7da943ef40bfe288d4e188ece04a"
+      },
+      "64000": {
+        "revision": "217f29914f9800191e29ca647beb34d46166f896",
+        "bytes": 60997960,
+        "sha256": "8fef9f2632727422105627b1f6f1a0f7c025dbdc69b0c2f249985a2b50bb6c1d"
+      },
+      "80000": {
+        "revision": "cd92769d2b2ec19f1d4a39a2a179ba3b85606714",
+        "bytes": 60997960,
+        "sha256": "09a5bbb04ecc4aec8f7ea0692143c12e12347d4e1079dc82d94cc7c90562c9d0"
+      },
+      "96000": {
+        "revision": "bc7d50bdb33e883af5dd70f2799d62b2ec165a70",
+        "bytes": 60997960,
+        "sha256": "431eafa10fc73c84bb7e3a1aa6cfe2ba69ed9a44d1df72888da7687f485be647"
+      },
+      "112000": {
+        "revision": "6b05b8cac75be9404fddb9d913c9ccb5df51761e",
+        "bytes": 60997960,
+        "sha256": "c310d2738a451502f8b7a99b61b58da0df07254f58896f5445972a597684b625"
+      },
+      "128000": {
+        "revision": "fefd9f4cb544cb8760921681dd991191c672e0cc",
+        "bytes": 60997960,
+        "sha256": "dd83b746cc0f1f5f50ea403215a2900479602410ef6e77b8480cc479ee57e93e"
+      },
+      "143000": {
+        "revision": "64a34c7c2df1205e54774d9802b753ece2f6d697",
+        "bytes": 60997960,
+        "sha256": "02ddadd516061264cd44b47c84ae49c6641f869e6d3f06c7d0e4855f31e34059"
+      }
+    }
+  },
+  "pythia-70m": {
+    "repo": "EleutherAI/pythia-70m",
+    "revision": "a39f36b100fe8a5377810d56c3f4789b9c53ac42",
+    "metadata": {
+      "config.json": {
+        "bytes": 567,
+        "sha256": "002050231a9b1ec3ac77aa6b9b3bbdc4d923f4068a7dd33b8da72a9bd6ad9a43"
+      },
+      "tokenizer.json": {
+        "bytes": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "bytes": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "special_tokens_map.json": {
+        "bytes": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      }
+    },
+    "checkpoints": {
+      "0": {
+        "revision": "87c8ac0ba129db9b084502d341c6ca8dec0fa01f",
+        "bytes": 281715176,
+        "sha256": "17a077abfddb6c589091e292adfcc2ee82d39bfd839f5dd80aaaea42861aaf8e"
+      },
+      "4": {
+        "revision": "667d937e64f611069848ed310ddb5ce971a3b0a9",
+        "bytes": 281715176,
+        "sha256": "cf8a0b16691ab56ed52e5c6ace2c14f99637e7de755eba9ee3b113417d996223"
+      },
+      "16": {
+        "revision": "5c0d74a21b396702bc039b2edc707b33e1f20878",
+        "bytes": 281715176,
+        "sha256": "c93333b4a7b6ca6337b5616167aac28a025c1a9b28763e240c904fc504a3ad09"
+      },
+      "32": {
+        "revision": "c725522d164fe1d0719cb1a347713360a4ce9f4e",
+        "bytes": 281715176,
+        "sha256": "9b97d2d5e18bac8840afa849b325560bb9eaa17f74c98043a28a5920e3038fb5"
+      },
+      "64": {
+        "revision": "da06e97c1e155237b6296b223be599cbe95ad100",
+        "bytes": 281715176,
+        "sha256": "d6091e017aeea5319a2209bf95c71ecfc44a71302eb2553135bce3a834ad4616"
+      },
+      "128": {
+        "revision": "190bf8d97191a06f07ab8cd27f5fbbe8465318be",
+        "bytes": 281715176,
+        "sha256": "ba9d941fd9c728e7d1922e5238a5572198080eb7b74b33bb6f18ae5fcdba4089"
+      },
+      "256": {
+        "revision": "24103a01f40aa96f0b3b9b4b29156b006e47b978",
+        "bytes": 281715176,
+        "sha256": "6a3b6e565abda0ee0144b58b2bfd60d2ee4d3ceacf4d62117a3cd40fb9d3105e"
+      },
+      "512": {
+        "revision": "8c6e2534e332a9122404629fdb4bac11bf68689c",
+        "bytes": 281715176,
+        "sha256": "a46bd4c254e28664926b12762616596de5783608ca5403765586c126bdf5bcd4"
+      },
+      "1000": {
+        "revision": "0fa739a8417c3c7d2a98ed3b283cacec67fd61df",
+        "bytes": 281715176,
+        "sha256": "09883f904c4a50de85c682cdfa0434aaf34e62392fe883e58410d12d39b1ee88"
+      },
+      "2000": {
+        "revision": "978373d6e469beb1131434e60a4c3cad051620a2",
+        "bytes": 281715176,
+        "sha256": "2797aae83a6f65521e58345929853ff176890161743afee9db3d030b72f7bb90"
+      },
+      "3000": {
+        "revision": "58dcbb5909a770307c4e857ba0d74e2343cbf406",
+        "bytes": 281715176,
+        "sha256": "da2767b663c1a80cecd89c33f182cbba924de43e6474c51f214d1b2e807e7b4a"
+      },
+      "4000": {
+        "revision": "904ea85340922718b8b68c56f9ee1fef30bb313a",
+        "bytes": 281715176,
+        "sha256": "b10ada55ab1e229e1d05dab06e9bb965da1c74d161b52843c73e4acba7945f67"
+      },
+      "8000": {
+        "revision": "f912434e6d0ecb727c8dbe3721de8749a29f92c1",
+        "bytes": 281715176,
+        "sha256": "388e90b4782d56d058ebc40a204ab7f6072044aa539116ab425874d9996c1c9e"
+      },
+      "12000": {
+        "revision": "54b5a8b15fdf9309bd0985a2a5ebbec7f1dabb9e",
+        "bytes": 281715176,
+        "sha256": "962c6fac29c05e353b606483d04cad2d39af3a53cee6cbba1903f515c3db9e2a"
+      },
+      "16000": {
+        "revision": "0f7e8c5cf8516bd66e2d994c9468806e182616ca",
+        "bytes": 281715176,
+        "sha256": "4a4ac1f3df9a08c7a62aaf054d2695a60c433f6237e0fdc18058c119fb61f689"
+      },
+      "24000": {
+        "revision": "11cf52d47c9ee55822491093e56459b31618b9f7",
+        "bytes": 281715176,
+        "sha256": "63eed2e310e488cb847fb9d33baa45355488812f93bef4a07d9c0d4c1dcfcd94"
+      },
+      "32000": {
+        "revision": "9cfc9da903b5d222d871ad599891f113abb834e6",
+        "bytes": 281715176,
+        "sha256": "a0ef72a39b1a66d862f577bd1eeec50fa9fcc6ee2a7b460750597654fba10d14"
+      },
+      "48000": {
+        "revision": "963d0ddf8852ce1e02388c85dc0a70592efeff07",
+        "bytes": 281715176,
+        "sha256": "c2b3824c55e84952151e7a39b002591598e83815ec61548c574814f52c31302e"
+      },
+      "64000": {
+        "revision": "711835453cce260cc654b2db2ec0578693579b97",
+        "bytes": 281715176,
+        "sha256": "1f949b05258933218e36155e2e4460e2b1c668caf76b97eac36bac45bffd7bce"
+      },
+      "80000": {
+        "revision": "ffec934891d440fb1c3af1ea46e008e449276aad",
+        "bytes": 281715176,
+        "sha256": "9437b8e00456cc67ff34799677e55c19c348262b065d0bae6c9b4cc185e19ecb"
+      },
+      "96000": {
+        "revision": "4dfdd92f63db10d80feecea8a457cb5b786edcc9",
+        "bytes": 281715176,
+        "sha256": "bc2cb8f515ff951d6e521ead775c1f917ab2222fd3e95f269cf8a7e93f73693c"
+      },
+      "112000": {
+        "revision": "92f2eb949858a5eaa02a6021a18503c2765b0556",
+        "bytes": 281715176,
+        "sha256": "b8a11e99e9017868950df87f9a4dac89932f14d728e04dc4e185d7cfff23ac21"
+      },
+      "128000": {
+        "revision": "c037a4430fb15f849667c0ea1cb2487d8bb1b9b3",
+        "bytes": 281715176,
+        "sha256": "107abfd80920def849f3c6f29f4e9912a9ca50113dcc428a564896bf151f4ce6"
+      },
+      "143000": {
+        "revision": "de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852",
+        "bytes": 281715176,
+        "sha256": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272"
+      }
+    }
+  },
+  "pythia-160m": {
+    "repo": "EleutherAI/pythia-160m",
+    "revision": "50f5173d932e8e61f858120bcb800b97af589f46",
+    "metadata": {
+      "config.json": {
+        "bytes": 569,
+        "sha256": "76eb275107220e450d31258f792a2efcbee109d8b62ae0088260057dec06362f"
+      },
+      "tokenizer.json": {
+        "bytes": 2113710,
+        "sha256": "c24618a1b3e6a38167beff1c72cffd126c3a66254347304b50547d12c5f25624"
+      },
+      "tokenizer_config.json": {
+        "bytes": 396,
+        "sha256": "70e38394e494931c6f773ba41e19460dd4436526b852207367f04341b4066d3f"
+      },
+      "special_tokens_map.json": {
+        "bytes": 99,
+        "sha256": "6f50ab5a5a509a1c309d6171f339b196a900dc9c99ad0408ff23bb615fdae7ad"
+      }
+    },
+    "checkpoints": {
+      "0": {
+        "revision": "0cf035e7d55e9b2fbec7f2db0c0c32670146b9b1",
+        "bytes": 649308728,
+        "sha256": "87c169cd152db340535d6f330af0e2eed7578484ef2d23dd44ca90cbcc215ba7"
+      },
+      "4": {
+        "revision": "775a76e2c914090b27bd680349c66e43f392509b",
+        "bytes": 649308728,
+        "sha256": "f439cca676948fb51e78be61e7780d709f63a3e9a795e881a7340b9c506e5a00"
+      },
+      "16": {
+        "revision": "63c67c9feacd26ef4cf1e45c576fb4c6885ca9d2",
+        "bytes": 649308728,
+        "sha256": "2359ec82f01823c810395efb0c5f639179dac75c4494b14d74006909371d876e"
+      },
+      "32": {
+        "revision": "f57c3a9785c086ced0209404b7e14d6d0f1384da",
+        "bytes": 649308728,
+        "sha256": "6a1f47731a417a3efdaaa3de442c7f76d8424b8b14bd38caff79ce84a04d15db"
+      },
+      "64": {
+        "revision": "a9f1c3d4059850c7274aee198cb59578fb77802d",
+        "bytes": 649308728,
+        "sha256": "4e35c335ba4a406e601411831145eb388f4cfba4a03055fc981b21f5d114e479"
+      },
+      "128": {
+        "revision": "e08223aa854be50565a8513f9aab98187be4c023",
+        "bytes": 649308728,
+        "sha256": "94d0111e8ad40960bb7d2e0ad1a62d33101514de43eaa7f27fde9c596f0bd3bc"
+      },
+      "256": {
+        "revision": "5a8c103fce333776b946ec5d7a9beb8a24419f96",
+        "bytes": 649308728,
+        "sha256": "8df4e9a48f46499c406dcf1b176e24623f2f4e860d3c0982c4714aeb343d8a98"
+      },
+      "512": {
+        "revision": "700e8c2b860f97ff8fc55b237e75e92ada629553",
+        "bytes": 649308728,
+        "sha256": "5e1361a5f900cfda804cc377c21ca40aea5e6c6ac93f73b81be9f743656036d5"
+      },
+      "1000": {
+        "revision": "f711eaa4e5158955f6fcdff84a2145158b739f77",
+        "bytes": 649308728,
+        "sha256": "a9af4ab58fe527ac0c4bdd43d1834c0a2d2e28ce9527957668353c700b01311a"
+      },
+      "2000": {
+        "revision": "a4817f95aaebbfddd0763a6a027f5be6bd2c9246",
+        "bytes": 649308728,
+        "sha256": "480015741efece1ba8b1463a997e4cc774c7266881f0eb9cde1cbd11b0d5cb07"
+      },
+      "3000": {
+        "revision": "c700948d4999bd3f4a0b467e8d45e299f83dace1",
+        "bytes": 649308728,
+        "sha256": "516ef1d153082fbfbbd6dc0257a693783017d89d2ef3b9c25ab102d8b1584c0e"
+      },
+      "4000": {
+        "revision": "b0f0e0245cd0942bcf9389f4145bc9c8cd2517fd",
+        "bytes": 649308728,
+        "sha256": "0857241c666f85302201b5775a7d2921b642c79596486af93b42f6ebd5e423bb"
+      },
+      "8000": {
+        "revision": "efd022a43b3330576e60ae82bf5d71619f404997",
+        "bytes": 649308728,
+        "sha256": "e4cafcb5b8253abc15de490693dc592b7b7e195c015c5e3c3522d7ad40fbff40"
+      },
+      "12000": {
+        "revision": "8966908f744a05b888ac84ec098afec1467b4a95",
+        "bytes": 649308728,
+        "sha256": "3d7eb0c352687b2caef86a4ab67d164afb0efd6c6623472de66731849e98d60b"
+      },
+      "16000": {
+        "revision": "13af86250de4e88e9c788ba8d7fb5b0e8a4afb7a",
+        "bytes": 649308728,
+        "sha256": "b9cabaa6801bede34659808394d5b148bc5553eb47191b4c3385106afb34367c"
+      },
+      "24000": {
+        "revision": "0e42df784fc5743c2dde2746cff22153b9034850",
+        "bytes": 649308728,
+        "sha256": "16a7e11b2df928dcf823d22cde751ec3925ff1d410881ef65796bbc1fad8dae0"
+      },
+      "32000": {
+        "revision": "dfead30ed6021412baa93aac4dbb31f1ee82033d",
+        "bytes": 649308728,
+        "sha256": "837a7b56674b9563583343fb532f92704cc394da5970b19f8ac1a443aaeb6f0a"
+      },
+      "48000": {
+        "revision": "b4a0a404a63aa5946fbae0fc469426f685b1977b",
+        "bytes": 649308728,
+        "sha256": "e6c5da941e54b850636538215dee55b82a58faaa12778dca995cfa4cd6ac7ff8"
+      },
+      "64000": {
+        "revision": "aac0de458f9106a48f9e58f4ad7ba03f86753932",
+        "bytes": 649308728,
+        "sha256": "0e054244779c34938b39db958396bf840c0ab22dac4fc172d6cd96d270ce5859"
+      },
+      "80000": {
+        "revision": "c2b7e67a838512043ebf3fcfdeefa6ddec84a144",
+        "bytes": 649308728,
+        "sha256": "d9048c7a95de7a455816d03a55ae7dc9521da0ebed883b23072df7a7d951846f"
+      },
+      "96000": {
+        "revision": "aaf70579ac956a238ee7b6e95bfc31a7f699ffb6",
+        "bytes": 649308728,
+        "sha256": "c0a0cfe72389a4c9fe8d910b4c427bf7b30107b2574d88f9d31907dae3fab5eb"
+      },
+      "112000": {
+        "revision": "6800a8cbd19248c6461865e9af99562cbb0eefd2",
+        "bytes": 649308728,
+        "sha256": "c37214eeea7514680e940ad9993fd29e7f12eb27ae997b47b3089083da6f1061"
+      },
+      "128000": {
+        "revision": "aa5969a496f6b99bbd90d79505341c15d05e1eb7",
+        "bytes": 649308728,
+        "sha256": "49b4a32e08ceba8e9a3cb9cff0d224868736642afc6ff688c050725cad66e887"
+      },
+      "143000": {
+        "revision": "b56d9bee36300031aeea723b73c4d62ac7fa71a2",
+        "bytes": 649308728,
+        "sha256": "d829d1a5cf66032491679d64c5b18e85b82d37833a99c346905668b8553084d5"
+      }
+    }
+  },
+  "SmolLM2-135M": {
+    "repo": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "metadata": {
+      "config.json": {
+        "bytes": 704,
+        "sha256": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843"
+      },
+      "tokenizer.json": {
+        "bytes": 2104556,
+        "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "tokenizer_config.json": {
+        "bytes": 3658,
+        "sha256": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+      },
+      "special_tokens_map.json": {
+        "bytes": 831,
+        "sha256": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3"
+      }
+    },
+    "bytes": 269060552,
+    "sha256": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+  },
+  "SmolLM2-360M": {
+    "repo": "HuggingFaceTB/SmolLM2-360M",
+    "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+    "metadata": {
+      "config.json": {
+        "bytes": 689,
+        "sha256": "34f7801487078de7e434e19162c497e5cc6ff397080e40e8586627cb68a5168a"
+      },
+      "tokenizer.json": {
+        "bytes": 2104556,
+        "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+      },
+      "tokenizer_config.json": {
+        "bytes": 3658,
+        "sha256": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424"
+      },
+      "special_tokens_map.json": {
+        "bytes": 831,
+        "sha256": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3"
+      }
+    },
+    "bytes": 723674912,
+    "sha256": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f"
+  },
+  "Qwen2.5-0.5B": {
+    "repo": "Qwen/Qwen2.5-0.5B",
+    "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "metadata": {
+      "config.json": {
+        "bytes": 681,
+        "sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b"
+      },
+      "tokenizer.json": {
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      "tokenizer_config.json": {
+        "bytes": 7228,
+        "sha256": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+      }
+    },
+    "bytes": 988097824,
+    "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+  }
+}
