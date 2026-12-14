@@ -121,6 +121,7 @@ after any change.
 | `digest_mismatch` or `length_mismatch` | Content differs from expectations | Check whether the transfer is complete and verify against the publisher |
 | `unlisted` | Recognizable container, no matching local reference | Investigate locally if desired |
 | `unsupported`, `unrecognized` or `insufficient_data` | No supported conclusion | Do not infer what the content is |
+| `previous_match_invalidated` | A previously matched file changed or disappeared | Discard its earlier result |
 | `changed_during_check` | The observed snapshot moved or changed | Recheck a stable copy |
 
 A partial file report can include `candidates` while its status is

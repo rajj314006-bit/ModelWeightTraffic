@@ -173,6 +173,10 @@ class TransferTest(unittest.TestCase):
             self.assertEqual(new.read_bytes(), self.body)
             self.assertEqual((folder / "other").read_bytes(), b"personal data")
             self.assertEqual(existing.read_bytes(), self.body)
+            self.assertEqual(events[0]["item"], 1)
+            new.write_bytes(b"replacement")
+            self.assertEqual(m.poll(), [{"item": 1, "status": "previous_match_invalidated"}])
+            self.assertFalse(m.poll())
 
     @unittest.skipUnless(os.name == "posix", "POSIX-specific path types")
     def test_links_and_pipes_are_ignored(self):

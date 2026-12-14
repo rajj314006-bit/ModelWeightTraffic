@@ -316,7 +316,7 @@ def inspect_file(path, catalog, *, enroll=None, prefix_only=False):
         | getattr(os, "O_NOFOLLOW", 0)
         | getattr(os, "O_NONBLOCK", 0)
     )
-    with os.fdopen(os.open(path, flags), "rb") as source:
+    with os.fdopen(os.open(path, flags), "rb", buffering=0) as source:
         opened = os.fstat(source.fileno())
         if not regular(opened) or snapshot(opened) != snapshot(before):
             raise OSError("Source changed before reading")

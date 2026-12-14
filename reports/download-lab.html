@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7uYCBrMI6cTwpPq72vTo7xdOhsLRjnt514tqO660SjE='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Before the last byte · ModelWeightTraffic</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142e35;--muted:#50666b;--green:#046854;--light:#dcece5;--orange:#b04726;--line:#d2dbd7;--bg:#f3f4ee;--white:#fff;--serif:Georgia,"Times New Roman",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.frame{width:min(1140px,92%);margin:auto}
+header{background:#102f34;color:#fafdf9}
+.brand,.brand div,.pair,footer,.lead,.number-row,.pager,.scale,.legend,.legend span,.filters{display:flex;align-items:center}
+.brand{height:64px;justify-content:space-between}
+.brand div{font-weight:720;letter-spacing:-.025em;font-size:19px;gap:12px}
+.brand svg{color:#82e6bb}
+.brand span,.eyebrow,.tiny-label{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em;margin:0}
+.brand span{font-size:11px;color:#acd1c6}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px;padding:35px 0 28px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(42px,5vw,70px);letter-spacing:-.048em}
+.intro p{font-size:17px;max-width:490px;color:#3e555d;line-height:1.52}
+h2{font-size:clamp(28px,3.2vw,39px);letter-spacing:-.03em;margin-top:6px}
+h3{font-size:28px;letter-spacing:-.025em}
+.eyebrow{color:var(--green)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);background:white;border-radius:6px;font-weight:600;padding:8px 16px}
+button:hover{background:#e4efea;border-color:#81b4a5}
+button[aria-pressed=true]{background:#e0f2e9;border-color:var(--green);color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d47136;outline-offset:3px}
+nav button{padding:16px 12px;border-radius:9px 9px 0 0;background:#e4e9e5;border:1px solid #dae2dd;border-bottom:0;text-align:center;font-weight:650;font-size:15px}
+nav span{font:12px var(--mono);color:var(--green);margin-right:10px}
+nav button[aria-current=page]{background:#123b3d;color:#fff;border-color:#123b3d}
+nav button[aria-current=page] span{color:#97ebc8}
+.panel{background:#fff;border:1px solid var(--line);border-top:3px solid #123b3d;border-radius:0 0 12px 12px;padding:clamp(18px,3.1vw,40px);box-shadow:0 5px 16px #0a2c3007}
+[hidden]{display:none!important}
+.lead,.pair,.number-row,.scale,footer{justify-content:space-between;gap:16px}
+.lead{align-items:flex-end;margin-bottom:26px}
+.filters{gap:10px}
+label{display:block;font-size:14px;font-weight:650}
+select{display:block;background-color:#fff;border:1px solid #afc1be;border-radius:6px;font-size:15px;font-weight:500;min-height:42px;padding:6px 30px 6px 12px;max-width:100%;margin-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.plot,.details{padding:clamp(18px,2.5vw,30px);min-width:0}
+.plot{align-self:center}
+.details{background:#f4f7f4;border-left:1px solid var(--line)}
+.number-row{margin-bottom:18px;align-items:baseline;flex-wrap:wrap;row-gap:4px}
+.number-row strong{font:normal clamp(46px,5vw,66px)/1.03 var(--serif);letter-spacing:-.04em}
+.number-row span{font-size:16px;color:var(--muted)}
+.number-row b{font:550 20px var(--mono);color:var(--green)}
+#matrix{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
+#matrix button{margin:0;border:0;border-radius:3px;aspect-ratio:1;padding:0;background:#d7e0dc;min-width:0;width:100%}
+#matrix button.certain{background:var(--green)}
+#matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px white;outline:2px solid var(--orange);z-index:1}
+#matrix button:hover{opacity:.74}
+.legend{font-size:13px;color:#4c6368;gap:14px;flex-wrap:wrap;line-height:1.35}
+#proof .legend{margin-top:18px}
+.legend span{gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px}
+i.solid{background:var(--green)}
+i.pale{background:#d7e0dc}
+i.focus{border:2px solid var(--orange)}
+i.orange{background:var(--orange)}
+.pager{gap:12px;margin:12px 0;font:14px var(--mono)}
+.pager button{min-width:38px;padding:3px 8px;font:19px sans-serif}
+blockquote{font:22px/1.28 var(--serif);margin:14px 0;min-height:68px;overflow-wrap:anywhere}
+dl{margin:14px 0 0}
+dl div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;border-top:1px solid #d3dfdb;padding:10px 0}
+dt{color:var(--muted);font-size:14px}
+dd{margin:0;text-align:right;font-size:15px;font-weight:650;color:#143c3a}
+.controls{padding-top:24px}
+.pair output{font:600 18px var(--mono);color:var(--green)}
+input[type=range]{accent-color:var(--green);width:100%;margin:4px 0 0;height:28px}
+.scale,.caption{color:var(--muted);font-size:13px;line-height:1.45}
+.jumps,.eventline{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.jumps button,.eventline button{font-size:14px;line-height:1.35}
+.finding{margin:22px 0;padding:15px 18px;border-left:4px solid var(--green);background:#e9f5ee;color:#133d37;font-size:16px}
+details{padding-top:2px}
+summary{font-weight:680;cursor:pointer;color:var(--ink);font-size:16px}
+details p,.timebox>p{max-width:930px;margin-top:8px;color:var(--muted)}
+footer{padding:22px 0 32px;color:var(--muted);font-size:13px;flex-wrap:wrap;row-gap:5px}
+.hero{font-size:clamp(35px,4.5vw,55px);margin:14px 0;overflow-wrap:anywhere}
+.byline{color:#3b565b;overflow-wrap:anywhere}
+.eventline{margin:24px 0 10px}
+.tiny-label{margin-top:22px;color:#556d70;font-size:11px}
+.digest{display:block;margin-top:6px;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}
+#chart{padding:18px 0 4px}
+#chart svg{width:100%;height:auto;display:block}
+#bars{display:grid;gap:17px;margin:22px 0 28px}
+#bars .track{background:#e7edeb;height:13px;border-radius:3px;overflow:hidden;margin-top:4px}
+#bars .fill{height:100%;background:var(--green);border-radius:3px}
+#bars .fill.other{background:#65818c}
+#bars .pair{font-size:14px;color:var(--muted)}
+.timebox{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+.timebox h3{margin:8px 0 18px}
+#timeSummary{color:var(--ink);font-weight:600;margin-top:14px}
+@media(max-width:960px){
+.intro{grid-template-columns:1fr;padding:28px 0;gap:10px}
+.intro p{max-width:700px}
+.lead{align-items:flex-start;flex-wrap:wrap}
+nav span{display:block;margin:0 0 5px}
+#matrix{gap:3px;grid-template-columns:repeat(16,minmax(0,1fr))}
+.split{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.filters{flex-wrap:wrap}
+dd{font-size:14px}
+}
+@media(max-width:710px){
+.brand{height:55px}
+.brand div{font-size:17px}
+.brand span{display:none}
+.frame{width:94%}
+.intro{padding:24px 4px 20px}
+.intro p{font-size:15px}
+nav{grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px}
+nav button{border:0;border-radius:6px;font-size:14px;text-align:left;padding:12px 9px}
+nav span{display:inline;margin-right:5px;font-size:11px}
+.panel{border-radius:8px;border-top:1px solid var(--line);padding:18px 14px}
+.lead{margin-bottom:18px;gap:12px}
+.lead label,.filters{max-width:100%}
+select{font-size:15px;padding-right:16px}
+.split{grid-template-columns:minmax(0,1fr)}
+.details{border-left:0;border-top:1px solid var(--line)}
+.plot,.details{padding:15px}
+#matrix{gap:4px}
+blockquote{font-size:20px;min-height:0}
+.scale,.caption{font-size:12px}
+dl div{padding:8px 0}
+.pair output{font-size:15px}
+.controls .pair{flex-wrap:wrap;gap:4px 10px}
+.legend{gap:10px;font-size:12px}
+.jumps,.eventline{gap:6px}
+.jumps button,.eventline button{padding:8px 10px;font-size:13px}
+.finding{font-size:15px;padding:12px}
+footer{padding-inline:3px}
+}
+@media(max-width:375px){#matrix{grid-template-columns:repeat(12,minmax(0,1fr))}.number-row strong{font-size:40px}nav button{font-size:13px;padding:10px 5px}.legend{font-size:11px}}
+
+@media(max-width:610px){#chart text{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="frame brand">
+    <div><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><path d="M1 5h21v5H1zm6 9h24v5H7zM1 23h15v5H1z"/><path d="M25 5h6v5h-6zM19 23h12v5H19z" opacity=".56"/></g></svg>ModelWeightTraffic</div>
+    <span>OFFLINE RESEARCH EXPLORER</span>
+  </div>
+</header>
+<main class="frame">
+  <section class="intro">
+    <h1>Before the last byte</h1>
+    <p>What can you learn about an AI model while it downloads? Explore four experiments using recorded data from public models.</p>
+  </section>
+  <nav aria-label="Choose experiment">
+    <button data-page="proof" aria-current="page"><span>01</span>Prove a decision</button>
+    <button data-page="transfer"><span>02</span>Check a file</button>
+    <button data-page="forecast"><span>03</span>Predict loss</button>
+    <button data-page="preview"><span>04</span>Run a preview</button>
+  </nav>
+  <noscript><p>Open this local file in a browser with JavaScript enabled to replay the recorded evidence.</p></noscript>
+  <section class="panel" id="proof" aria-labelledby="proof-title">
+    <div class="lead"><div><p class="eyebrow">Exact bounds · SmolLM3-3B readout</p>
+      <h2 id="proof-title">Which answers are already certain?</h2></div>
+      <label>Delivery order<select id="order">
+        <option value="public">Fixed public order</option>
+        <option value="natural">Natural order</option>
+        <option value="adaptive">Input-specific requests</option>
+        <option value="ordered">Sequential requests</option>
+      </select></label>
+    </div>
+    <div class="split">
+      <div class="plot">
+        <div class="number-row"><div><strong id="certCount"></strong><span> of 192 certified</span></div><b id="certPct"></b></div>
+        <div id="matrix" role="group" aria-label="192 support requests. Use the arrow keys to move between requests."></div>
+        <div class="legend"><span><i class="solid"></i>Strict winner</span><span><i class="pale"></i>Still uncertain</span><span><i class="focus"></i>Selected</span></div>
+      </div>
+      <div class="details">
+        <p class="eyebrow">Inspect a request</p>
+        <div class="pager"><button id="prev" aria-label="Previous request">←</button><span id="itemNum"></span><button id="next" aria-label="Next request">→</button></div>
+        <blockquote id="message"></blockquote>
+        <dl>
+          <div><dt>Current proof</dt><dd id="current"></dd></div>
+          <div><dt>Full model</dt><dd id="answer"></dd></div>
+          <div><dt>Expected label</dt><dd id="gold"></dd></div>
+          <div><dt>First certain at</dt><dd id="firstSafe"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="pair"><label for="budget">Application byte budget</label><output for="budget" id="byteCount"></output></div>
+      <input id="budget" type="range" min="8448" max="12616" step="1" value="11500">
+      <div class="scale"><span>8,448 · 8-bit stage</span><span>12,616 bytes</span></div>
+      <div class="jumps" id="jumps"><button data-value="8448">First bound</button><button data-value="10000">10,000</button><button data-value="11500">11,500</button><button data-value="12616">All refinements</button></div>
+    </div>
+    <p class="finding" id="comparison"></p>
+    <details open><summary>What this proves</summary><p>We already have the exact hidden vectors of 192 synthetic support tickets. Only the four-choice output layer is incomplete. A green square means one label wins for every compatible completion of those weights, in exact arithmetic. A certified decision can still be wrong. The full model agreed with 149 of the 192 expected labels. This proof covers only the output layer.</p>
+      <p>The fixed order uses 128 separate public examples. Everyone receives the same stream. The adaptive method requests different blocks based on the test inputs. Counts include order or index bytes. Further network overhead is excluded.</p></details>
+  </section>
+  <section class="panel" id="transfer" aria-labelledby="transfer-title" hidden>
+    <div class="lead"><div><p class="eyebrow">Local verification · Public HTTPS trials</p>
+      <h2 id="transfer-title">When does a candidate become a match?</h2></div>
+      <label>Recorded transfer<select id="source">
+        <option value="2">SmolLM2 · GGUF</option><option value="1">Pythia · safetensors</option><option value="0">GitHub fixture</option><option value="3">Changed final bit</option>
+      </select></label></div>
+    <div class="split">
+      <div class="plot">
+        <p class="eyebrow" id="service"></p><h3 class="hero" id="fileState"></h3>
+        <p class="byline" id="fileDetail"></p>
+        <div class="eventline" id="eventline"><button data-event="0">1 · Header</button><button data-event="1">2 · Prefix</button><button data-event="2">3 · End of file</button></div>
+        <p class="caption">Select a recorded checkpoint. Steps are evenly spaced for readability.</p>
+      </div>
+      <div class="details"><p class="eyebrow">Application bytes</p><dl>
+        <div><dt>Observed</dt><dd id="read"></dd></div><div><dt>File size</dt><dd id="total"></dd></div>
+        <div><dt>Fraction received</dt><dd id="fraction"></dd></div></dl>
+        <p class="tiny-label">Full SHA-256</p><code class="digest" id="digest"></code></div>
+    </div>
+    <p class="finding">Try “Changed final bit” and step through the transfer. The same prefix leads to a different final result.</p>
+    <details open><summary>Where the observer sits</summary><p>The download client supplied bytes after HTTPS decryption. The checker received no URLs and used a local catalog. A full match establishes file identity relative to that catalog. It cannot certify model behavior or the trustworthiness of a publisher. The GGUF header check is limited to a preamble and plausible counts.</p></details>
+  </section>
+  <section class="panel" id="forecast" aria-labelledby="forecast-title" hidden>
+    <div class="lead"><div><p class="eyebrow">Experimental forecast · 96 checkpoints</p><h2 id="forecast-title">Does the prefix predict language loss?</h2></div>
+      <div class="filters">
+        <label>Held-out size<select id="size"></select></label>
+        <label>Rows<select id="rows"><option>16</option><option selected>128</option><option>2048</option></select></label>
+        <label>Estimator<select id="estimator"><option value="neural">Neural</option><option value="ridge">Ridge</option><option value="mean">Mean</option><option value="metadata">Metadata</option></select></label>
+      </div>
+    </div>
+    <div class="split">
+      <div class="plot">
+        <div class="legend"><span><i class="solid"></i>Observed</span><span><i class="orange"></i>Predicted</span><span>Bits per UTF-8 byte</span></div>
+        <div id="chart"></div><p class="caption">Each point is one release. The 24 steps are spaced by index.</p>
+      </div>
+      <div class="details"><p class="eyebrow">Training step</p><h3 class="hero" id="trainingStep"></h3>
+        <dl><div><dt>Observed</dt><dd id="actualLoss"></dd></div><div><dt>Prediction</dt><dd id="estimateLoss"></dd></div>
+          <div><dt>Absolute error</dt><dd id="lossDelta"></dd></div></dl>
+      </div>
+    </div>
+    <div class="controls"><div class="pair"><label for="step">Select a checkpoint</label><output id="stepLabel" for="step"></output></div>
+      <input type="range" min="0" max="23" value="15" id="step"><div class="scale"><span>Untrained</span><span>143,000 steps</span></div>
+    </div>
+    <p class="finding" id="lossComparison"></p>
+    <details open><summary>How to read this prediction</summary><p>Each fit used 36 checkpoints. It excluded the plotted size and the selected half of the training-step grid. The model estimates surprise on a fixed set of synthetic support messages. Less surprise gives lower loss. Only four related training runs were tested.</p><p>When both training and scoring were limited to later checkpoints, metadata alone had lower error than the neural predictor. This is weak evidence for ranking completed models.</p></details>
+  </section>
+  <section class="panel" id="preview" aria-labelledby="preview-title" hidden>
+    <div class="lead"><div><p class="eyebrow">Whole-model preview · Reversible stream</p><h2 id="preview-title">How often does a rough model agree?</h2></div>
+      <label>Checkpoint<select id="model"></select></label></div>
+    <div class="split">
+      <div class="plot"><p class="eyebrow">Next-token agreement</p>
+        <div class="number-row"><div><strong id="agreement"></strong></div><span id="decisionTotal"></span></div>
+        <div id="bars"></div>
+        <div id="levels" class="jumps"><button data-level="4">4 bits</button><button data-level="6">6 bits</button><button data-level="8">8 bits</button><button data-level="16">Exact</button></div>
+      </div>
+      <div class="details"><p class="eyebrow">Byte accounting</p>
+        <dl><div><dt>Received</dt><dd id="received"></dd></div><div><dt>Of original</dt><dd id="pctRaw"></dd></div>
+          <div><dt>Of encoded stream</dt><dd id="pctWire"></dd></div><div><dt>Full stream</dt><dd id="stream"></dd></div></dl>
+      </div></div>
+    <p class="finding" id="previewExtra"></p>
+    <details open><summary>Two different denominators</summary><p>The sender delivers low precision across all layers and then sends refinements. The compressed stream has its own length, so a preview that uses half the original file can consume much more than half the network transfer. Every exact reconstruction was checked against the original file digest.</p>
+      <p>We gave both models the same preceding text at each position. Agreement includes shared mistakes. A generated answer can diverge after just one different token.</p></details>
+    <div class="timebox"><p class="eyebrow">Separate timing test · SmolLM2-135M</p>
+      <h3>Can processing finish before the stream?</h3>
+      <div class="pair"><label for="rate">Hypothetical link rate</label><output id="rateLabel" for="rate"></output></div>
+      <input id="rate" type="range" min="5" max="200" step="5" value="50">
+      <div class="scale"><span>5 Mbit/s</span><span>200 Mbit/s</span></div>
+      <p id="timeSummary"></p><p class="caption">Illustrative timing using measured CPU processing of the 8-bit preview on eight prompts. Assumes a steady application rate after that prefix. Your device and transport may differ.</p>
+    </div>
+  </section>
+</main>
+<footer class="frame"><span>ModelWeightTraffic · Research replay</span><span>Uses embedded evidence only. No files or network required.</span></footer>
+<script>const DATA = {"curves":{"natural":{"at":[3,2,14,3,15,16,16,16,15,4,1,13,4,4,15,15,2,1,0,1,0,0,0,0,14,13,14,13,14,16,14,14,4,2,4,16,15,14,14,13,16,14,15,15,0,0,0,0,0,0,0,0,15,13,14,16,5,0,0,0,0,0,0,0,15,16,8,14,0,0,0,0,7,6,0,5,0,6,5,0,15,14,6,14,0,6,0,14,16,7,7,5,16,14,14,16,0,0,0,0,10,10,11,0,0,0,0,0,12,2,10,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,9,1,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10],"positions":[8448,8694,8940,9200,9428,9676,9924,10190,10470,10716,10974,11230,11492,11742,11992,12246,12488]},"public":{"at":[3,1,7,7,15,14,13,16,10,4,1,4,3,4,10,10,2,1,0,1,0,0,0,0,11,6,11,9,7,13,7,6,4,2,3,13,7,6,6,6,14,6,10,10,0,0,0,0,0,0,0,0,15,9,11,16,1,0,0,0,0,0,0,0,8,12,4,7,0,0,0,0,2,1,0,1,0,2,1,0,11,11,2,9,0,1,0,5,12,3,2,1,15,11,11,16,0,0,0,0,4,9,10,0,0,0,0,0,10,6,9,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2],"positions":[8448,8852,9108,9362,9602,9866,10118,10376,10650,10916,11154,11426,11656,11888,12140,12378,12616]},"ordered":{"at":[3,2,14,3,15,16,16,16,15,4,1,13,4,4,15,15,2,1,0,1,0,0,0,0,14,13,14,13,14,16,14,14,4,2,4,16,15,14,14,13,16,14,15,15,0,0,0,0,0,0,0,0,15,13,14,16,5,0,0,0,0,0,0,0,15,16,8,14,0,0,0,0,7,6,0,5,0,6,5,0,15,14,6,14,0,6,0,14,16,7,7,5,16,14,14,16,0,0,0,0,10,10,11,0,0,0,0,0,12,2,10,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,9,1,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10],"positions":[8448,8702,8956,9224,9460,9716,9972,10246,10534,10788,11054,11318,11588,11846,12104,12366,12616]},"adaptive":{"at":[3,1,6,3,13,11,14,15,9,3,1,4,3,3,8,8,2,1,0,1,0,0,0,0,8,4,8,6,6,14,7,6,3,2,3,11,7,5,6,4,16,6,8,9,0,0,0,0,0,0,0,0,10,5,8,15,1,0,0,0,0,0,0,0,12,15,6,9,0,0,0,0,3,2,0,1,0,2,1,0,10,7,2,8,0,2,0,8,15,4,4,1,11,8,12,13,0,0,0,0,2,5,5,0,0,0,0,0,5,3,5,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2],"positions":[8448,8730,8982,9264,9524,9816,10064,10302,10582,10858,11120,11360,11628,11884,12126,12364,12616]}},"truth":[0,0,0,0,3,3,3,3,0,0,0,0,3,3,3,3,0,0,0,0,0,0,0,0,3,0,3,2,3,3,3,3,0,0,0,0,0,0,0,0,3,0,0,3,0,0,0,0,3,3,3,3,2,2,3,3,1,1,1,1,1,1,1,1,3,3,1,1,3,3,3,3,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,1,1,1,1,2,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"probes":["I need some advice. the checkout subtotal ignores a promotion.","I am writing because the checkout subtotal ignores a promotion.","For my recent purchase, the checkout subtotal ignores a promotion. Any ideas?","Quick question for the shop: the checkout subtotal ignores a promotion.","I need some advice. can you divide this invoice across two departments.","I am writing because can you divide this invoice across two departments.","For my recent purchase, can you divide this invoice across two departments. Any ideas?","Quick question for the shop: can you divide this invoice across two departments.","I need some advice. the amount withdrawn exceeds the advertised figure.","I am writing because the amount withdrawn exceeds the advertised figure.","For my recent purchase, the amount withdrawn exceeds the advertised figure. Any ideas?","Quick question for the shop: the amount withdrawn exceeds the advertised figure.","I need some advice. I paid once but see two transactions.","I am writing because I paid once but see two transactions.","For my recent purchase, I paid once but see two transactions. Any ideas?","Quick question for the shop: I paid once but see two transactions.","I need some advice. the receipt needs my tax identification number.","I am writing because the receipt needs my tax identification number.","For my recent purchase, the receipt needs my tax identification number. Any ideas?","Quick question for the shop: the receipt needs my tax identification number.","I need some advice. which methods of payment are supported.","I am writing because which methods of payment are supported.","For my recent purchase, which methods of payment are supported. Any ideas?","Quick question for the shop: which methods of payment are supported.","I need some advice. the card authorization never completed.","I am writing because the card authorization never completed.","For my recent purchase, the card authorization never completed. Any ideas?","Quick question for the shop: the card authorization never completed.","I need some advice. can you apply a nonprofit tax exemption.","I am writing because can you apply a nonprofit tax exemption.","For my recent purchase, can you apply a nonprofit tax exemption. Any ideas?","Quick question for the shop: can you apply a nonprofit tax exemption.","I need some advice. a service charge is missing from my quote.","I am writing because a service charge is missing from my quote.","For my recent purchase, a service charge is missing from my quote. Any ideas?","Quick question for the shop: a service charge is missing from my quote.","I need some advice. where can I download proof of purchase.","I am writing because where can I download proof of purchase.","For my recent purchase, where can I download proof of purchase. Any ideas?","Quick question for the shop: where can I download proof of purchase.","I need some advice. why am I paying full price during the sale.","I am writing because why am I paying full price during the sale.","For my recent purchase, why am I paying full price during the sale. Any ideas?","Quick question for the shop: why am I paying full price during the sale.","I need some advice. I would like an explanation of this bill.","I am writing because I would like an explanation of this bill.","For my recent purchase, I would like an explanation of this bill. Any ideas?","Quick question for the shop: I would like an explanation of this bill.","I need some advice. the consignment was marked received but nothing is here.","I am writing because the consignment was marked received but nothing is here.","For my recent purchase, the consignment was marked received but nothing is here. Any ideas?","Quick question for the shop: the consignment was marked received but nothing is here.","I need some advice. could you reroute my order to work.","I am writing because could you reroute my order to work.","For my recent purchase, could you reroute my order to work. Any ideas?","Quick question for the shop: could you reroute my order to work.","I need some advice. how can I follow my order on its journey.","I am writing because how can I follow my order on its journey.","For my recent purchase, how can I follow my order on its journey. Any ideas?","Quick question for the shop: how can I follow my order on its journey.","I need some advice. the delivery truck drove straight past us.","I am writing because the delivery truck drove straight past us.","For my recent purchase, the delivery truck drove straight past us. Any ideas?","Quick question for the shop: the delivery truck drove straight past us.","I need some advice. my goods have been in transit for a month.","I am writing because my goods have been in transit for a month.","For my recent purchase, my goods have been in transit for a month. Any ideas?","Quick question for the shop: my goods have been in transit for a month.","I need some advice. please delay dispatch until next week.","I am writing because please delay dispatch until next week.","For my recent purchase, please delay dispatch until next week. Any ideas?","Quick question for the shop: please delay dispatch until next week.","I need some advice. which company is transporting the order.","I am writing because which company is transporting the order.","For my recent purchase, which company is transporting the order. Any ideas?","Quick question for the shop: which company is transporting the order.","I need some advice. the shipment is waiting at the border.","I am writing because the shipment is waiting at the border.","For my recent purchase, the shipment is waiting at the border. Any ideas?","Quick question for the shop: the shipment is waiting at the border.","I need some advice. can the messenger come after six.","I am writing because can the messenger come after six.","For my recent purchase, can the messenger come after six. Any ideas?","Quick question for the shop: can the messenger come after six.","I need some advice. my mailbox contained a missed delivery slip.","I am writing because my mailbox contained a missed delivery slip.","For my recent purchase, my mailbox contained a missed delivery slip. Any ideas?","Quick question for the shop: my mailbox contained a missed delivery slip.","I need some advice. I have no estimated date of arrival.","I am writing because I have no estimated date of arrival.","For my recent purchase, I have no estimated date of arrival. Any ideas?","Quick question for the shop: I have no estimated date of arrival.","I need some advice. will all the cartons come together.","I am writing because will all the cartons come together.","For my recent purchase, will all the cartons come together. Any ideas?","Quick question for the shop: will all the cartons come together.","I need some advice. the motor hums but the blades are still.","I am writing because the motor hums but the blades are still.","For my recent purchase, the motor hums but the blades are still. Any ideas?","Quick question for the shop: the motor hums but the blades are still.","I need some advice. which cable connects this display to a laptop.","I am writing because which cable connects this display to a laptop.","For my recent purchase, which cable connects this display to a laptop. Any ideas?","Quick question for the shop: which cable connects this display to a laptop.","I need some advice. the camera lens refuses to zoom.","I am writing because the camera lens refuses to zoom.","For my recent purchase, the camera lens refuses to zoom. Any ideas?","Quick question for the shop: the camera lens refuses to zoom.","I need some advice. how do I start using the smart plug.","I am writing because how do I start using the smart plug.","For my recent purchase, how do I start using the smart plug. Any ideas?","Quick question for the shop: how do I start using the smart plug.","I need some advice. my monitor goes dark after ten seconds.","I am writing because my monitor goes dark after ten seconds.","For my recent purchase, my monitor goes dark after ten seconds. Any ideas?","Quick question for the shop: my monitor goes dark after ten seconds.","I need some advice. the headphones have a constant buzz.","I am writing because the headphones have a constant buzz.","For my recent purchase, the headphones have a constant buzz. Any ideas?","Quick question for the shop: the headphones have a constant buzz.","I need some advice. the setup wizard keeps closing.","I am writing because the setup wizard keeps closing.","For my recent purchase, the setup wizard keeps closing. Any ideas?","Quick question for the shop: the setup wizard keeps closing.","I need some advice. the indicator stays orange while charging.","I am writing because the indicator stays orange while charging.","For my recent purchase, the indicator stays orange while charging. Any ideas?","Quick question for the shop: the indicator stays orange while charging.","I need some advice. the thermostat readings look inaccurate.","I am writing because the thermostat readings look inaccurate.","For my recent purchase, the thermostat readings look inaccurate. Any ideas?","Quick question for the shop: the thermostat readings look inaccurate.","I need some advice. my scanner produces blank pages.","I am writing because my scanner produces blank pages.","For my recent purchase, my scanner produces blank pages. Any ideas?","Quick question for the shop: my scanner produces blank pages.","I need some advice. the joystick drifts to the right.","I am writing because the joystick drifts to the right.","For my recent purchase, the joystick drifts to the right. Any ideas?","Quick question for the shop: the joystick drifts to the right.","I need some advice. the projector shuts down by itself.","I am writing because the projector shuts down by itself.","For my recent purchase, the projector shuts down by itself. Any ideas?","Quick question for the shop: the projector shuts down by itself.","I need some advice. can I give the item back after thirty days.","I am writing because can I give the item back after thirty days.","For my recent purchase, can I give the item back after thirty days. Any ideas?","Quick question for the shop: can I give the item back after thirty days.","I need some advice. I ordered the wrong style and want a swap.","I am writing because I ordered the wrong style and want a swap.","For my recent purchase, I ordered the wrong style and want a swap. Any ideas?","Quick question for the shop: I ordered the wrong style and want a swap.","I need some advice. does the shop allow returns without a box.","I am writing because does the shop allow returns without a box.","For my recent purchase, does the shop allow returns without a box. Any ideas?","Quick question for the shop: does the shop allow returns without a box.","I need some advice. when will you reimburse my returned purchase.","I am writing because when will you reimburse my returned purchase.","For my recent purchase, when will you reimburse my returned purchase. Any ideas?","Quick question for the shop: when will you reimburse my returned purchase.","I need some advice. do I have to pay to mail unwanted goods back.","I am writing because do I have to pay to mail unwanted goods back.","For my recent purchase, do I have to pay to mail unwanted goods back. Any ideas?","Quick question for the shop: do I have to pay to mail unwanted goods back.","I need some advice. how do I get a different size instead.","I am writing because how do I get a different size instead.","For my recent purchase, how do I get a different size instead. Any ideas?","Quick question for the shop: how do I get a different size instead.","I need some advice. may I exchange a present without proof of purchase.","I am writing because may I exchange a present without proof of purchase.","For my recent purchase, may I exchange a present without proof of purchase. Any ideas?","Quick question for the shop: may I exchange a present without proof of purchase.","I need some advice. I need another copy of the slip to send it back.","I am writing because I need another copy of the slip to send it back.","For my recent purchase, I need another copy of the slip to send it back. Any ideas?","Quick question for the shop: I need another copy of the slip to send it back.","I need some advice. the returns counter refused my unopened order.","I am writing because the returns counter refused my unopened order.","For my recent purchase, the returns counter refused my unopened order. Any ideas?","Quick question for the shop: the returns counter refused my unopened order.","I need some advice. will I get cash or credit after a return.","I am writing because will I get cash or credit after a return.","For my recent purchase, will I get cash or credit after a return. Any ideas?","Quick question for the shop: will I get cash or credit after a return.","I need some advice. can I bring this back for a full refund.","I am writing because can I bring this back for a full refund.","For my recent purchase, can I bring this back for a full refund. Any ideas?","Quick question for the shop: can I bring this back for a full refund.","I need some advice. is it possible to exchange a personalized item.","I am writing because is it possible to exchange a personalized item.","For my recent purchase, is it possible to exchange a personalized item. Any ideas?","Quick question for the shop: is it possible to exchange a personalized item."],"gold":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"transfers":[{"bytes":992216,"header":1496,"prefix":34264,"status":"byte_match","label":"lab/base_128","service":"GitHub","digest":"d6780cb485baead88d486c776cce9b05add1edcf076a3be80dd11c455a5c8dfd"},{"bytes":28143920,"header":8496,"prefix":41264,"status":"byte_match","label":"pythia-14m-143000","service":"Hugging Face","digest":"116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1"},{"bytes":105454432,"header":24,"prefix":32792,"status":"byte_match","label":"SmolLM2-135M-Instruct-Q4_K_M.gguf","service":"Hugging Face","digest":"2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"},{"bytes":992216,"header":1496,"prefix":34264,"status":"digest_mismatch","label":"lab/base_128","service":"Local control","digest":"d368af3a857fa5a45a0cc4adba71be9209215b39ec0b2fcd21b1c2dc7f7746b8"}],"sizes":["pythia-14m","pythia-31m","pythia-70m","pythia-160m"],"actual":[3.4335,3.43328,3.40939,3.33799,3.19287,2.96944,2.44223,2.11307,1.92693,1.83045,1.85437,1.7672,1.73267,1.73393,1.70824,1.69999,1.72629,1.69542,1.69869,1.73437,1.71163,1.69698,1.69843,1.69544,3.36515,3.36452,3.31466,3.20079,3.02388,2.67014,2.21777,1.99927,1.86479,1.73346,1.72397,1.67724,1.62769,1.61739,1.6612,1.6672,1.63493,1.63322,1.612,1.63948,1.62878,1.62998,1.64944,1.6387,3.37959,3.37711,3.24558,3.02962,2.79786,2.37946,2.10134,1.9017,1.75613,1.63238,1.62098,1.63215,1.60665,1.61489,1.62766,1.57699,1.56874,1.59738,1.58209,1.58862,1.58728,1.58989,1.59728,1.60961,3.40822,3.38943,3.11176,2.92509,2.75164,2.37809,2.08748,1.90833,1.70073,1.56356,1.55115,1.55593,1.52016,1.51077,1.5139,1.50909,1.4912,1.50146,1.50041,1.50951,1.51357,1.54952,1.53202,1.5349],"steps":[0,4,16,32,64,128,256,512,1000,2000,3000,4000,8000,12000,16000,24000,32000,48000,64000,80000,96000,112000,128000,143000],"forecasts":{"16":{"mean":[1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203],"metadata":[2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329],"ridge":[2.72469,2.82476,2.72244,2.82515,2.74845,2.96736,2.58781,1.8434,2.0091,1.55333,1.55822,1.57897,1.78135,1.87242,1.91509,1.90039,1.84847,1.72529,1.51696,1.32381,1.25479,0.90061,1.02712,0.70918,2.64204,2.68587,2.64083,2.68472,2.64304,2.58489,2.03027,1.6923,1.83947,1.6618,1.74509,1.70105,1.9434,2.04868,2.16484,2.15565,2.10762,2.02201,2.06704,1.83399,1.79204,1.55508,1.27285,1.00558,2.78584,2.85182,2.78583,2.83867,2.7187,2.47507,2.29478,2.18806,1.78464,1.71146,1.75147,1.68756,1.72857,1.71974,1.7498,1.78656,1.82191,2.12242,1.99498,1.96087,2.12249,1.71615,1.80467,1.27833,3.2027,3.3486,3.20228,3.34431,3.17798,3.291,2.95887,2.55901,2.03844,1.66456,1.73747,1.77799,1.74814,1.65196,1.55938,1.426,1.45984,1.2529,1.4081,1.38386,1.79024,1.07862,0.69894,0.57665],"neural":[2.93277,3.26532,2.93659,3.26814,2.99437,3.35053,2.80085,1.72232,2.10509,1.87699,1.58608,1.75769,1.52107,1.54323,1.50191,1.54852,1.51424,1.59243,1.60077,1.83974,1.76443,1.93862,1.8918,1.8466,3.20496,3.23744,3.20508,3.25483,3.19066,3.13663,2.38624,1.86589,1.89508,1.66302,1.70744,1.64043,1.88301,1.80778,1.98207,1.82001,1.82697,1.70082,1.66105,1.5958,1.45612,1.29861,1.18097,1.32115,3.00866,3.13718,3.01175,3.12507,2.92867,2.60764,2.21107,1.86561,1.75503,1.65271,1.59506,1.62879,1.51748,1.63261,1.65298,1.76182,1.8658,1.92782,2.15395,1.7632,1.53572,1.62762,1.50137,1.57345,3.19848,3.15665,3.19279,3.15012,3.15148,2.9873,2.52758,2.09011,1.73212,1.49681,1.57013,1.39317,1.53522,1.3888,1.5617,1.38627,1.61175,1.50272,1.67118,1.50891,1.62873,1.47625,1.47365,1.49273]},"128":{"mean":[1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203],"metadata":[2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329],"ridge":[2.93479,3.02446,2.93456,3.02406,2.92936,2.99139,2.81998,1.96279,1.82017,1.64273,1.47007,1.39097,1.39476,1.38604,1.36173,1.31779,1.43258,1.48685,1.42837,1.35553,1.36971,1.28945,1.23485,1.1351,3.00031,3.01484,3.00058,3.0175,3.0072,3.01531,2.71064,2.02554,1.95003,1.66715,1.74269,1.69367,1.7589,1.79966,1.82583,1.94485,1.92474,1.97421,1.93615,1.87057,1.85166,1.51319,1.43417,1.39549,2.91273,2.95514,2.91296,2.9548,2.9081,2.85637,2.48554,1.96878,1.70231,1.60063,1.61133,1.60611,1.61232,1.58791,1.65148,1.60754,1.69878,1.62255,1.73594,1.5569,1.49587,1.352,1.62769,1.39501,2.95122,3.03121,2.95162,3.03108,2.94963,2.99687,2.69132,2.20164,1.84967,1.64437,1.574,1.61509,1.62729,1.69368,1.68168,1.76863,1.7915,1.92085,1.92348,1.98478,1.73652,1.36084,1.32571,1.14062],"neural":[3.20549,3.29151,3.20503,3.29148,3.20025,3.26154,2.91171,1.69014,2.182,1.94361,1.72567,1.7224,1.54016,1.54819,1.42673,1.59963,1.4893,1.61509,1.53207,1.54821,1.56249,1.73616,1.52876,1.75971,3.12287,3.15245,3.12326,3.15409,3.12629,3.07049,2.6433,1.64643,1.91524,1.68201,1.72331,1.66203,1.67938,1.64477,1.7088,1.86012,1.81368,1.88196,1.75798,1.80225,1.69392,1.15333,1.21065,1.14453,2.96095,3.12626,2.96011,3.12302,2.94915,2.81574,2.32094,1.72611,1.67054,1.62816,1.55838,1.63866,1.56147,1.64327,1.62119,1.65947,1.74628,1.65954,1.94559,1.64909,1.7279,1.46281,1.69996,1.49529,2.89782,3.10381,2.89758,3.10348,2.88908,2.97896,2.45727,2.07759,1.88204,1.70247,1.63386,1.58417,1.63242,1.64667,1.65096,1.77447,1.75344,1.98556,1.88053,1.97056,1.63806,1.40396,1.26281,1.34436]},"2048":{"mean":[1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,1.96769,2.04105,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.00203,2.07468,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.02818,2.09838,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203,2.04747,2.1203],"metadata":[2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.1083,2.18767,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,2.07874,2.14312,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.96505,2.03462,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329,1.89311,1.97329],"ridge":[3.08338,3.2587,3.08443,3.25812,3.08371,3.26688,2.94923,2.3211,1.95803,1.98394,1.87522,1.74613,1.37396,0.89844,0.92528,0.43453,0.62123,0.24568,0.66581,0.04534,0.25031,-0.72776,0.05132,-1.07042,2.88329,2.93535,2.88334,2.93575,2.8847,2.9308,2.78584,2.34022,1.7341,1.68308,1.66733,1.6613,1.65116,1.73549,1.65743,1.80675,1.69719,1.96058,1.70869,2.0097,1.69438,2.3198,1.95957,2.06851,2.87541,2.90985,2.87523,2.90944,2.8743,2.86213,2.61014,2.00554,1.54709,1.36034,1.45767,1.39937,1.55554,1.52556,1.62751,1.58962,1.69909,1.65293,1.78381,1.92152,2.26516,2.30613,2.09045,1.84022,2.94576,2.96615,2.9456,2.96611,2.94526,2.9425,2.77942,2.31107,1.77166,1.55944,1.57872,1.57739,1.69119,1.70842,1.76911,1.78747,1.83824,1.8795,1.91981,1.94759,1.95367,1.21237,0.88996,0.61318],"neural":[3.24776,3.31225,3.249,3.31181,3.25006,3.31478,2.83695,1.79466,1.72625,1.84919,1.71277,1.71514,1.52161,1.53042,1.42631,1.51413,1.41376,1.40702,1.35408,1.18623,1.24045,0.98704,1.17667,0.89484,3.06676,3.17373,3.06673,3.17522,3.06728,3.14054,2.66015,1.6802,1.67251,1.77656,1.7386,1.75237,1.68395,1.75322,1.74893,1.8453,1.79725,1.86394,1.84532,1.53268,1.77745,0.89222,1.40669,0.92655,2.95205,3.08609,2.95222,3.08554,2.95183,2.86856,2.48439,1.70448,1.594,1.598,1.52731,1.55684,1.50215,1.59671,1.55773,1.67737,1.64308,1.68467,1.6056,1.7589,1.73127,1.60842,1.61459,1.51805,2.90478,3.06118,2.9045,3.0605,2.90226,2.98009,2.64457,2.00361,1.76192,1.59138,1.48936,1.52025,1.51283,1.52826,1.59608,1.58334,1.66271,1.66604,1.75125,1.65561,1.5759,1.79335,1.54152,1.24273]}},"models":{"SmolLM2-135M":{"original_bytes":269060552,"stream_bytes":200110154,"table_bytes":650,"variants":{"progressive-16":{"bytes":200110154,"pct_source":74.37365028523394,"pct_stream":100.0,"matches":2744,"total":2744,"agreement":100.0,"bits_per_byte":1.4724318956539815,"true_next_pct":16.144314868804663},"progressive-8":{"bytes":138783176,"pct_source":51.58064791303929,"pct_stream":69.35339023326122,"matches":2455,"total":2744,"agreement":89.46793002915452,"bits_per_byte":1.487764044351121,"true_next_pct":15.852769679300291},"progressive-4":{"bytes":71543240,"pct_source":26.590014577833767,"pct_stream":35.751928910114174,"matches":1016,"total":2744,"agreement":37.02623906705539,"bits_per_byte":2.1678551836220823,"true_next_pct":8.60058309037901},"progressive-6":{"bytes":105163208,"pct_source":39.08533124543653,"pct_stream":52.5526595716877,"matches":2200,"total":2744,"agreement":80.17492711370262,"bits_per_byte":1.6011371105346883,"true_next_pct":15.670553935860058},"uniform-8":{"bytes":138783176,"pct_source":51.58064791303929,"pct_stream":null,"matches":2447,"total":2744,"agreement":89.17638483965014,"bits_per_byte":1.4771382879954076,"true_next_pct":16.144314868804663},"uniform-4":{"bytes":71543240,"pct_source":26.590014577833767,"pct_stream":null,"matches":1138,"total":2744,"agreement":41.47230320699708,"bits_per_byte":1.669721936875266,"true_next_pct":16.399416909620992},"uniform-6":{"bytes":105163208,"pct_source":39.08533124543653,"pct_stream":null,"matches":2252,"total":2744,"agreement":82.06997084548105,"bits_per_byte":1.5630050976728227,"true_next_pct":15.779883381924199},"high-8":{"bytes":134580680,"pct_source":50.01873332958895,"pct_stream":null,"matches":15,"total":2744,"agreement":0.5466472303206997,"bits_per_byte":3.854470857341593,"true_next_pct":0.2915451895043732}}},"SmolLM2-360M":{"original_bytes":723674912,"stream_bytes":536057182,"table_bytes":653,"variants":{"progressive-16":{"bytes":536057182,"pct_source":74.07430782953548,"pct_stream":100.0,"matches":2744,"total":2744,"agreement":100.0,"bits_per_byte":1.4767639850926033,"true_next_pct":17.05539358600583},"progressive-8":{"bytes":373221152,"pct_source":51.573040022700134,"pct_stream":69.62338432021978,"matches":2393,"total":2744,"agreement":87.20845481049562,"bits_per_byte":1.4819100090881385,"true_next_pct":18.877551020408163},"progressive-4":{"bytes":192341792,"pct_source":26.578480034416337,"pct_stream":35.880834817357226,"matches":1147,"total":2744,"agreement":41.8002915451895,"bits_per_byte":1.8568273108488416,"true_next_pct":12.755102040816327},"progressive-6":{"bytes":282781472,"pct_source":39.075760028558236,"pct_stream":52.752109568788505,"matches":2235,"total":2744,"agreement":81.45043731778425,"bits_per_byte":1.493997257052786,"true_next_pct":18.513119533527696},"uniform-8":{"bytes":373221152,"pct_source":51.573040022700134,"pct_stream":null,"matches":2420,"total":2744,"agreement":88.19241982507289,"bits_per_byte":1.4791679453508875,"true_next_pct":17.27405247813411},"uniform-4":{"bytes":192341792,"pct_source":26.578480034416337,"pct_stream":null,"matches":1315,"total":2744,"agreement":47.92274052478134,"bits_per_byte":1.6539689418886845,"true_next_pct":16.107871720116616},"uniform-6":{"bytes":282781472,"pct_source":39.075760028558236,"pct_stream":null,"matches":2420,"total":2744,"agreement":88.19241982507289,"bits_per_byte":1.499778105659541,"true_next_pct":18.002915451895042},"high-8":{"bytes":361916192,"pct_source":50.0108800234324,"pct_stream":null,"matches":0,"total":2744,"agreement":0.0,"bits_per_byte":3.2658457110680197,"true_next_pct":0.0}}},"Qwen2.5-0.5B":{"original_bytes":988097824,"stream_bytes":732288224,"table_bytes":655,"variants":{"progressive-16":{"bytes":732288224,"pct_source":74.11090341597594,"pct_stream":100.0,"matches":2724,"total":2724,"agreement":100.0,"bits_per_byte":1.5064290789948784,"true_next_pct":12.701908957415565},"progressive-8":{"bytes":509572896,"pct_source":51.57109788352292,"pct_stream":69.58638406289597,"matches":2650,"total":2724,"agreement":97.2834067547724,"bits_per_byte":1.5082358424381306,"true_next_pct":12.775330396475772},"progressive-4":{"bytes":262592288,"pct_source":26.57553550082507,"pct_stream":35.85914389905579,"matches":1298,"total":2724,"agreement":47.650513950073424,"bits_per_byte":1.691677715183855,"true_next_pct":11.233480176211454},"progressive-6":{"bytes":386082592,"pct_source":39.07331669217399,"pct_stream":52.722763980975884,"matches":2382,"total":2724,"agreement":87.44493392070484,"bits_per_byte":1.5189358629689431,"true_next_pct":12.37151248164464},"uniform-8":{"bytes":509572896,"pct_source":51.57109788352292,"pct_stream":null,"matches":2646,"total":2724,"agreement":97.13656387665198,"bits_per_byte":1.5226272179304892,"true_next_pct":12.775330396475772},"uniform-4":{"bytes":262592288,"pct_source":26.57553550082507,"pct_stream":null,"matches":1585,"total":2724,"agreement":58.18649045521292,"bits_per_byte":1.6925089596957048,"true_next_pct":10.022026431718063},"uniform-6":{"bytes":386082592,"pct_source":39.07331669217399,"pct_stream":null,"matches":2165,"total":2724,"agreement":79.47870778267254,"bits_per_byte":1.537427028650016,"true_next_pct":15.088105726872246},"high-8":{"bytes":494136608,"pct_source":50.008875234604304,"pct_stream":null,"matches":37,"total":2724,"agreement":1.3582966226138031,"bits_per_byte":3.0969609516181094,"true_next_pct":2.826725403817915}}}},"rates":[{"bits":4,"rate":50,"seconds":12.982402722998813,"lead":7.566100494001148},{"bits":8,"rate":null,"seconds":9.959499920998496,"lead":-9.306672568000067},{"bits":8,"rate":50,"seconds":5.0256570290002855,"lead":4.7903759609980625},{"bits":4,"rate":null,"seconds":7.56382421699891,"lead":-7.28448869299973},{"bits":8,"rate":null,"seconds":4.982479015001445,"lead":-4.748519411001325},{"bits":8,"rate":50,"seconds":5.324671627997304,"lead":4.4774779840008705},{"bits":4,"rate":null,"seconds":5.287430472999404,"lead":-5.015979253999831},{"bits":4,"rate":50,"seconds":6.616731295001955,"lead":13.944054425999639},{"bits":8,"rate":50,"seconds":7.868413061998581,"lead":1.9312721990027057},{"bits":4,"rate":null,"seconds":6.486363059000723,"lead":-6.018902735999291},{"bits":4,"rate":50,"seconds":5.313192932000675,"lead":15.164476633999584},{"bits":8,"rate":null,"seconds":7.764664914000605,"lead":-7.508686286000739}]};
+
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const put = (id,value) => {byId(id).textContent = value};
+  const num = x => x.toLocaleString("en-US");
+  const bytes = n => num(n)+" bytes";
+  const mb = n => (n/1e6).toFixed(n<1e9 ? 1 : 0)+" MB";
+  const pct = n => n.toFixed(1)+"%";
+  const fmt = n => n.toFixed(3);
+  const mean = xs => xs.reduce((a,b) => a+b, 0) / xs.length;
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const on = (id,fn) => byId(id).addEventListener("input",fn);
+  const pressed = (btn,yes) => btn.setAttribute("aria-pressed", String(yes));
+  const addChoice = (id,items) => items.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value; option.textContent = value;
+    byId(id).appendChild(option);
+  });
+
+  all("nav button").forEach(tab => {
+    tab.addEventListener("click", () => {
+      all("nav button").forEach(el => el.removeAttribute("aria-current"));
+      tab.setAttribute("aria-current","page");
+      all(".panel").forEach(el => {el.hidden = tab.dataset.page !== el.id});
+    });
+  });
+
+  const labels = ["A · Billing", "B · Delivery", "C · Technical", "D · Returns"];
+  let selection = DATA.curves.public.at.findIndex(v => v>11);
+  const cells = DATA.probes.map((text,index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.addEventListener("click",() => chooseCell(index,false));
+    btn.addEventListener("keydown",event => {
+      const width = getComputedStyle(byId("matrix")).gridTemplateColumns.split(" ").length;
+      const delta = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-width,ArrowDown:width}[event.key];
+      if (delta) {event.preventDefault(); chooseCell(index+delta,true)}
+    });
+    byId("matrix").appendChild(btn);
+    return btn;
+  });
+  function chooseCell(index,focus) {
+    selection = (index+cells.length)%cells.length;
+    proof();
+    if (focus) cells[selection].focus();
+  }
+  const coverage = (rule,limit) => {
+    const {positions,at} = DATA.curves[rule];
+    return at.filter(i => positions[i]<=limit).length;
+  };
+  function proof() {
+    const limit = Number(byId("budget").value);
+    const rule = byId("order").value;
+    const {positions,at} = DATA.curves[rule];
+    const n = coverage(rule,limit);
+    put("certCount",n); put("certPct",pct(100*n/cells.length));
+    put("byteCount",bytes(limit));
+    cells.forEach((btn,i) => {
+      const safe = positions[at[i]]<=limit;
+      btn.className = safe ? "certain" : "";
+      btn.tabIndex = i===selection ? 0 : -1;
+      pressed(btn,i===selection);
+      btn.setAttribute("aria-label","Request "+(i+1)+(safe ? ", certified" : ", uncertain"));
+    });
+    put("itemNum", "Request "+(selection+1)+" / "+cells.length);
+    put("message", "“"+DATA.probes[selection]+"”");
+    const first = positions[at[selection]];
+    put("answer",labels[DATA.truth[selection]]);
+    put("gold",labels[DATA.gold[selection]]);
+    put("current",first<=limit ? "Strict winner" : "Unresolved");
+    put("firstSafe",bytes(first));
+    put("comparison","At this budget, natural order certifies "+coverage("natural",limit)+
+      " answers. The fixed public order certifies "+coverage("public",limit)+
+      " and input-specific requests certify "+coverage("adaptive",limit)+".");
+    all("#jumps button").forEach(btn => pressed(btn,Number(btn.dataset.value)===limit));
+  }
+  on("budget",proof); on("order",proof);
+  all("#jumps button").forEach(b => b.addEventListener("click",() => {byId("budget").value=b.dataset.value; proof()}));
+  byId("prev").addEventListener("click",() => chooseCell(selection-1,false));
+  byId("next").addEventListener("click",() => chooseCell(selection+1,false));
+  proof();
+
+  let stage=1;
+  function fileCheck() {
+    const t=DATA.transfers[Number(byId("source").value)];
+    const n=[t.header,t.prefix,t.bytes][stage];
+    const match=t.status==="byte_match";
+    put("service",t.service+" · "+(t.label.endsWith(".gguf")?"GGUF":"Safetensors"));
+    put("fileState",["Possible weights","Candidate found",match?"File matches":"Digest mismatch"][stage]);
+    put("fileDetail",[
+      "This header is consistent with a supported file format. No identity is established.",
+      "A local sample matches "+t.label+". The rest of the file is still unknown.",
+      match ? "All bytes match the local reference for "+t.label+"." :
+        "The very last bit changed. The earlier candidate failed the complete file check."
+    ][stage]);
+    put("read",num(n));put("total",num(t.bytes));
+    put("fraction",stage===2 ? "100%" : (100*n/t.bytes).toPrecision(3)+"%");
+    put("digest",stage===2 ? t.digest : "Waiting for the complete file");
+    all("#eventline button").forEach(b => pressed(b,Number(b.dataset.event)===stage));
+  }
+  on("source",() => {stage=1;fileCheck()});
+  all("#eventline button").forEach(b => b.addEventListener("click",() => {stage=Number(b.dataset.event);fileCheck()}));
+  fileCheck();
+
+  const NS="http://www.w3.org/2000/svg";
+  function vector(parent,tag,attrs,txt) {
+    const el=document.createElementNS(NS,tag);
+    Object.keys(attrs).forEach(k => el.setAttribute(k,attrs[k]));
+    if (txt!==undefined) el.textContent=txt;
+    parent.appendChild(el);
+    return el;
+  }
+  addChoice("size",DATA.sizes);
+  byId("size").selectedIndex=3;
+  function forecast() {
+    const offset=24*byId("size").selectedIndex;
+    const sample=Number(byId("step").value);
+    const series=DATA.forecasts[byId("rows").value][byId("estimator").value];
+    const obs=DATA.actual.slice(offset,offset+24);
+    const pred=series.slice(offset,offset+24);
+    put("trainingStep",num(DATA.steps[sample]));
+    put("actualLoss",fmt(obs[sample]));put("estimateLoss",fmt(pred[sample]));
+    put("lossDelta",fmt(Math.abs(pred[sample]-obs[sample])));
+    put("stepLabel",(sample+1)+" / 24");
+    const root=byId("chart");root.replaceChildren();
+    const svg=vector(root,"svg",{viewBox:"0 0 550 240",role:"img","aria-label":"Actual and predicted loss over 24 training checkpoints. Use the slider to inspect values."});
+    const min=Math.min(1,Math.floor(Math.min(...obs,...pred)));
+    const max=Math.ceil(Math.max(...obs,...pred));
+    const x=i=>36+i*495/23, y=v=>210-189*(v-min)/(max-min);
+    for(let i=min;i<=max;i+=1){
+      vector(svg,"line",{x1:35,x2:532,y1:y(i),y2:y(i),stroke:"#d7dfdc","stroke-width":1});
+      vector(svg,"text",{x:23,y:y(i)+5,"text-anchor":"end",fill:"#4a6264","font-size":15},i);
+    }
+    vector(svg,"line",{x1:x(sample),x2:x(sample),y1:12,y2:216,stroke:"#728c90","stroke-width":1.5,"stroke-dasharray":"4 4"});
+    for(const [values,color] of [[obs,"#046854"],[pred,"#b04726"]]){
+      vector(svg,"polyline",{points:values.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:color,"stroke-width":2.4,"stroke-linejoin":"round"});
+      values.forEach((v,i)=>vector(svg,"circle",{cx:x(i),cy:y(v),r:i===sample?6:2.7,fill:color,stroke:i===sample?"#fff":color,"stroke-width":i===sample?2:0}));
+    }
+    for (const i of [0,7,12,17,23]) vector(svg,"text",{x:x(i),y:235,"text-anchor":i===23?"end":"middle",fill:"#4a6264","font-size":14},num(DATA.steps[i]));
+    svg.addEventListener("click",event=>{
+      const box=svg.getBoundingClientRect();
+      const i=Math.round(((event.clientX-box.left)*550/box.width-36)*23/495);
+      byId("step").value=Math.min(23,Math.max(0,i));forecast();
+    });
+    put("lossComparison","Mean absolute error for this size is "+fmt(mean(pred.map((v,i)=>Math.abs(v-obs[i]))))+
+      " bits/byte. Across the 96 related releases it is "+fmt(mean(series.map((v,i)=>Math.abs(v-DATA.actual[i]))))+" bits/byte.");
+  }
+  ["step","size","rows","estimator"].forEach(id=>on(id,forecast));
+  forecast();
+
+  let bits=8;
+  const models=Object.keys(DATA.models).reverse();
+  addChoice("model",models);
+  function preview() {
+    const m=DATA.models[byId("model").value];
+    const current=m.variants["progressive-"+bits];
+    put("agreement",pct(current.agreement));
+    put("decisionTotal",num(current.matches)+" / "+num(current.total)+" decisions");
+    put("received",mb(current.bytes));
+    put("stream",mb(m.stream_bytes));
+    put("pctRaw",pct(current.pct_source));put("pctWire",pct(current.pct_stream));
+    all("#levels button").forEach(b=>pressed(b,Number(b.dataset.level)===bits));
+    const bars=byId("bars");bars.replaceChildren();
+    function bar(title,value,secondary){
+      const group=document.createElement("div");
+      const line=document.createElement("div");line.className="pair";
+      [title,pct(value)].forEach(txt=>{const s=document.createElement("span");s.textContent=txt;line.append(s)});
+      const track=document.createElement("div");track.className="track";
+      const fill=document.createElement("div");fill.className="fill"+(secondary?" other":"");
+      fill.style.width=pct(value);track.append(fill);
+      group.append(line,track);bars.append(group);
+    }
+    bar(bits===16?"Exact restoration":"Progressive "+bits+"-bit",current.agreement,false);
+    if(bits!==16) bar("Uniform "+bits+"-bit control",m.variants["uniform-"+bits].agreement,true);
+    if(bits===8)bar("High byte only",m.variants["high-8"].agreement,true);
+    const extra=current.routes!==undefined ?
+      "The same stage matched "+current.routes+" of 192 routing decisions and "+current.whole_generated+" of 192 complete generated sequences." :
+      "The model chose the actual next token "+pct(current.true_next_pct)+" of the time on this text. The chart measures agreement with the full model.";
+    put("previewExtra",extra);
+  }
+  on("model",preview);
+  all("#levels button").forEach(b=>b.addEventListener("click",()=>{bits=Number(b.dataset.level);preview()}));
+  preview();
+  function timing(){
+    const speed=Number(byId("rate").value);
+    const values=DATA.rates.filter(t=>t.rate===50 && t.bits===8).map(t=>t.seconds).sort((a,b)=>a-b);
+    const seconds=values[Math.floor(values.length/2)];
+    const m=DATA.models["SmolLM2-135M"];
+    const window=(m.stream_bytes-m.variants["progressive-8"].bytes)*8/(speed*1e6);
+    const ahead=window-seconds;
+    put("rateLabel",speed+" Mbit/s");
+    put("timeSummary","The suffix takes "+window.toFixed(2)+" s. Processing took "+seconds.toFixed(2)+" s at the median of "+values.length+" paced trials. The estimated result is "+Math.abs(ahead).toFixed(2)+" s "+(ahead>=0?"early.":"late."));
+  }
+  on("rate",timing); timing();
+})();
+</script>
+</body>
+</html>

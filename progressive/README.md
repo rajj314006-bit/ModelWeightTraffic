@@ -4,6 +4,7 @@ A user can identify **candidates** early, estimate a limited property of
 related releases, or run an approximate model if the publisher cooperates.
 Those are three different capabilities. None is a general safety classifier.
 
+[Offline interactive replay](../reports/download-lab.html) ·
 [Site-independent local checker](../docs/DOWNLOADS.md) ·
 [Design recorded before measurement](PLAN.md) ·
 [Encoding and proofs](WIRE.md) · [Machine-readable evidence](evidence/)
@@ -136,6 +137,30 @@ proves prefix-only execution and provides no evidence of a speed advantage.
 These measurements include verification, construction and inference.
 Timing depends on hardware, other jobs and available bandwidth.
 
+### Continuous HTTPS timing replication
+
+In [12 additional unpaused trials](evidence/timing.json) on a shared CPU,
+a separate worker concurrently verified the received prefix, constructed
+the model and scored the first eight prompts. We counted a result as early
+only if it returned before both the last server write and the last client
+stage timestamp. All prefixes gave the same top-token IDs as the separate
+offline evaluations. Each complete model was verified again.
+
+| Stage | Rate | Early results | Median processing | Median lead |
+| --- | --- | ---: | ---: | ---: |
+| 4 bits | 50 Mbit/s | 3 of 3 | 6.62 s | +13.94 s |
+| 8 bits | 50 Mbit/s | 3 of 3 | 5.33 s | +4.48 s |
+| 4 bits | Unpaced | 0 of 3 | 6.49 s | −6.02 s |
+| 8 bits | Unpaced | 0 of 3 | 7.77 s | −7.51 s |
+
+The ideal break-even rate is eight times the remaining bytes divided by
+processing seconds. The 8-bit stage left 61,326,978 bytes, giving about
+92 Mbit/s at the median paced processing time. This is an estimate under
+a constant payload rate. The experiment excludes publisher encoding,
+preinstalled configuration, tokenizer setup and connection establishment.
+It does not support a universal rate or latency guarantee. The separate
+paused control and damaged-stage checks are also in the record.
+
 The [primary 3B test](PLAN.md) and [Theta comparison](THETA-PLAN.md)
 are separate runs. The numbers above describe the smaller releases only. See the plan
 for the primary targets.
@@ -153,17 +178,31 @@ can certify a four-choice answer before the complete final layer arrives.
 | Exact | 12,488 | 192 | 192 |
 
 The original four BF16 rows occupy 16,384 bytes. The exact real-valued
-winners matched all 192 stored FP32 choices. The guarantee excludes the
+winners matched all 192 stored FP32 choices. Among the 112 input decisions
+certified at 8 bits, 102 matched the intended task label and **10 were
+wrong**. A certificate settles what this particular function will choose.
+It cannot settle whether that choice is correct. The guarantee excludes the
 backbone, alternate prompts and arbitrary model behavior. A separate
 pair of valid files shares 343 of 344 bytes and chooses opposite labels.
 [Proof](WIRE.md) · [Per-input certificates](evidence/projection.json)
 · [Independent-review demonstration](evidence/review.json)
+
+## Can the server learn which weights matter to a private input?
+
+A [follow-up test](PRIVACY.md) fixed the refinement order using 128 separate
+public examples. It reached 95% certificate coverage by 11,888 bytes, compared
+with 12,488 in natural order and 11,628 for input-specific requests. A
+continuous public transfer needs no user-specific block requests. Its order
+table adds 128 bytes to the complete stream. This result assumes complete
+hidden states and an honest publisher in a local simulation.
 
 ## Reproduce from the repository root
 
 The following commands need Python 3.11+ and NumPy. They work offline.
 
 ```bash
+python -m progressive.audit
+python -m progressive.explorer --check
 python -m progressive.guard_trials
 python -m progressive.forecast
 python -m progressive.analysis
@@ -186,6 +225,7 @@ plus metadata, removes temporary Pythia weights as each case finishes, and
 keeps the three external release files. Rerun the same command to resume.
 
 ```bash
+python -c "from pathlib import Path; Path('runs').mkdir(exist_ok=True)"
 python -m progressive.forecast --download
 python -m progressive.guard_trials --download --out runs/https.json
 python -m progressive.ranges --download --cache runs/prefixes --report runs/ranges.json
@@ -193,7 +233,7 @@ python -m progressive.collect --download --models runs/models --out runs/panel
 python -m progressive.analysis --panel runs/panel/panel.jsonl --out runs/scores.json
 ```
 
-Create `runs` before writing a report to it. To fetch the pinned 3B releases,
+To fetch the pinned 3B releases,
 use `python models.py runs/models --download --only SmolLM3-3B theta-3B`.
 They require about 21 GB in addition to the smaller checkpoints. The next
 commands reuse local files. CPU execution can take hours.
@@ -212,3 +252,13 @@ Allow substantial working memory in addition to the 6.15 GB model. The
 reconstruction, comparisons and CPU times are machine-dependent experiments.
 This repository publishes measurement records and checks of their internal
 consistency. Independent reproduction requires the pinned inputs.
+
+### Evidence explorer
+
+Use `python -m progressive.explorer` to rebuild the standalone HTML from
+the evidence. Its four views are replays of stored results. They never
+inspect a visitor's files. The optional headless test uses the Playwright
+Python package and an existing Chromium installation. For example, on
+Linux run `python progressive/web/check.py --chromium /usr/bin/chromium`.
+The test renders the HTML in memory and checks four viewport sizes,
+navigation, slider values, keyboard input and zero network requests.

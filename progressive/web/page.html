@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Before the last byte · ModelWeightTraffic</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="frame brand">
+    <div><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><path d="M1 5h21v5H1zm6 9h24v5H7zM1 23h15v5H1z"/><path d="M25 5h6v5h-6zM19 23h12v5H19z" opacity=".56"/></g></svg>ModelWeightTraffic</div>
+    <span>OFFLINE RESEARCH EXPLORER</span>
+  </div>
+</header>
+<main class="frame">
+  <section class="intro">
+    <h1>Before the last byte</h1>
+    <p>What can you learn about an AI model while it downloads? Explore four experiments using recorded data from public models.</p>
+  </section>
+  <nav aria-label="Choose experiment">
+    <button data-page="proof" aria-current="page"><span>01</span>Prove a decision</button>
+    <button data-page="transfer"><span>02</span>Check a file</button>
+    <button data-page="forecast"><span>03</span>Predict loss</button>
+    <button data-page="preview"><span>04</span>Run a preview</button>
+  </nav>
+  <noscript><p>Open this local file in a browser with JavaScript enabled to replay the recorded evidence.</p></noscript>
+  <section class="panel" id="proof" aria-labelledby="proof-title">
+    <div class="lead"><div><p class="eyebrow">Exact bounds · SmolLM3-3B readout</p>
+      <h2 id="proof-title">Which answers are already certain?</h2></div>
+      <label>Delivery order<select id="order">
+        <option value="public">Fixed public order</option>
+        <option value="natural">Natural order</option>
+        <option value="adaptive">Input-specific requests</option>
+        <option value="ordered">Sequential requests</option>
+      </select></label>
+    </div>
+    <div class="split">
+      <div class="plot">
+        <div class="number-row"><div><strong id="certCount"></strong><span> of 192 certified</span></div><b id="certPct"></b></div>
+        <div id="matrix" role="group" aria-label="192 support requests. Use the arrow keys to move between requests."></div>
+        <div class="legend"><span><i class="solid"></i>Strict winner</span><span><i class="pale"></i>Still uncertain</span><span><i class="focus"></i>Selected</span></div>
+      </div>
+      <div class="details">
+        <p class="eyebrow">Inspect a request</p>
+        <div class="pager"><button id="prev" aria-label="Previous request">←</button><span id="itemNum"></span><button id="next" aria-label="Next request">→</button></div>
+        <blockquote id="message"></blockquote>
+        <dl>
+          <div><dt>Current proof</dt><dd id="current"></dd></div>
+          <div><dt>Full model</dt><dd id="answer"></dd></div>
+          <div><dt>Expected label</dt><dd id="gold"></dd></div>
+          <div><dt>First certain at</dt><dd id="firstSafe"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="pair"><label for="budget">Application byte budget</label><output for="budget" id="byteCount"></output></div>
+      <input id="budget" type="range" min="8448" max="12616" step="1" value="11500">
+      <div class="scale"><span>8,448 · 8-bit stage</span><span>12,616 bytes</span></div>
+      <div class="jumps" id="jumps"><button data-value="8448">First bound</button><button data-value="10000">10,000</button><button data-value="11500">11,500</button><button data-value="12616">All refinements</button></div>
+    </div>
+    <p class="finding" id="comparison"></p>
+    <details open><summary>What this proves</summary><p>We already have the exact hidden vectors of 192 synthetic support tickets. Only the four-choice output layer is incomplete. A green square means one label wins for every compatible completion of those weights, in exact arithmetic. A certified decision can still be wrong. The full model agreed with 149 of the 192 expected labels. This proof covers only the output layer.</p>
+      <p>The fixed order uses 128 separate public examples. Everyone receives the same stream. The adaptive method requests different blocks based on the test inputs. Counts include order or index bytes. Further network overhead is excluded.</p></details>
+  </section>
+  <section class="panel" id="transfer" aria-labelledby="transfer-title" hidden>
+    <div class="lead"><div><p class="eyebrow">Local verification · Public HTTPS trials</p>
+      <h2 id="transfer-title">When does a candidate become a match?</h2></div>
+      <label>Recorded transfer<select id="source">
+        <option value="2">SmolLM2 · GGUF</option><option value="1">Pythia · safetensors</option><option value="0">GitHub fixture</option><option value="3">Changed final bit</option>
+      </select></label></div>
+    <div class="split">
+      <div class="plot">
+        <p class="eyebrow" id="service"></p><h3 class="hero" id="fileState"></h3>
+        <p class="byline" id="fileDetail"></p>
+        <div class="eventline" id="eventline"><button data-event="0">1 · Header</button><button data-event="1">2 · Prefix</button><button data-event="2">3 · End of file</button></div>
+        <p class="caption">Select a recorded checkpoint. Steps are evenly spaced for readability.</p>
+      </div>
+      <div class="details"><p class="eyebrow">Application bytes</p><dl>
+        <div><dt>Observed</dt><dd id="read"></dd></div><div><dt>File size</dt><dd id="total"></dd></div>
+        <div><dt>Fraction received</dt><dd id="fraction"></dd></div></dl>
+        <p class="tiny-label">Full SHA-256</p><code class="digest" id="digest"></code></div>
+    </div>
+    <p class="finding">Try “Changed final bit” and step through the transfer. The same prefix leads to a different final result.</p>
+    <details open><summary>Where the observer sits</summary><p>The download client supplied bytes after HTTPS decryption. The checker received no URLs and used a local catalog. A full match establishes file identity relative to that catalog. It cannot certify model behavior or the trustworthiness of a publisher. The GGUF header check is limited to a preamble and plausible counts.</p></details>
+  </section>
+  <section class="panel" id="forecast" aria-labelledby="forecast-title" hidden>
+    <div class="lead"><div><p class="eyebrow">Experimental forecast · 96 checkpoints</p><h2 id="forecast-title">Does the prefix predict language loss?</h2></div>
+      <div class="filters">
+        <label>Held-out size<select id="size"></select></label>
+        <label>Rows<select id="rows"><option>16</option><option selected>128</option><option>2048</option></select></label>
+        <label>Estimator<select id="estimator"><option value="neural">Neural</option><option value="ridge">Ridge</option><option value="mean">Mean</option><option value="metadata">Metadata</option></select></label>
+      </div>
+    </div>
+    <div class="split">
+      <div class="plot">
+        <div class="legend"><span><i class="solid"></i>Observed</span><span><i class="orange"></i>Predicted</span><span>Bits per UTF-8 byte</span></div>
+        <div id="chart"></div><p class="caption">Each point is one release. The 24 steps are spaced by index.</p>
+      </div>
+      <div class="details"><p class="eyebrow">Training step</p><h3 class="hero" id="trainingStep"></h3>
+        <dl><div><dt>Observed</dt><dd id="actualLoss"></dd></div><div><dt>Prediction</dt><dd id="estimateLoss"></dd></div>
+          <div><dt>Absolute error</dt><dd id="lossDelta"></dd></div></dl>
+      </div>
+    </div>
+    <div class="controls"><div class="pair"><label for="step">Select a checkpoint</label><output id="stepLabel" for="step"></output></div>
+      <input type="range" min="0" max="23" value="15" id="step"><div class="scale"><span>Untrained</span><span>143,000 steps</span></div>
+    </div>
+    <p class="finding" id="lossComparison"></p>
+    <details open><summary>How to read this prediction</summary><p>Each fit used 36 checkpoints. It excluded the plotted size and the selected half of the training-step grid. The model estimates surprise on a fixed set of synthetic support messages. Less surprise gives lower loss. Only four related training runs were tested.</p><p>When both training and scoring were limited to later checkpoints, metadata alone had lower error than the neural predictor. This is weak evidence for ranking completed models.</p></details>
+  </section>
+  <section class="panel" id="preview" aria-labelledby="preview-title" hidden>
+    <div class="lead"><div><p class="eyebrow">Whole-model preview · Reversible stream</p><h2 id="preview-title">How often does a rough model agree?</h2></div>
+      <label>Checkpoint<select id="model"></select></label></div>
+    <div class="split">
+      <div class="plot"><p class="eyebrow">Next-token agreement</p>
+        <div class="number-row"><div><strong id="agreement"></strong></div><span id="decisionTotal"></span></div>
+        <div id="bars"></div>
+        <div id="levels" class="jumps"><button data-level="4">4 bits</button><button data-level="6">6 bits</button><button data-level="8">8 bits</button><button data-level="16">Exact</button></div>
+      </div>
+      <div class="details"><p class="eyebrow">Byte accounting</p>
+        <dl><div><dt>Received</dt><dd id="received"></dd></div><div><dt>Of original</dt><dd id="pctRaw"></dd></div>
+          <div><dt>Of encoded stream</dt><dd id="pctWire"></dd></div><div><dt>Full stream</dt><dd id="stream"></dd></div></dl>
+      </div></div>
+    <p class="finding" id="previewExtra"></p>
+    <details open><summary>Two different denominators</summary><p>The sender delivers low precision across all layers and then sends refinements. The compressed stream has its own length, so a preview that uses half the original file can consume much more than half the network transfer. Every exact reconstruction was checked against the original file digest.</p>
+      <p>We gave both models the same preceding text at each position. Agreement includes shared mistakes. A generated answer can diverge after just one different token.</p></details>
+    <div class="timebox"><p class="eyebrow">Separate timing test · SmolLM2-135M</p>
+      <h3>Can processing finish before the stream?</h3>
+      <div class="pair"><label for="rate">Hypothetical link rate</label><output id="rateLabel" for="rate"></output></div>
+      <input id="rate" type="range" min="5" max="200" step="5" value="50">
+      <div class="scale"><span>5 Mbit/s</span><span>200 Mbit/s</span></div>
+      <p id="timeSummary"></p><p class="caption">Illustrative timing using measured CPU processing of the 8-bit preview on eight prompts. Assumes a steady application rate after that prefix. Your device and transport may differ.</p>
+    </div>
+  </section>
+</main>
+<footer class="frame"><span>ModelWeightTraffic · Research replay</span><span>Uses embedded evidence only. No files or network required.</span></footer>
+<script>@@CODE@@</script>
+</body>
+</html>

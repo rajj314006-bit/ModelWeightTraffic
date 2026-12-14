@@ -8,10 +8,19 @@ language metric from the beginning of an ordinary file. A cooperating publisher
 can send a rough version of every layer first so the recipient can run it.
 Each provides a different kind of evidence.
 
+[Interactive evidence](reports/download-lab.html) ·
 [Download checker and Windows guide](docs/DOWNLOADS.md) ·
 [Experiments and results](progressive/README.md) ·
 [Mathematical limits](progressive/WIRE.md) ·
 [MIT license](LICENSE)
+
+### Explore without installing anything
+
+Download [the standalone HTML file](reports/download-lab.html) using GitHub’s
+**Download raw file** button, then open the saved file in a browser. Change
+the byte budget, inspect any of 192 test decisions, replay a changed file,
+or compare predictions against the original measurements. It uses embedded
+data and runs offline.
 
 ## Try the local checker
 
@@ -35,6 +44,10 @@ or block downloads. Unknown models remain available.
 | Can a client recognize a file before completion? | [Three live public transfers](progressive/evidence/downloads.json) from GitHub and Hugging Face produced candidates after 32,792 to 41,264 bytes. | A changed last bit still produced the same candidate. Only the complete hash detected the difference. |
 | Can an ordinary prefix predict behavior? | On 96 related Pythia checkpoints a small neural model estimated language loss with [0.190 bits/byte mean absolute error](progressive/README.md) versus 0.555 for a training mean. | A simpler linear model did better on the late-only comparison. There are only four training trajectories. |
 | Can any early decisions be proved? | Given complete hidden states, [112 of 192](progressive/evidence/projection.json) four-choice decisions were certain using 8,448 of 16,384 raw readout bytes. | This bound covers the final projection alone. A whole-model preview has different hidden states. |
+
+A [privacy experiment](progressive/PRIVACY.md) tested one delivery order for
+everyone. It certified 95% of a fixed readout's decisions by 11,888 bytes
+without asking the server for input-specific blocks.
 
 The download checker compares local file fingerprints. The statistical
 experiments are separate commands. A user can [verify independent signed

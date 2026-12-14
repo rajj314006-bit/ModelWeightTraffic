@@ -31,6 +31,11 @@ def emit(event):
     print(json.dumps(event, ensure_ascii=True, separators=(",", ":")), flush=True)
 
 
+def private_output(path):
+    """Create a new output with owner-only permissions on POSIX."""
+    return open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600))
+
+
 class Watch:
     """Poll a single local folder. Ignore unchanged files already there at startup."""
 
@@ -67,18 +72,24 @@ class Watch:
 
     def poll(self):
         current = self.inventory()
+        events = []
+        for name, state in list(self.last.items()):
+            if state[0] == "byte_match" and self.known.get(name) != current.get(name):
+                item = dict(item=self.ids[name], status="previous_match_invalidated")
+                if self.names:
+                    item["name"] = name
+                events.append(item)
+                self.last.pop(name, None)
         for name in self.known.keys() - current.keys():
             self.pending.discard(name)
             self.ids.pop(name, None)
             self.last.pop(name, None)
-        events = []
         for name, stamp in current.items():
             changed = self.known.get(name) != stamp
             if not changed and name not in self.pending:
                 continue
-            if name not in self.ids or self.known.get(name, ())[:2] != stamp[:2]:
-                self.counter += 1
-                self.ids[name] = self.counter
+            if self.known.get(name, ())[:2] != stamp[:2]:
+                self.ids.pop(name, None)
                 self.last.pop(name, None)
             try:
                 report = inspect_file(self.folder / name, self.catalog, prefix_only=changed)
@@ -92,6 +103,9 @@ class Watch:
                 self.pending.discard(name)
             if "format" not in report:
                 continue
+            if name not in self.ids:
+                self.counter += 1
+                self.ids[name] = self.counter
             # Print transitions only. Never include a path or name by default.
             state = (
                 report["status"],
@@ -172,7 +186,7 @@ def main(argv=None):
                 + "\n"
             ).encode()
             Catalog.from_bytes(body)
-            with args.out.open("xb") as dest:
+            with private_output(args.out) as dest:
                 dest.write(body)
             emit(dict(registered=len(entries), catalog_sha256=hashlib.sha256(body).hexdigest()))
             return 0
@@ -196,7 +210,7 @@ def main(argv=None):
             result = inspect_stream(sys.stdin.buffer, registry, notify=emit)
         else:
             # Failure or interruption can leave an incomplete file. Never execute it.
-            with args.save_new.open("xb") as dest:
+            with private_output(args.save_new) as dest:
                 result = inspect_stream(sys.stdin.buffer, registry, notify=emit, destination=dest)
         emit(result)
         return 3 if args.require_match and result["status"] != "byte_match" else 0

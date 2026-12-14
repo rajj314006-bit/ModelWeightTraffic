@@ -53,6 +53,10 @@ def publisher(words):
 
 
 def select(method, low, high, choices, remaining, cost):
+    if isinstance(method, bytes):
+        if len(method) != 128 or set(method) != set(range(128)):
+            raise ValueError("Invalid public order")
+        return bytes(j for j in method if j in remaining)[:8]
     if method == "ordered":
         return bytes(sorted(remaining)[:8])
     if method != "adaptive":
@@ -78,6 +82,7 @@ def client(features, prefix, request, method):
     down = sum(map(len, prefix))
     up = 0
     previous = [None] * len(features)
+    certified_at = [None] * len(features)
     trace = []
     received = []
     initial = down
@@ -85,6 +90,9 @@ def client(features, prefix, request, method):
         known = certify.decisions(low.sum(2), high.sum(2))
         if any(k is not None and k != v for k, v in zip(previous, known, strict=True)):
             raise ValueError("Previously certified decision changed")
+        for i, k in enumerate(known):
+            if k is not None and certified_at[i] is None:
+                certified_at[i] = len(trace)
         total = sum(x is not None for x in known)
         trace.append(dict(blocks=received, certified=total, down=down, up=up, combined=down + up))
         if total == len(known) or not remaining:
@@ -111,7 +119,7 @@ def client(features, prefix, request, method):
         received = list(ask)
         previous = known
         remaining.difference_update(received)
-    return dict(initial=initial, trace=trace, decisions=known)
+    return dict(initial=initial, trace=trace, decisions=known, certified_at=certified_at)
 
 
 def study():
