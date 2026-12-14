@@ -1,0 +1,19 @@
+{
+  "tag": "theta-3B",
+  "observed_before": "61c06beeda72e7949fd47838c911594de8dfc624e17f74812cdd2e4a8e780d38",
+  "observed_after": "61c06beeda72e7949fd47838c911594de8dfc624e17f74812cdd2e4a8e780d38",
+  "expected": "61c06beeda72e7949fd47838c911594de8dfc624e17f74812cdd2e4a8e780d38",
+  "receipt_files": 6,
+  "stored_tensors": 253,
+  "wrong_root_rejected": true,
+  "scope": "trusted self-measurement only",
+  "experiment": {
+    "candidate": "a978f418697782119f3b09e4450f365de6d9df4abda939499d7248d1671147dd",
+    "encode_seconds": 69.91819008800007,
+    "decode_seconds": 69.27978583599997,
+    "max_latent_delta": 0.0,
+    "max_decoded_delta": 0.0
+  },
+  "wall_seconds": 184.69662451900012,
+  "threads": 4
+}

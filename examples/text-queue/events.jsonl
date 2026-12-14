@@ -1,0 +1,9 @@
+{"id":"q-01","text":"The invoice shows a duplicate charge.","answer":"billing"}
+{"id":"q-02","text":"Where is my package? I need tracking.","answer":"delivery"}
+{"id":"q-03","text":"Please send a return label.","answer":"returns"}
+{"id":"q-04","text":"Please correct the amount on the bill.","answer":"billing"}
+{"id":"q-05","text":"My shipment is late.","answer":"delivery"}
+{"id":"q-06","text":"Can I exchange my order for another size?","answer":"returns"}
+{"id":"q-07","text":"My card was charged twice.","answer":"billing"}
+{"id":"q-08","text":"Please update my delivery address.","answer":"delivery"}
+{"id":"q-09","text":"I want to return an item.","answer":"returns"}

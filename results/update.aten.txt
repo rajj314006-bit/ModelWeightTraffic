@@ -1,0 +1,34 @@
+ExportedProgram:
+    class GraphModule(torch.nn.Module):
+        def forward(self, p: "f64[2048, 2048]", w: "f64[4, 2048]", x: "f64[2048]", label: "f64[4]"):
+             # File: ./src/compiled.py:27 in forward, code: q = torch.mv(P, x)
+            mv: "f64[2048]" = torch.ops.aten.mv.default(p, x)
+
+             # File: ./src/compiled.py:28 in forward, code: gain = q / (1.0 + torch.dot(x, q))
+            dot: "f64[]" = torch.ops.aten.dot.default(x, mv)
+            add: "f64[]" = torch.ops.aten.add.Tensor(dot, 1.0);  dot = None
+            div: "f64[2048]" = torch.ops.aten.div.Tensor(mv, add);  add = None
+
+             # File: ./src/compiled.py:29 in forward, code: residual = label - torch.mv(W, x)
+            mv_1: "f64[4]" = torch.ops.aten.mv.default(w, x);  x = None
+            sub: "f64[4]" = torch.ops.aten.sub.Tensor(label, mv_1);  label = mv_1 = None
+
+             # File: ./src/compiled.py:30 in forward, code: return P - torch.outer(gain, q), W + torch.outer(residual, gain)
+            outer: "f64[2048, 2048]" = torch.ops.aten.outer.default(div, mv);  mv = None
+            sub_1: "f64[2048, 2048]" = torch.ops.aten.sub.Tensor(p, outer);  p = outer = None
+            outer_1: "f64[4, 2048]" = torch.ops.aten.outer.default(sub, div);  sub = div = None
+            add_1: "f64[4, 2048]" = torch.ops.aten.add.Tensor(w, outer_1);  w = outer_1 = None
+            return (sub_1, add_1)
+
+Graph signature:
+    # inputs
+    p: USER_INPUT
+    w: USER_INPUT
+    x: USER_INPUT
+    label: USER_INPUT
+
+    # outputs
+    sub_1: USER_OUTPUT
+    add_1: USER_OUTPUT
+
+Range constraints: {}

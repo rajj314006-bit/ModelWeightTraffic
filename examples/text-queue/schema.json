@@ -1,0 +1,6 @@
+{
+  "feature_space": "ascii-fold-word-byte345-blake2b-v1",
+  "dimension": 1024,
+  "labels": ["billing", "delivery", "returns"],
+  "ridge": 0.1
+}

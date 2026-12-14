@@ -1,0 +1,37 @@
+
+
+
+def forward(self, p_transformer_h_0_attn_c_attn_weight, p_transformer_h_0_attn_c_attn_bias, p_transformer_h_0_attn_c_proj_weight, p_transformer_h_0_attn_c_proj_bias, p_transformer_h_0_mlp_c_fc_weight, p_transformer_h_0_mlp_c_fc_bias, p_transformer_h_0_mlp_c_proj_weight, p_transformer_h_0_mlp_c_proj_bias, p_transformer_wte_weight, p_transformer_wte_weight_1, p_transformer_wpe_weight, p_transformer_h_0_ln_1_weight, p_transformer_h_0_ln_1_bias, p_transformer_h_0_ln_2_weight, p_transformer_h_0_ln_2_bias, p_transformer_ln_f_weight, p_transformer_ln_f_bias, ids):
+    embedding = torch.ops.aten.embedding.default(p_transformer_wte_weight_1, ids);  ids = None
+    arange = torch.ops.aten.arange.default(128, device = device(type='cpu'), pin_memory = False)
+    embedding_1 = torch.ops.aten.embedding.default(p_transformer_wpe_weight, arange);  p_transformer_wpe_weight = arange = None
+    add = torch.ops.aten.add.Tensor(embedding, embedding_1);  embedding = embedding_1 = None
+    layer_norm = torch.ops.aten.layer_norm.default(add, [128], p_transformer_h_0_ln_1_weight, p_transformer_h_0_ln_1_bias);  p_transformer_h_0_ln_1_weight = p_transformer_h_0_ln_1_bias = None
+    matmul = torch.ops.aten.matmul.default(layer_norm, p_transformer_h_0_attn_c_attn_weight);  layer_norm = p_transformer_h_0_attn_c_attn_weight = None
+    add_1 = torch.ops.aten.add.Tensor(matmul, p_transformer_h_0_attn_c_attn_bias);  matmul = p_transformer_h_0_attn_c_attn_bias = None
+    chunk = torch.ops.aten.chunk.default(add_1, 3, -1);  add_1 = None
+    getitem = chunk[0]
+    getitem_1 = chunk[1]
+    getitem_2 = chunk[2];  chunk = None
+    view = torch.ops.aten.view.default(getitem, [1, 128, 4, 32]);  getitem = None
+    transpose = torch.ops.aten.transpose.int(view, 1, 2);  view = None
+    view_1 = torch.ops.aten.view.default(getitem_1, [1, 128, 4, 32]);  getitem_1 = None
+    transpose_1 = torch.ops.aten.transpose.int(view_1, 1, 2);  view_1 = None
+    view_2 = torch.ops.aten.view.default(getitem_2, [1, 128, 4, 32]);  getitem_2 = None
+    transpose_2 = torch.ops.aten.transpose.int(view_2, 1, 2);  view_2 = None
+    scaled_dot_product_attention = torch.ops.aten.scaled_dot_product_attention.default(transpose, transpose_1, transpose_2, None, 0.0, True);  transpose = transpose_1 = transpose_2 = None
+    transpose_3 = torch.ops.aten.transpose.int(scaled_dot_product_attention, 1, 2);  scaled_dot_product_attention = None
+    view_3 = torch.ops.aten.view.default(transpose_3, [1, 128, 128]);  transpose_3 = None
+    matmul_1 = torch.ops.aten.matmul.default(view_3, p_transformer_h_0_attn_c_proj_weight);  view_3 = p_transformer_h_0_attn_c_proj_weight = None
+    add_2 = torch.ops.aten.add.Tensor(matmul_1, p_transformer_h_0_attn_c_proj_bias);  matmul_1 = p_transformer_h_0_attn_c_proj_bias = None
+    add_3 = torch.ops.aten.add.Tensor(add, add_2);  add = add_2 = None
+    layer_norm_1 = torch.ops.aten.layer_norm.default(add_3, [128], p_transformer_h_0_ln_2_weight, p_transformer_h_0_ln_2_bias);  p_transformer_h_0_ln_2_weight = p_transformer_h_0_ln_2_bias = None
+    matmul_2 = torch.ops.aten.matmul.default(layer_norm_1, p_transformer_h_0_mlp_c_fc_weight);  layer_norm_1 = p_transformer_h_0_mlp_c_fc_weight = None
+    add_4 = torch.ops.aten.add.Tensor(matmul_2, p_transformer_h_0_mlp_c_fc_bias);  matmul_2 = p_transformer_h_0_mlp_c_fc_bias = None
+    gelu = torch.ops.aten.gelu.default(add_4, approximate = 'tanh');  add_4 = None
+    matmul_3 = torch.ops.aten.matmul.default(gelu, p_transformer_h_0_mlp_c_proj_weight);  gelu = p_transformer_h_0_mlp_c_proj_weight = None
+    add_5 = torch.ops.aten.add.Tensor(matmul_3, p_transformer_h_0_mlp_c_proj_bias);  matmul_3 = p_transformer_h_0_mlp_c_proj_bias = None
+    add_6 = torch.ops.aten.add.Tensor(add_3, add_5);  add_3 = add_5 = None
+    layer_norm_2 = torch.ops.aten.layer_norm.default(add_6, [128], p_transformer_ln_f_weight, p_transformer_ln_f_bias);  add_6 = p_transformer_ln_f_weight = p_transformer_ln_f_bias = None
+    linear = torch.ops.aten.linear.default(layer_norm_2, p_transformer_wte_weight_1);  layer_norm_2 = p_transformer_wte_weight_1 = None
+    return (linear,)

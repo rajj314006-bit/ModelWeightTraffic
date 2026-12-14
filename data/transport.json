@@ -1,0 +1,22 @@
+{
+  "base": {
+    "count": 896,
+    "transport": "TLSv1.3 HTTP/1.1 loopback",
+    "application_lengths_equal": 896,
+    "labels_equal": 896,
+    "response_bytes": [
+      45
+    ],
+    "wall_seconds": 0.24570578999998816
+  },
+  "rotate": {
+    "count": 896,
+    "transport": "TLSv1.3 HTTP/1.1 loopback",
+    "application_lengths_equal": 896,
+    "labels_equal": 0,
+    "response_bytes": [
+      45
+    ],
+    "wall_seconds": 0.23351088599997638
+  }
+}

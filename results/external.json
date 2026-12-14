@@ -1,0 +1,558 @@
+{
+  "source": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "filename": "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+  "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+  "sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "license": "CDLA-Sharing-1.0",
+  "full_checks": [
+    {
+      "index": 0,
+      "full": 3,
+      "cached": 3,
+      "max_logit_delta": 0.045093536376953125,
+      "cosine": 0.9998857975006104
+    },
+    {
+      "index": 216,
+      "full": 1,
+      "cached": 1,
+      "max_logit_delta": 0.12033462524414062,
+      "cosine": 0.9998838305473328
+    },
+    {
+      "index": 431,
+      "full": 3,
+      "cached": 3,
+      "max_logit_delta": 0.1415271759033203,
+      "cosine": 0.9998961091041565
+    }
+  ],
+  "aligned_intents": [
+    "change_shipping_address",
+    "check_invoice",
+    "check_payment_methods",
+    "check_refund_policy",
+    "delivery_options",
+    "delivery_period",
+    "get_invoice",
+    "get_refund",
+    "payment_issue",
+    "set_up_shipping_address",
+    "track_order",
+    "track_refund"
+  ],
+  "prompts": 432,
+  "intents": 27,
+  "per_intent": 16,
+  "transport": "TLSv1.3 loopback",
+  "no_refit": true,
+  "methods": {
+    "shared": {
+      "all": {
+        "matches": 392,
+        "n": 432,
+        "agreement": 0.9074074074074074,
+        "macro_recall": 0.8407736188114674,
+        "actual": [
+          99,
+          52,
+          30,
+          251
+        ],
+        "predicted": [
+          89,
+          53,
+          20,
+          270
+        ],
+        "matrix": [
+          [
+            81,
+            0,
+            0,
+            18
+          ],
+          [
+            1,
+            51,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            18,
+            10
+          ],
+          [
+            6,
+            1,
+            2,
+            242
+          ]
+        ],
+        "singleton_count": 432,
+        "correct_singletons": 392,
+        "covered": 392
+      },
+      "aligned": {
+        "matches": 179,
+        "n": 192,
+        "agreement": 0.9322916666666666,
+        "macro_recall": 0.9069977037887484,
+        "actual": [
+          65,
+          50,
+          10,
+          67
+        ],
+        "predicted": [
+          61,
+          51,
+          10,
+          70
+        ],
+        "matrix": [
+          [
+            59,
+            0,
+            0,
+            6
+          ],
+          [
+            1,
+            49,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            8,
+            1
+          ],
+          [
+            1,
+            1,
+            2,
+            63
+          ]
+        ],
+        "singleton_count": 192,
+        "correct_singletons": 179,
+        "covered": 179
+      },
+      "other": {
+        "matches": 213,
+        "n": 240,
+        "agreement": 0.8875,
+        "macro_recall": 0.7799712276214834,
+        "actual": [
+          34,
+          2,
+          20,
+          184
+        ],
+        "predicted": [
+          28,
+          2,
+          10,
+          200
+        ],
+        "matrix": [
+          [
+            22,
+            0,
+            0,
+            12
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            10,
+            9
+          ],
+          [
+            5,
+            0,
+            0,
+            179
+          ]
+        ],
+        "singleton_count": 240,
+        "correct_singletons": 213,
+        "covered": 213
+      },
+      "per_intent": {
+        "cancel_order": 16,
+        "change_order": 15,
+        "change_shipping_address": 16,
+        "check_cancellation_fee": 15,
+        "check_invoice": 16,
+        "check_payment_methods": 16,
+        "check_refund_policy": 16,
+        "complaint": 16,
+        "contact_customer_service": 13,
+        "contact_human_agent": 16,
+        "create_account": 11,
+        "delete_account": 16,
+        "delivery_options": 16,
+        "delivery_period": 16,
+        "edit_account": 13,
+        "get_invoice": 13,
+        "get_refund": 16,
+        "newsletter_subscription": 13,
+        "payment_issue": 13,
+        "place_order": 14,
+        "recover_password": 16,
+        "registration_problems": 13,
+        "review": 13,
+        "set_up_shipping_address": 14,
+        "switch_account": 13,
+        "track_order": 13,
+        "track_refund": 14
+      }
+    },
+    "independent": {
+      "all": {
+        "matches": 245,
+        "n": 432,
+        "agreement": 0.5671296296296297,
+        "macro_recall": 0.5336628234536601,
+        "actual": [
+          99,
+          52,
+          30,
+          251
+        ],
+        "predicted": [
+          139,
+          81,
+          39,
+          173
+        ],
+        "matrix": [
+          [
+            73,
+            6,
+            3,
+            17
+          ],
+          [
+            4,
+            39,
+            4,
+            5
+          ],
+          [
+            2,
+            2,
+            4,
+            22
+          ],
+          [
+            60,
+            34,
+            28,
+            129
+          ]
+        ],
+        "singleton_count": 12,
+        "correct_singletons": 12,
+        "covered": 427
+      },
+      "aligned": {
+        "matches": 140,
+        "n": 192,
+        "agreement": 0.7291666666666666,
+        "macro_recall": 0.6202525832376579,
+        "actual": [
+          65,
+          50,
+          10,
+          67
+        ],
+        "predicted": [
+          85,
+          49,
+          8,
+          50
+        ],
+        "matrix": [
+          [
+            62,
+            1,
+            0,
+            2
+          ],
+          [
+            4,
+            38,
+            3,
+            5
+          ],
+          [
+            1,
+            2,
+            2,
+            5
+          ],
+          [
+            18,
+            8,
+            3,
+            38
+          ]
+        ],
+        "singleton_count": 10,
+        "correct_singletons": 10,
+        "covered": 191
+      },
+      "other": {
+        "matches": 105,
+        "n": 240,
+        "agreement": 0.4375,
+        "macro_recall": 0.35452365728900254,
+        "actual": [
+          34,
+          2,
+          20,
+          184
+        ],
+        "predicted": [
+          54,
+          32,
+          31,
+          123
+        ],
+        "matrix": [
+          [
+            11,
+            5,
+            3,
+            15
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            17
+          ],
+          [
+            42,
+            26,
+            25,
+            91
+          ]
+        ],
+        "singleton_count": 2,
+        "correct_singletons": 2,
+        "covered": 236
+      },
+      "per_intent": {
+        "cancel_order": 0,
+        "change_order": 2,
+        "change_shipping_address": 10,
+        "check_cancellation_fee": 9,
+        "check_invoice": 15,
+        "check_payment_methods": 15,
+        "check_refund_policy": 9,
+        "complaint": 14,
+        "contact_customer_service": 8,
+        "contact_human_agent": 9,
+        "create_account": 6,
+        "delete_account": 14,
+        "delivery_options": 16,
+        "delivery_period": 13,
+        "edit_account": 6,
+        "get_invoice": 15,
+        "get_refund": 11,
+        "newsletter_subscription": 5,
+        "payment_issue": 13,
+        "place_order": 6,
+        "recover_password": 9,
+        "registration_problems": 2,
+        "review": 9,
+        "set_up_shipping_address": 4,
+        "switch_account": 6,
+        "track_order": 9,
+        "track_refund": 10
+      }
+    },
+    "fixed_majority": {
+      "all": {
+        "matches": 251,
+        "n": 432,
+        "agreement": 0.5810185185185185,
+        "macro_recall": 0.25,
+        "actual": [
+          99,
+          52,
+          30,
+          251
+        ],
+        "predicted": [
+          0,
+          0,
+          0,
+          432
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            99
+          ],
+          [
+            0,
+            0,
+            0,
+            52
+          ],
+          [
+            0,
+            0,
+            0,
+            30
+          ],
+          [
+            0,
+            0,
+            0,
+            251
+          ]
+        ]
+      },
+      "aligned": {
+        "matches": 67,
+        "n": 192,
+        "agreement": 0.3489583333333333,
+        "macro_recall": 0.25,
+        "actual": [
+          65,
+          50,
+          10,
+          67
+        ],
+        "predicted": [
+          0,
+          0,
+          0,
+          192
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            50
+          ],
+          [
+            0,
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            0,
+            67
+          ]
+        ]
+      },
+      "other": {
+        "matches": 184,
+        "n": 240,
+        "agreement": 0.7666666666666667,
+        "macro_recall": 0.25,
+        "actual": [
+          34,
+          2,
+          20,
+          184
+        ],
+        "predicted": [
+          0,
+          0,
+          0,
+          240
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            20
+          ],
+          [
+            0,
+            0,
+            0,
+            184
+          ]
+        ]
+      },
+      "per_intent": {
+        "cancel_order": 16,
+        "change_order": 14,
+        "change_shipping_address": 12,
+        "check_cancellation_fee": 13,
+        "check_invoice": 1,
+        "check_payment_methods": 0,
+        "check_refund_policy": 16,
+        "complaint": 16,
+        "contact_customer_service": 10,
+        "contact_human_agent": 16,
+        "create_account": 6,
+        "delete_account": 16,
+        "delivery_options": 0,
+        "delivery_period": 0,
+        "edit_account": 10,
+        "get_invoice": 0,
+        "get_refund": 16,
+        "newsletter_subscription": 12,
+        "payment_issue": 3,
+        "place_order": 5,
+        "recover_password": 14,
+        "registration_problems": 9,
+        "review": 13,
+        "set_up_shipping_address": 2,
+        "switch_account": 14,
+        "track_order": 2,
+        "track_refund": 15
+      }
+    }
+  }
+}

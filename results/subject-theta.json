@@ -1,0 +1,12 @@
+{
+  "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+  "shape": [
+    1548,
+    128
+  ],
+  "sha256": "d81af670779ff3800c019362f6f9c827f598450ac1eae744115a0b3748bdb622",
+  "decoded_sha256": "b2824ee1660eec9d0b6fde4e45fe18d3821a43b4056d58c4d66908ad506a2901",
+  "encode_seconds": 77.652870341999,
+  "decode_seconds": 91.85095311199984,
+  "threads": 2
+}

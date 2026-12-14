@@ -1,0 +1,172 @@
+{
+  "training": 512,
+  "testing": 192,
+  "limit": 32,
+  "greedy_bytes": 12,
+  "n_bytes": 5137,
+  "unique_prefixes": 88,
+  "test_longer_than_limit": 46,
+  "training_longer_than_limit": 36,
+  "test_shorter_than_rollout": 0,
+  "control_offset": 48,
+  "results": {
+    "release": {
+      "bytes": 5137,
+      "matching_bytes": 1216,
+      "bpb": 4.562045292260969,
+      "to_service": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.34375,
+        "at_least_one": 29,
+        "at_least_four": 7,
+        "unique": 179
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 192,
+        "mean_common_bytes": 11.328125,
+        "at_least_one": 189,
+        "at_least_four": 189,
+        "unique": 179
+      },
+      "matching_release_bytes": 5137,
+      "raw_cosine": 1.0,
+      "sha256": "d81af670779ff3800c019362f6f9c827f598450ac1eae744115a0b3748bdb622"
+    },
+    "receiver": {
+      "bytes": 5137,
+      "matching_bytes": 1216,
+      "bpb": 4.562045292260969,
+      "to_service": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.34375,
+        "at_least_one": 29,
+        "at_least_four": 7,
+        "unique": 179
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 192,
+        "mean_common_bytes": 11.328125,
+        "at_least_one": 189,
+        "at_least_four": 189,
+        "unique": 179
+      },
+      "matching_release_bytes": 5137,
+      "raw_cosine": 1.0,
+      "sha256": "d81af670779ff3800c019362f6f9c827f598450ac1eae744115a0b3748bdb622"
+    },
+    "changed": {
+      "bytes": 5137,
+      "matching_bytes": 1198,
+      "bpb": 4.588123812384954,
+      "to_service": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.2916666666666667,
+        "at_least_one": 28,
+        "at_least_four": 4,
+        "unique": 182
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 1.7552083333333333,
+        "at_least_one": 124,
+        "at_least_four": 31,
+        "unique": 182
+      },
+      "matching_release_bytes": 3188,
+      "raw_cosine": 0.9816811383263547,
+      "sha256": "b782928b9629490f64991dda51242f7d311cdbe1d5c173087e3b8231eeb69990"
+    },
+    "decoded": {
+      "bytes": 5137,
+      "matching_bytes": 1100,
+      "bpb": 4.5236969116113634,
+      "to_service": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.125,
+        "at_least_one": 13,
+        "at_least_four": 3,
+        "unique": 175
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.7708333333333334,
+        "at_least_one": 58,
+        "at_least_four": 16,
+        "unique": 175
+      },
+      "matching_release_bytes": 2387,
+      "raw_cosine": 0.9721187885095939,
+      "sha256": "b2824ee1660eec9d0b6fde4e45fe18d3821a43b4056d58c4d66908ad506a2901"
+    },
+    "wrong_request": {
+      "bytes": 5137,
+      "matching_bytes": 1123,
+      "bpb": 4.711473063672698,
+      "to_service": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.19791666666666666,
+        "at_least_one": 25,
+        "at_least_four": 2,
+        "unique": 179
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.7083333333333334,
+        "at_least_one": 72,
+        "at_least_four": 9,
+        "unique": 179
+      },
+      "matching_release_bytes": 2575
+    },
+    "ngram": {
+      "bytes": 5137,
+      "matching_bytes": 2430,
+      "bpb": 4.5171472427955415,
+      "to_service": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.0,
+        "at_least_one": 0,
+        "at_least_four": 0,
+        "unique": 1
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.010416666666666666,
+        "at_least_one": 2,
+        "at_least_four": 0,
+        "unique": 1
+      },
+      "matching_release_bytes": 1376
+    },
+    "nearest": {
+      "to_service": {
+        "n": 192,
+        "exact": 1,
+        "mean_common_bytes": 1.015625,
+        "at_least_one": 40,
+        "at_least_four": 25,
+        "unique": 56
+      },
+      "to_release": {
+        "n": 192,
+        "exact": 0,
+        "mean_common_bytes": 0.23958333333333334,
+        "at_least_one": 31,
+        "at_least_four": 1,
+        "unique": 56
+      }
+    }
+  }
+}

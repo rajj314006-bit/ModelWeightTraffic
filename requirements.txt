@@ -1,0 +1,12 @@
+# Full experiment. For a CPU-only build, install torch first as in README.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+cryptography==50.0.0
+safetensors==0.8.0
+torch==2.9.1
+transformers==4.57.6
+diffusers==0.36.0
+huggingface-hub==0.36.2
+tokenizers==0.22.2
+wsl-theta==1.0.2

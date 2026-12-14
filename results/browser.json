@@ -1,0 +1,98 @@
+{
+  "base_000": {
+    "sha256": "4a22bc05130456a586192962aa55f4cc254632f37b304c5492a8cf55bf48d728",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_016": {
+    "sha256": "5d7f76893b90a056f4f7cd7c757f14d0dc651527afcfa4ef4770222fc0afd849",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_064": {
+    "sha256": "56f4049aebdd3606b49290d2e89054ccd128099c3f2ed522d9d9c02831728d6e",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_112": {
+    "sha256": "266873584ac90f3350be48e5a49b28998768000dfb6233c7b1000fcae7fecfd0",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_127": {
+    "sha256": "1adc46c8ff384102cd6ab1bc5030f74ecb884f9859738e8f2dca8e81994fa77e",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_128": {
+    "sha256": "fd8566b076b8cf6fb5041ded0a7a4cda464123b7564fc910955c28027a0ad33f",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_129": {
+    "sha256": "b713ba1d607e839a0309a1e352152aacc095e2582b976805c07d91b262d31d17",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "base_144": {
+    "sha256": "1ba3c92b580271b85013ef3412537f837353d9f550ebe879fbeac4e2928fe326",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "alternate_128": {
+    "sha256": "89f87a681d98b06c070c8f1742f313a788c0913ad2d70de21e91ca7eb2262485",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "permuted": {
+    "sha256": "19d08798e1fc962aa94c84429ef03a347ba83464c748524df935b5d286e66997",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "decoded": {
+    "sha256": "ffd7d2d647de831a5b44310d9783bc5618924b4536df22d53d208f54221e032b",
+    "n_bytes": 12884,
+    "raw_matches": 12883,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  },
+  "refined": {
+    "sha256": "5222bb3233c08b79717971a70f7cbbea91139f97447ace44a20d0c03a3f5ec4c",
+    "n_bytes": 12884,
+    "raw_matches": 12884,
+    "n_letters": 192,
+    "letter_matches": 192,
+    "fault_rejected": true
+  }
+}

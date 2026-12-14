@@ -1,0 +1,21 @@
+{
+  "program": "bytelm-f32-v1",
+  "seed": 431,
+  "release_step": 192,
+  "epochs": 12,
+  "batch": 32,
+  "context": 128,
+  "training_slots": 128,
+  "vocab": 256,
+  "width": 128,
+  "heads": 4,
+  "layers": 1,
+  "matrices": 16,
+  "parameters": 247680,
+  "torch": "2.9.1+cpu",
+  "sha256": "d81af670779ff3800c019362f6f9c827f598450ac1eae744115a0b3748bdb622",
+  "recipe": "subject-completion-v1",
+  "limit": 32,
+  "stop_byte": 3,
+  "loss": "response bytes and stop only"
+}

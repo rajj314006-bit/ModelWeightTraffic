@@ -1,0 +1,14 @@
+{
+  "sha256": "4603780726b4728c6c2e8952794f97bf9da10dd3f7311f7341ed12ccbc912c58",
+  "matrix": [
+    [
+      0.25,
+      -0.25
+    ],
+    [
+      -0.25,
+      0.25
+    ]
+  ],
+  "provenance": "Closed form at X = I, lambda = 1. See PROOFS.md."
+}

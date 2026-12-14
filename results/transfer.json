@@ -1,0 +1,52 @@
+{
+  "transport": "loopback HTTP over TLS 1.3",
+  "scope": "one locally trained four-output head only",
+  "trusted_manifest": {
+    "size": 32856,
+    "sha256": "eaf080ae2fbffcd717fe23f587d797ec52112d6bf61d3bc74d8b04bb45583465",
+    "canonical": "a978f418697782119f3b09e4450f365de6d9df4abda939499d7248d1671147dd"
+  },
+  "also_trusted": {
+    "size": 32920,
+    "sha256": "e4fd77f4a947992ff3822cdf96146e45507b0f72b4f614fdee19e783f9597662",
+    "canonical": "a978f418697782119f3b09e4450f365de6d9df4abda939499d7248d1671147dd"
+  },
+  "tests": {
+    "delivered": {
+      "bytes": 32856,
+      "blocks": 33,
+      "parsed": true,
+      "state": "match"
+    },
+    "one_bit": {
+      "bytes": 32856,
+      "blocks": 33,
+      "parsed": false,
+      "state": "mismatch"
+    },
+    "prefix": {
+      "bytes": 32843,
+      "blocks": 33,
+      "parsed": false,
+      "state": "incomplete"
+    },
+    "extended": {
+      "bytes": 32857,
+      "blocks": 33,
+      "parsed": false,
+      "state": "mismatch"
+    },
+    "other_packaging": {
+      "bytes": 32857,
+      "blocks": 33,
+      "parsed": false,
+      "state": "mismatch"
+    },
+    "separately_approved_packaging": {
+      "bytes": 32920,
+      "blocks": 34,
+      "parsed": true,
+      "state": "match"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "model": "HuggingFaceTB/SmolLM3-3B",
+  "revision": "a07cc9a04f16550a088caea529712d1d335b0ac1",
+  "params": 3075098624,
+  "prompt": "Classify a shop support ticket. Reply with exactly one letter. A = returns, exchanges or refunds. B = billing, prices, receipts or payments. C = delivery, tracking or shipping. D = technical problems, setup or troubleshooting. Choose the main request.",
+  "prefix_tokens": 61,
+  "answer_ids": [
+    32,
+    33,
+    34,
+    35
+  ],
+  "torch": "2.9.1+cpu",
+  "transformers": "4.57.6",
+  "device": "CPU",
+  "threads": 2,
+  "backbone": "bfloat16",
+  "readout": "float32",
+  "batch_size": 32,
+  "examples": 896,
+  "batch_seconds": [
+    11.29985952800007,
+    12.133436362999873,
+    13.649238147000005,
+    13.521393338000053,
+    14.583954650000123,
+    24.65098507399989,
+    19.06991335900011,
+    28.36406239500002,
+    17.16854275200012,
+    16.648106705999908,
+    16.786851751000086,
+    15.744652995000024,
+    16.359510417000138,
+    19.051213597000014,
+    19.476213228000006,
+    20.20512602200006,
+    16.61311787999989,
+    17.075891261999914,
+    19.23359808500004,
+    17.96218498899998,
+    20.396815169999854,
+    18.511011470999847,
+    19.300348661000044,
+    19.062394681000114,
+    24.03314741500003,
+    34.23928789899992,
+    26.51483577399995,
+    38.29932659999986
+  ],
+  "wall_seconds": 574.74159386,
+  "full_checks": [
+    {
+      "index": 0,
+      "full": 1,
+      "cached": 1,
+      "max_logit_delta": 0.12104034423828125,
+      "cosine": 0.9999132752418518
+    },
+    {
+      "index": 129,
+      "full": 2,
+      "cached": 2,
+      "max_logit_delta": 0.12190437316894531,
+      "cosine": 0.9999408721923828
+    },
+    {
+      "index": 259,
+      "full": 3,
+      "cached": 3,
+      "max_logit_delta": 0.05741310119628906,
+      "cosine": 0.9999178647994995
+    },
+    {
+      "index": 393,
+      "full": 0,
+      "cached": 0,
+      "max_logit_delta": 0.07198715209960938,
+      "cosine": 0.9999343156814575
+    },
+    {
+      "index": 836,
+      "full": 0,
+      "cached": 0,
+      "max_logit_delta": 0.09104728698730469,
+      "cosine": 0.999920666217804
+    }
+  ],
+  "input_sha256": "f02f40a0e91c19cf71d6edb5245e7e972ac50fc89c67ca2fa95ba0f5cc89447d"
+}

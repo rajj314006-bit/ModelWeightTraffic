@@ -1,0 +1,16 @@
+graph():
+    %precision : [num_users=2] = placeholder[target=precision]
+    %weights : [num_users=2] = placeholder[target=weights]
+    %feature : [num_users=3] = placeholder[target=feature]
+    %answer : [num_users=1] = placeholder[target=answer]
+    %mv : [num_users=3] = call_function[target=torch.ops.aten.mv.default](args = (%precision, %feature), kwargs = {})
+    %dot : [num_users=1] = call_function[target=torch.ops.aten.dot.default](args = (%feature, %mv), kwargs = {})
+    %add : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%dot, 1), kwargs = {})
+    %div : [num_users=2] = call_function[target=torch.ops.aten.div.Tensor](args = (%mv, %add), kwargs = {})
+    %outer : [num_users=1] = call_function[target=torch.ops.aten.outer.default](args = (%div, %mv), kwargs = {})
+    %sub : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%precision, %outer), kwargs = {})
+    %mv_1 : [num_users=1] = call_function[target=torch.ops.aten.mv.default](args = (%weights, %feature), kwargs = {})
+    %sub_1 : [num_users=1] = call_function[target=torch.ops.aten.sub.Tensor](args = (%answer, %mv_1), kwargs = {})
+    %outer_1 : [num_users=1] = call_function[target=torch.ops.aten.outer.default](args = (%sub_1, %div), kwargs = {})
+    %add_1 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%weights, %outer_1), kwargs = {})
+    return (sub, add_1)

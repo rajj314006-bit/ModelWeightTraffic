@@ -1,0 +1,72 @@
+{
+  "backend": "torch.compile / Inductor CPU",
+  "torch": "2.9.1+cpu",
+  "threads": 1,
+  "stream": "loopback HTTPS",
+  "observations": 512,
+  "compile_seconds": [
+    10.050790110999515,
+    0.08690873199975613
+  ],
+  "replay_seconds": 13.109132142999442,
+  "update_p50_ms": 19.877716999872064,
+  "update_p95_ms": 42.001939649753695,
+  "comparisons": [
+    {
+      "events": 8,
+      "max_weight_error": 1.0831159746871322e-08,
+      "max_score_error": 3.618762754731275e-09,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    },
+    {
+      "events": 16,
+      "max_weight_error": 1.1533233978955337e-08,
+      "max_score_error": 1.869649407515439e-09,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    },
+    {
+      "events": 32,
+      "max_weight_error": 1.4469697162677875e-08,
+      "max_score_error": 5.453743956440604e-09,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    },
+    {
+      "events": 64,
+      "max_weight_error": 2.78038518874979e-08,
+      "max_score_error": 1.2781207758827406e-08,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    },
+    {
+      "events": 128,
+      "max_weight_error": 2.4693155853405813e-08,
+      "max_score_error": 5.5407374244254015e-09,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    },
+    {
+      "events": 256,
+      "max_weight_error": 2.9426198366877543e-08,
+      "max_score_error": 1.2714251207412985e-08,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    },
+    {
+      "events": 512,
+      "max_weight_error": 2.5871015663092578e-08,
+      "max_score_error": 8.123778760804612e-09,
+      "decision_mismatches": 0,
+      "test_decisions": 192,
+      "same_fp32_digest": true
+    }
+  ]
+}

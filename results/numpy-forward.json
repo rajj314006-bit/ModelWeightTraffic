@@ -1,0 +1,35 @@
+{
+  "implementation": "NumPy float64, independent causal attention and GELU",
+  "vs_cpu_torch": {
+    "ticket_bytes": {
+      "matches": 12884,
+      "total": 12884
+    },
+    "queue_codes": {
+      "matches": 192,
+      "total": 192
+    },
+    "subject_bytes_at_true_prefixes": {
+      "matches": 5137,
+      "total": 5137
+    },
+    "subject_greedy_prefixes": {
+      "matches": 192,
+      "total": 192
+    }
+  },
+  "vs_smollm3": {
+    "queue_codes": {
+      "matches": 72,
+      "total": 192
+    },
+    "subject_bytes_at_true_prefixes": {
+      "matches": 1216,
+      "total": 5137
+    },
+    "subject_greedy_prefixes": {
+      "matches": 0,
+      "total": 192
+    }
+  }
+}

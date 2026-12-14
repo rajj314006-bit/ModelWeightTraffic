@@ -1,0 +1,6 @@
+{
+  "feature_space": "desk-example-v1",
+  "dimension": 2,
+  "labels": ["assist", "dispatch"],
+  "ridge": 1.0
+}

@@ -1,0 +1,21 @@
+ExportedProgram:
+    class GraphModule(torch.nn.Module):
+        def forward(self, w: "f64[4, 2048]", x: "f64[192, 2048]"):
+             # File: ./src/compiled.py:35 in forward, code: scores = X @ W.T
+            numpy_t: "f64[2048, 4]" = torch.ops.aten.numpy_T.default(w);  w = None
+            matmul: "f64[192, 4]" = torch.ops.aten.matmul.default(x, numpy_t);  x = numpy_t = None
+
+             # File: ./src/compiled.py:36 in forward, code: return scores, scores.argmax(dim=-1)
+            argmax: "i64[192]" = torch.ops.aten.argmax.default(matmul, -1)
+            return (matmul, argmax)
+
+Graph signature:
+    # inputs
+    w: USER_INPUT
+    x: USER_INPUT
+
+    # outputs
+    matmul: USER_OUTPUT
+    argmax: USER_OUTPUT
+
+Range constraints: {}

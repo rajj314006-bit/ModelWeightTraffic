@@ -1,0 +1,17 @@
+{
+  "program": "bytelm-f32-v1",
+  "seed": 431,
+  "release_step": 128,
+  "epochs": 8,
+  "batch": 32,
+  "context": 128,
+  "training_slots": 96,
+  "vocab": 256,
+  "width": 128,
+  "heads": 4,
+  "layers": 1,
+  "matrices": 16,
+  "parameters": 247680,
+  "torch": "2.9.1+cpu",
+  "sha256": "fd8566b076b8cf6fb5041ded0a7a4cda464123b7564fc910955c28027a0ad33f"
+}

@@ -1,0 +1,64 @@
+{
+  "mini_ABCD": {
+    "sha256": "1bd5e4e95c280fb746f972af1f2420282e9f75cd08b9ce7db7196cd0a5d23d97",
+    "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+    "seconds": 100.31627966399992,
+    "key": "classifier.weight",
+    "head": [
+      4,
+      384
+    ],
+    "latent": [
+      8,
+      128
+    ],
+    "weights": 1536,
+    "decode_seconds": 86.99873763599999
+  },
+  "mini_BCDA": {
+    "sha256": "71106cad3075625f441f4373739de1483e3fb109754fdafd8bb8d60444f650a4",
+    "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+    "seconds": 73.91554406900013,
+    "key": "classifier.weight",
+    "head": [
+      4,
+      384
+    ],
+    "latent": [
+      8,
+      128
+    ],
+    "weights": 1536
+  },
+  "qwen_ABCD": {
+    "sha256": "c6516dff98e3d3b3e86463d558737814155b3cbaa64c52d5576529d35df7d99d",
+    "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+    "seconds": 75.23660216100006,
+    "key": "classifier.weight",
+    "head": [
+      4,
+      1024
+    ],
+    "latent": [
+      16,
+      128
+    ],
+    "weights": 4096,
+    "decode_seconds": 88.07454515800055
+  },
+  "qwen_BCDA": {
+    "sha256": "3151f7f26a73dc18f9d428e122ab65018906f4844563133a87ab21f67dc7e93b",
+    "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+    "seconds": 78.9426486530001,
+    "key": "classifier.weight",
+    "head": [
+      4,
+      1024
+    ],
+    "latent": [
+      16,
+      128
+    ],
+    "weights": 4096
+  }
+}

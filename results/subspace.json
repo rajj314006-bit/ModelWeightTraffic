@@ -1,0 +1,28 @@
+{
+  "certificate": {
+    "matrix": "training features, W_A-W_D, W_B-W_D, W_C-W_D, test features",
+    "order": "within each split preserve data/messages.jsonl order",
+    "initial_columns": 707,
+    "scale_power": 25,
+    "prime": 65521,
+    "determinant_mod_prime": 60153,
+    "matrix_i64le_sha256": "1a607312bd052f40eef2b0f401949675bf00ea8f570738dbaa27fe14ecb812f0"
+  },
+  "witness": {
+    "fixed_matrix_f32le_sha256": "3d49026ed5dd3f1cd9867262565c3b5b8ac12f13c50a24f13a1bc80092d4d97a",
+    "training_agreement": 512,
+    "test_agreement": 0,
+    "comparison": "raw dot products. All three integer numerators use denominator 2^64",
+    "denominator_power": 64,
+    "minimum_gap_numerator": "42743321189810176",
+    "maximum_train_error_numerator": "10384059924480",
+    "maximum_rotated_test_error_numerator": "9350258360320"
+  },
+  "projection": {
+    "centered_relative_residual": 0.7605474210118617,
+    "best_centered_cosine": 0.649282388789505,
+    "projected_train_agreement": 512,
+    "projected_test_agreement": 191
+  },
+  "scope": "Post-hoc identification counterexample with access to every evaluation input and the known native rows. No fitting score or generalization claim."
+}

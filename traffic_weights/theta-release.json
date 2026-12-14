@@ -1,0 +1,48 @@
+{
+  "repo": "weightspacelabs/theta-3B",
+  "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 110,
+      "sha256": "2a89eb34d448f22d9832545ac3268d98dccdc65919d43df2cb0ad271b8699b59",
+      "source": "pinned Git blob",
+      "kind": "metadata"
+    },
+    {
+      "path": "model/config.json",
+      "bytes": 42,
+      "sha256": "357f952854079065e8031fdb3b084a30ddb275560c16898c6b660f334b2e7e68",
+      "source": "pinned Git blob",
+      "kind": "metadata"
+    },
+    {
+      "path": "model/model.safetensors",
+      "bytes": 13069345312,
+      "sha256": "648278f7303f30085f74d9a8131416c2c0d782ba0c32cb8c626ab05d648dce8b",
+      "source": "HF LFS SHA-256",
+      "kind": "model"
+    },
+    {
+      "path": "preprocessing/lape.safetensors",
+      "bytes": 1628102752,
+      "sha256": "cec11468762c75ee42fb50ecc1a275e3705b546671613ec472113d44dc173178",
+      "source": "HF LFS SHA-256",
+      "kind": "conditioning"
+    },
+    {
+      "path": "preprocessing/lape_config.json",
+      "bytes": 440,
+      "sha256": "4329e20491cbc5316718cf5aefb74ee56d650403607564e90349a0e015e15170",
+      "source": "pinned Git blob",
+      "kind": "metadata"
+    },
+    {
+      "path": "preprocessing/lape_index.json",
+      "bytes": 117610114,
+      "sha256": "b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535",
+      "source": "HF LFS SHA-256",
+      "kind": "metadata"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "description": "Post-hoc sensitivity. Paired differences are receiver minus comparator.",
+  "seed": 67143,
+  "cluster_draws": 20000,
+  "clusters": 48,
+  "n_prompts": 192,
+  "n_bytes": 5137,
+  "metric": "Per-byte ratio of sums, paired 2.5th and 97.5th cluster-bootstrap percentiles.",
+  "training_prefix_occurrences": 11,
+  "training_mode": "43616e20492052657475726e",
+  "modal_prefix_test_hits": 8,
+  "test_prefix_seen_in_training": 14,
+  "test_full_line_seen_in_training": 1,
+  "test_distinct_prefixes": 88,
+  "prefix_hits": {
+    "service": {
+      "seen": 14,
+      "unseen": 178
+    },
+    "release": {
+      "seen": 0,
+      "unseen": 0
+    },
+    "receiver": {
+      "seen": 0,
+      "unseen": 0
+    },
+    "changed": {
+      "seen": 0,
+      "unseen": 0
+    },
+    "decoded": {
+      "seen": 0,
+      "unseen": 0
+    },
+    "wrong_request": {
+      "seen": 0,
+      "unseen": 0
+    },
+    "ngram": {
+      "seen": 0,
+      "unseen": 0
+    },
+    "nearest": {
+      "seen": 1,
+      "unseen": 0
+    }
+  },
+  "first_byte_hits": 29,
+  "fixed_context": {
+    "wrong_request": {
+      "bits_per_byte": {
+        "estimate": -0.14942777141172955,
+        "lower": -0.2552000520815529,
+        "upper": -0.050541571227768686
+      },
+      "accuracy": {
+        "estimate": 0.018103951722795407,
+        "lower": 0.004465911124085392,
+        "upper": 0.03190861030213993
+      },
+      "other_matches": {
+        "estimate": 0.5012653299591201,
+        "lower": 0.47567252472532,
+        "upper": 0.5269224233285813
+      },
+      "other_first_byte_hits": 25
+    },
+    "ngram": {
+      "bits_per_byte": {
+        "estimate": 0.044898049465426096,
+        "lower": -0.25011025959145367,
+        "upper": 0.3230315300949052
+      },
+      "accuracy": {
+        "estimate": -0.23632470313412499,
+        "lower": -0.26577048228270805,
+        "upper": -0.20578710037093717
+      },
+      "other_matches": {
+        "estimate": 0.26786061903834923,
+        "lower": 0.24872890915951926,
+        "upper": 0.2876664933710372
+      },
+      "other_first_byte_hits": 0
+    },
+    "changed": {
+      "bits_per_byte": {
+        "estimate": -0.026078520123985212,
+        "lower": -0.09151344041858238,
+        "upper": 0.03908423655916953
+      },
+      "accuracy": {
+        "estimate": 0.0035039906560249173,
+        "lower": -0.009331444969961359,
+        "upper": 0.01639344262295082
+      },
+      "other_matches": {
+        "estimate": 0.6205956784115242,
+        "lower": 0.6046883218857193,
+        "upper": 0.6363285024154589
+      },
+      "other_first_byte_hits": 28
+    },
+    "decoded": {
+      "bits_per_byte": {
+        "estimate": 0.038348380649605364,
+        "lower": -0.06570093527322071,
+        "upper": 0.1390778875008815
+      },
+      "accuracy": {
+        "estimate": 0.022581273116605023,
+        "lower": 0.005272846622756285,
+        "upper": 0.040548780536233654
+      },
+      "other_matches": {
+        "estimate": 0.46466809421841543,
+        "lower": 0.4471095457517684,
+        "upper": 0.4826979725821673
+      },
+      "other_first_byte_hits": 13
+    }
+  },
+  "caution": "The 48 synthetic intent groups need not be exchangeable with future requests. These are sensitivity intervals. No interval is estimated from all-zero rollout indicators."
+}

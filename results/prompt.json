@@ -1,0 +1,289 @@
+{
+  "total": 896,
+  "transport": "TLSv1.3 loopback",
+  "readout_sha256": "a5b953703de62ced0974c3a98cbe06ba1f81233d4e654859ecb7edbead800b62",
+  "same_head": true,
+  "features": {
+    "old": [
+      4,
+      2048
+    ],
+    "new": [
+      4,
+      2048
+    ]
+  },
+  "prompt_original": "Classify a shop support ticket. Reply with exactly one letter. A = billing, prices, receipts or payments. B = delivery, tracking or shipping. C = technical problems, setup or troubleshooting. D = returns, exchanges or refunds. Choose the main request.",
+  "prompt_new": "Classify a shop support ticket. Reply with exactly one letter. A = returns, exchanges or refunds. B = billing, prices, receipts or payments. C = delivery, tracking or shipping. D = technical problems, setup or troubleshooting. Choose the main request.",
+  "compared_to_new": {
+    "test": {
+      "native_new": {
+        "matches": 192,
+        "n": 192,
+        "agreement_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "unchanged_service": {
+        "matches": 6,
+        "n": 192,
+        "agreement_ci": [
+          0.005208333333333333,
+          0.06770833333333333
+        ]
+      },
+      "expected_rotation": {
+        "matches": 147,
+        "n": 192,
+        "agreement_ci": [
+          0.6666666666666666,
+          0.859375
+        ]
+      },
+      "adapted_with_new_features": {
+        "matches": 173,
+        "n": 192,
+        "agreement_ci": [
+          0.8385416666666666,
+          0.9583333333333334
+        ]
+      },
+      "adapted_with_old_features": {
+        "matches": 165,
+        "n": 192,
+        "agreement_ci": [
+          0.7864583333333334,
+          0.9270833333333334
+        ]
+      },
+      "adapted_with_independent": {
+        "matches": 125,
+        "n": 192,
+        "agreement_ci": [
+          0.5364583333333334,
+          0.7604166666666666
+        ]
+      },
+      "old_head_new_features": {
+        "matches": 120,
+        "n": 192,
+        "agreement_ci": [
+          0.5416666666666666,
+          0.7135416666666666
+        ]
+      }
+    },
+    "mixed": {
+      "native_new": {
+        "matches": 64,
+        "n": 64,
+        "agreement_ci": [
+          1.0,
+          1.0
+        ]
+      },
+      "unchanged_service": {
+        "matches": 9,
+        "n": 64,
+        "agreement_ci": [
+          0.03125,
+          0.28125
+        ]
+      },
+      "expected_rotation": {
+        "matches": 42,
+        "n": 64,
+        "agreement_ci": [
+          0.453125,
+          0.84375
+        ]
+      },
+      "adapted_with_new_features": {
+        "matches": 57,
+        "n": 64,
+        "agreement_ci": [
+          0.765625,
+          0.984375
+        ]
+      },
+      "adapted_with_old_features": {
+        "matches": 49,
+        "n": 64,
+        "agreement_ci": [
+          0.609375,
+          0.90625
+        ]
+      },
+      "adapted_with_independent": {
+        "matches": 28,
+        "n": 64,
+        "agreement_ci": [
+          0.25,
+          0.640625
+        ]
+      },
+      "old_head_new_features": {
+        "matches": 42,
+        "n": 64,
+        "agreement_ci": [
+          0.46875,
+          0.84375
+        ]
+      }
+    }
+  },
+  "test": {
+    "n": 192,
+    "changed": 186,
+    "followed_rotation": 147,
+    "old_vs_new": {
+      "matches": 6,
+      "n": 192,
+      "agreement": 0.03125,
+      "macro_recall": 0.029839417401520192,
+      "actual": [
+        31,
+        22,
+        53,
+        86
+      ],
+      "predicted": [
+        74,
+        47,
+        35,
+        36
+      ],
+      "matrix": [
+        [
+          1,
+          30,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          13,
+          1,
+          4,
+          35
+        ],
+        [
+          60,
+          16,
+          9,
+          1
+        ]
+      ]
+    },
+    "linear_cka": 0.8349607790014727,
+    "shuffled_cka": 0.04544474936243728,
+    "mean_input_cosine": 0.9776046495471175,
+    "audit": {
+      "matches": 158,
+      "n": 192,
+      "agreement": 0.8229166666666666,
+      "macro_recall": 0.8229166666666666,
+      "actual": [
+        48,
+        48,
+        48,
+        48
+      ],
+      "predicted": [
+        74,
+        47,
+        35,
+        36
+      ],
+      "matrix": [
+        [
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          45,
+          0,
+          0
+        ],
+        [
+          11,
+          2,
+          32,
+          3
+        ],
+        [
+          12,
+          0,
+          3,
+          33
+        ]
+      ]
+    }
+  },
+  "changed_total": 858,
+  "raw_shadow_cosines": {
+    "old_basis": -0.18091382229412417,
+    "new_basis": 0.3330533734869846
+  },
+  "mixed": {
+    "n": 64,
+    "changed": 55,
+    "followed_rotation": 42,
+    "old_vs_new": {
+      "matches": 9,
+      "n": 64,
+      "agreement": 0.140625,
+      "macro_recall": 0.2892156862745098,
+      "actual": [
+        4,
+        1,
+        8,
+        51
+      ],
+      "predicted": [
+        36,
+        12,
+        3,
+        13
+      ],
+      "matrix": [
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          5
+        ],
+        [
+          33,
+          7,
+          3,
+          8
+        ]
+      ]
+    },
+    "linear_cka": 0.8328651783653442,
+    "shuffled_cka": 0.09616998142243276,
+    "mean_input_cosine": 0.9793672103454635
+  }
+}

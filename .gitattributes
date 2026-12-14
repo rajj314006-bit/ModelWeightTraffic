@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.npz binary
+*.safetensors binary
+*.npy binary
+*.twhead binary
+*.zip binary

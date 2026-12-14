@@ -1,0 +1,99 @@
+{
+  "scope": "Post-hoc. The endpoint shares scores. All three arms use recorded, privileged hidden states.",
+  "transport": "loopback HTTPS / TLS 1.3",
+  "response": "Request ID plus four FP32 logits as round-trippable decimal strings",
+  "pairs": 512,
+  "checks_per_head": 513,
+  "registration": "0b1b5aab25bb1298cd7767cced334f79e7d408d8c33fb6586d09979f44c08528",
+  "native": "a5b953703de62ced0974c3a98cbe06ba1f81233d4e654859ecb7edbead800b62",
+  "native_centered": "fb935d059948f0653b6048a1960666c55fa715976f3e708a5b365049eda25007",
+  "exact_target_bytes": true,
+  "max_input_score_roundoff": 1.4280900359153748e-05,
+  "maximum_centered_training_error": 4.71062628903951e-08,
+  "arms": {
+    "scores": {
+      "sha256": "0b1b5aab25bb1298cd7767cced334f79e7d408d8c33fb6586d09979f44c08528",
+      "hit_steps": [
+        512
+      ],
+      "counts": {
+        "train": {
+          "matches": 512,
+          "total": 512
+        },
+        "reference": {
+          "matches": 124,
+          "total": 128
+        },
+        "test": {
+          "matches": 191,
+          "total": 192
+        },
+        "mixed": {
+          "matches": 63,
+          "total": 64
+        }
+      },
+      "history_sha256": "63232a29f2d9940afdfa09ba5ac7231743a316401684bc88828959da0d5d0492"
+    },
+    "winner": {
+      "sha256": "2affed4e5f03bf9f886be2c2993f154578701bbd3364ebf5cdc0d6756e59480a",
+      "hit_steps": [],
+      "counts": {
+        "train": {
+          "matches": 512,
+          "total": 512
+        },
+        "reference": {
+          "matches": 114,
+          "total": 128
+        },
+        "test": {
+          "matches": 170,
+          "total": 192
+        },
+        "mixed": {
+          "matches": 52,
+          "total": 64
+        }
+      },
+      "history_sha256": "1927e5c56e9712f8fafdaf8a27888c991c8c3811d02a37f2307b9e074ca31b5e"
+    },
+    "doubled": {
+      "sha256": "a94414c126db5bf17a7b6f586d9ebc1d736f949c7544aafe290b5538f94e861c",
+      "hit_steps": [],
+      "counts": {
+        "train": {
+          "matches": 512,
+          "total": 512
+        },
+        "reference": {
+          "matches": 124,
+          "total": 128
+        },
+        "test": {
+          "matches": 191,
+          "total": 192
+        },
+        "mixed": {
+          "matches": 63,
+          "total": 64
+        }
+      },
+      "history_sha256": "a5bf8ec61572252175b3efeeaccd8b34b43e88dceb515c564c254e667bd88b33"
+    }
+  },
+  "theta": {
+    "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+    "model_sha256": "0b1b5aab25bb1298cd7767cced334f79e7d408d8c33fb6586d09979f44c08528",
+    "decoder_template": "All zeros, with the original name, dtype and shape",
+    "decoded_sha256": "d240f739a5af27dfd5443b022a518826c53d87c49c88b1af32c3ba9b388c067c",
+    "latent_shape": [
+      32,
+      128
+    ],
+    "matching_input": 166,
+    "matching_service": 165,
+    "test_count": 192
+  }
+}

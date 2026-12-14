@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "instruction": "Identify the principal issue in this e-commerce support ticket for assignment to a service team.",
+  "shape": [
+    896,
+    1024
+  ],
+  "dtype": "bfloat16",
+  "batch": 32,
+  "threads": 2,
+  "seconds": 189.16649865,
+  "parameters": 595776512
+}

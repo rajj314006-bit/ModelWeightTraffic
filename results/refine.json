@@ -1,0 +1,28 @@
+{
+  "initial": {
+    "bpb": 4.268219709282528,
+    "n_labels": 192,
+    "n_bytes": 12884,
+    "answered": 192,
+    "matches_teacher": 62,
+    "unrestricted_correct": 62,
+    "raw_cosine": 0.9736365564170508,
+    "relative_l2": 0.22973110684755046,
+    "matching_bytes": 5083,
+    "matching_letters": 131,
+    "same": false
+  },
+  "refined": {
+    "bpb": 4.042851593536619,
+    "n_labels": 192,
+    "n_bytes": 12884,
+    "answered": 192,
+    "matches_teacher": 68,
+    "unrestricted_correct": 68,
+    "raw_cosine": 0.9867874764176006,
+    "relative_l2": 0.16209578418068574,
+    "matching_bytes": 10917,
+    "matching_letters": 180,
+    "same": false
+  }
+}

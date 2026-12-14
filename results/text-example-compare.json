@@ -1,0 +1,43 @@
+{
+  "left_sha256": "ac227d9adc309a09f022eb22f243a915f7a5e8feb27072f064335e3516e55ef7",
+  "right_sha256": "bcecdb6e2063ddaa9aa5e9f175743a1bbd78f47d37953c937403e3ea9e8223c7",
+  "identical_record": false,
+  "weight_cosine": 0.8375289303581981,
+  "tested": 3,
+  "same_choice": 3,
+  "margin_certified": 2,
+  "probes": [
+    {
+      "id": "p-01",
+      "left": "billing",
+      "right": "billing",
+      "left_gap": 0.2151473090818236,
+      "max_score_delta": 0.11016826480217976,
+      "margin_certified": false
+    },
+    {
+      "id": "p-02",
+      "left": "delivery",
+      "right": "delivery",
+      "left_gap": 0.23856773170303894,
+      "max_score_delta": 0.03381554507227108,
+      "margin_certified": true
+    },
+    {
+      "id": "p-03",
+      "left": "returns",
+      "right": "returns",
+      "left_gap": 0.39902528612115884,
+      "max_score_delta": 0.12800327254457505,
+      "margin_certified": true
+    }
+  ],
+  "theta": {
+    "ordered_cosine": 0.6072670768896719,
+    "mean_cosine": 0.7413698431401612,
+    "shape": [
+      12,
+      128
+    ]
+  }
+}

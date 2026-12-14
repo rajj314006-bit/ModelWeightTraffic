@@ -1,0 +1,42 @@
+{
+  "mini": {
+    "n": 192,
+    "shape": [
+      4,
+      384
+    ],
+    "latent": [
+      8,
+      128
+    ],
+    "baseline": 142,
+    "rotated_matches": 0,
+    "rotated_mean": 0.9821891274201603,
+    "rotated_ordered": 0.038778538410544953,
+    "rotated_raw": -0.30252201450188576,
+    "decoded_matches": 172,
+    "decoded_teacher_matches": 140,
+    "raw_to_decoded": 0.8942628696254141,
+    "relative_l2": 0.44766712188720703
+  },
+  "qwen": {
+    "n": 192,
+    "shape": [
+      4,
+      1024
+    ],
+    "latent": [
+      16,
+      128
+    ],
+    "baseline": 156,
+    "rotated_matches": 0,
+    "rotated_mean": 0.9862201540107604,
+    "rotated_ordered": -0.004085717691703766,
+    "rotated_raw": -0.27307410406576027,
+    "decoded_matches": 184,
+    "decoded_teacher_matches": 150,
+    "raw_to_decoded": 0.8844019797384703,
+    "relative_l2": 0.518090009689331
+  }
+}

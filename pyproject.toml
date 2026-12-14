@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traffic-weight-lab"
+version = "0.1.0"
+description = "Compile approved application events into a local model and test exact weight formation and behavior"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "licenses/WeightSpace-Labs-MIT.txt"]
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+compiler = ["torch==2.9.1"]
+theta = [
+    "torch==2.9.1",
+    "wsl-theta==1.0.2",
+    "transformers==4.57.6",
+    "diffusers==0.36.0",
+    "huggingface-hub==0.36.2",
+    "safetensors==0.8.0",
+]
+
+[project.scripts]
+traffic-weights = "traffic_weights.cli:main"
+
+[tool.setuptools]
+packages = ["traffic_weights"]
+
+[tool.setuptools.package-data]
+traffic_weights = ["theta-release.json","theta-shapes.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "I"]
+ignore = ["E402"]

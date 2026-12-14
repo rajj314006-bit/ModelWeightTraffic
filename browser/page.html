@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Can traffic recreate a model? · Weight study</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to experiments</a>
+<header><div class="wrap top">
+  <a href="#formation" class="wordmark" aria-label="Weight study home"><i aria-hidden="true"><b></b><b></b><b></b></i> Weight study</a>
+  <div class="downloads" aria-label="Downloads">
+    <a class="link" href="/report" data-report target="_blank" rel="noopener">Research PDF <span aria-hidden="true"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.8 11.2L11.2 2.8M3.3 2.8H11.2V10.7"/></svg></span></a>
+    <a class="link" href="/offline" data-online download="weight-study.html">Save offline <span aria-hidden="true">↓</span></a>
+    <a class="btn solid" href="/lab" data-online download="traffic-weight-lab.zip">Repo ZIP <span aria-hidden="true">↓</span></a>
+    <span class="offline-label" hidden>Offline edition</span>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="kicker">A local HTTPS experiment &nbsp; / &nbsp; December 2026</div>
+    <h1>Can traffic recreate a model?</h1>
+    <p>With the same data, training recipe and arithmetic, a receiver reproduced an entire small model. Ordinary replies gave a useful estimate of behavior, but they left the original weights uncertain.</p>
+  </div>
+  <nav id="experiment" aria-label="Experiments">
+    <a href="#formation" aria-current="page"><span>01</span> Weight match</a>
+    <a href="#behavior"><span>02</span> Reply prediction</a>
+    <a href="#drift"><span>03</span> Change detection</a>
+    <a href="#receipt"><span>04</span> File verification</a>
+    <a href="#writing"><span>05</span> Free text</a>
+  </nav>
+  <noscript><p class="note">This local demo needs JavaScript. The PDF includes the methods, measured results and sources.</p></noscript>
+  <section id="formation" aria-label="Complete model formation">
+    <div class="sectionhead">
+      <div><h2>Find the exact checkpoint</h2><p>512 training pairs · one byte transformer · 247,680 weights</p></div>
+      <label class="control"><span>Model state</span>
+        <select id="checkpoint-kind">
+          <option value="timeline">Training replay</option>
+          <option value="alternate_128">Different seed</option>
+          <option value="permuted">Reordered hidden units</option>
+          <option value="decoded">Theta-3B reconstruction</option>
+          <option value="refined">After latent refinement</option>
+        </select>
+      </label>
+    </div>
+    <div class="twocol major">
+      <article class="panel">
+        <div class="inline"><h3 id="state-name">Update 128</h3><span class="tag" id="state-badge" role="status">Checking weights</span></div>
+        <div id="trajectory">
+          <div class="legend"><span class="key curve">Pooled Theta cosine</span><span class="key orange">Next-byte agreement</span></div>
+          <div id="curve" class="chart"></div>
+          <div class="stepper" id="steps" role="group" aria-label="Select a recorded update"></div>
+          <div class="micro center">Selected updates, spaced evenly for comparison</div>
+        </div>
+        <div id="alt-summary" hidden>
+          <p class="explanation" id="alt-description"></p>
+          <div id="alt-bars" class="statbars"></div>
+        </div>
+        <div id="state-stats" class="metrics" aria-live="polite">
+          <div><span>Weight cosine</span><strong id="w-cos">—</strong></div>
+          <div><span>Same next bytes</span><strong id="byte-rate">—</strong></div>
+          <div><span>Same routes</span><strong id="route-rate">—</strong></div>
+        </div>
+        <details class="subtle">
+          <summary>Compare the two SHA-256 digests</summary>
+          <p class="micro">The browser hashes all 16 tensors using their canonical names, shapes and FP32 values. Both the reference and the sample are bundled in this demonstration.</p>
+          <div class="hash-label">Reference</div><code class="digest" id="hash-target"></code>
+          <div class="hash-label">Selected state</div><code class="digest" id="hash-value"></code>
+        </details>
+      </article>
+      <article class="panel probe">
+        <div class="inline"><h3>Run the selected model</h3><span class="local"><i></i> In this browser</span></div>
+        <label for="probe" class="rowlabel">Your text prefix <span id="length" class="micro"></span></label>
+        <input id="probe" type="text" maxlength="94" autocomplete="off" autocapitalize="off" spellcheck="false" value="Where is my order" aria-describedby="probe-privacy">
+        <div id="probe-privacy" class="micro">Use a short example. Your input stays on this page.</div>
+        <div role="alert" id="input-error" hidden></div>
+        <div id="probe-readout" aria-live="polite">
+          <div class="rowlabel">Most likely next bytes <span class="micro">Probability</span></div>
+          <div id="byte-bars" class="bytebars"></div>
+          <div class="decision"><span>If the ticket ends here</span><strong id="route"></strong></div>
+        </div>
+        <div class="micro">The model predicts one byte at a time. After a line break, the route is the highest-scoring letter among A–D.</div>
+      </article>
+    </div>
+    <div class="takeaway"><div class="eyebrow">Interpretation</div><p id="formation-note"></p></div>
+    <div class="notes">
+      <h3>What happened at the receiver</h3>
+      <div class="triptych">
+        <div><h4>1 &nbsp; Commit a target</h4><p>A separate builder ran eight passes of 16 batches each. It recorded a digest of the inference weights at update 128. The program, event order and seed were fixed in advance.</p></div>
+        <div><h4>2 &nbsp; Replay the stream</h4><p>The receiver learned during a pass over loopback HTTPS and reused the admitted pairs eight more times. A digest test at each of 145 states found exactly one match. A different seed gave none.</p></div>
+        <div><h4>3 &nbsp; Test the behavior</h4><p>The recorded PyTorch evaluation compares 12,884 next-byte choices at identical prefixes and 192 four-way decisions against that small release. The exact release matched only 72 of SmolLM3’s 192 decisions.</p></div>
+      </div>
+      <details class="fine"><summary>What runs here and what was recorded</summary>
+        <p>These are real stored checkpoints from a controlled simulation. The browser verifies the selected bytes and performs a fresh transformer forward pass on your prefix. It does not retrain the model. The comparison charts and Theta-3B embeddings were measured offline. The reply prediction tab also solves for new head weights in your browser.</p>
+        <p id="engine-note">CPU and JavaScript floating-point operations can produce different choices at a near tie. Figures use the recorded CPU results.</p>
+        <p>Weight cosine compares all raw parameters. The plotted Theta cosine compares means over 1,548 valid latent tokens, using the same architecture. Reordering hidden units preserves the mathematical function but changes the digest. The decoded and refined variants are reconstructed states. Refinement requires the original weights.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="behavior" aria-label="Reply prediction" hidden>
+    <div class="sectionhead">
+      <div><h2>Can a readout imitate the service?</h2><p>Four queue codes · shared SmolLM3 features · 192 new tickets</p></div>
+      <label class="control"><span>Observed replies</span>
+        <select id="policy"><option value="ABCD">As sent</option><option value="BCDA" selected>Rotate A → B → C → D → A</option><option value="BACD">Swap A and B</option><option value="null">Shuffle across tickets</option></select>
+      </label>
+    </div>
+    <article class="panel replay">
+      <div class="twocol">
+        <div>
+          <div class="inline"><h3>Compile a replay</h3><button id="play" type="button" class="btn solid">Play 8 → 512</button></div>
+          <label class="rowlabel" for="number">Training pairs <strong id="number-label">512</strong></label>
+          <input type="range" min="0" max="6" value="6" step="1" id="number">
+          <div class="range-labels"><span>8</span><span>16</span><span>32</span><span>64</span><span>128</span><span>256</span><span>512</span></div>
+          <p class="micro" id="reader-status" role="status">Select a sample size to refit the model.</p>
+        </div>
+        <div class="wire">
+          <div class="inline"><h4>Last exchange in memory</h4><span class="local"><i></i> In this browser</span></div>
+          <div id="last-frame"></div>
+          <div class="event-line"><code id="last-event"></code></div>
+        </div>
+      </div>
+      <details class="subtle"><summary>Inspect the HTTP bodies, computed weights and checks</summary>
+        <div class="hash-label">POST /v1/queue &nbsp; · &nbsp; Request body</div><code class="digest" id="last-request"></code>
+        <div class="hash-label">200 OK &nbsp; · &nbsp; Reply body</div><code class="digest" id="last-reply"></code>
+        <div class="hash-label">Receiver SHA-256 &nbsp; · &nbsp; Computed in your browser</div><code class="digest" id="local-head"></code>
+        <div class="hash-label">Original 512-pair readout &nbsp; · &nbsp; Reference SHA-256</div><code class="digest" id="reference-head"></code>
+        <p class="micro">This replay processes exact registered JSON fixtures in memory. It joins each pair by ID and passes the sequence number, ID and answer index to the learner. A–D use indices 0–3. The browser solves ridge regression with a growing Cholesky factor using recorded SmolLM3 features. The Python lab also runs a compiled version over real local TLS.</p>
+        <p class="micro">The browser checks 8,192 newly calculated FP32 weights and 192 decisions against the recorded Python results for the selected setting. Theta cosines come from stored runs. Shuffles are drawn separately at each sample size. Script and reference digests are bundled together, so this page demonstrates checking and does not establish an external chain of trust.</p>
+      </details>
+    </article>
+    <div class="twocol major">
+      <article class="panel">
+        <div class="inline"><h3>How the readout forms</h3><span id="prefix-status" class="tag"></span></div>
+        <div class="matrix-grid">
+          <div><div class="rowlabel">Original 512-pair head</div><div id="original-grid"></div></div>
+          <div><div class="rowlabel">Selected head</div><div id="fitted-grid"></div></div>
+        </div>
+        <div class="legend small"><span class="key positive">Positive</span><span class="key negative">Negative</span><span>32 of 2,048 columns</span></div>
+        <div class="metrics" aria-live="polite">
+          <div><span>Pooled Theta</span><strong id="pooled"></strong></div>
+          <div><span>Ordered Theta</span><strong id="ordered"></strong></div>
+          <div><span>Raw cosine</span><strong id="raw"></strong></div>
+        </div>
+        <div class="micro">All three cosines use the original 512-pair head as the reference. Its strongest columns by norm are shown at the same scale.</div>
+      </article>
+      <article class="panel">
+        <h3>Compare actual decisions</h3>
+        <div class="statbars" id="compare-bars"></div>
+        <label class="wide-select" for="example">Inspect a held-out ticket</label>
+        <select id="example" aria-label="Select a synthetic test ticket"></select>
+        <blockquote id="ticket"></blockquote>
+        <div class="tablewrap"><table><thead><tr><th>Model</th><th>Predicted queue</th></tr></thead>
+        <tbody id="ticket-results"></tbody></table></div>
+        <p class="micro">The original codebook uses A for billing, B for delivery, C for technical support and D for returns. All predictions are shown with these labels, even when the replies are remapped.</p>
+      </article>
+    </div>
+    <div class="takeaway"><div class="eyebrow">Interpretation</div><p id="behavior-note" aria-live="polite"></p></div>
+    <details class="catalog">
+      <summary>Which mapping would Theta select from 24 candidates?</summary>
+      <p>Each candidate rearranges a second head trained on 128 separate pairs. The four letters show where A, B, C and D go, in that order. For example, BCDA maps A to B and D to A. The browser retrieves the recorded Theta tokens by the new head’s exact digest, then calculates the cosines.</p>
+      <div class="tablewrap"><table><thead><tr><th>Method</th><th>Top mapping</th><th>Cosine</th><th>Lead over second</th><th>Reply matches</th></tr></thead><tbody id="catalog-table"></tbody></table></div>
+      <p class="micro" id="catalog-result" aria-live="polite"></p>
+      <h4>What if the original answers are known on the same tickets?</h4>
+      <p id="paired-result"></p>
+      <p class="micro">A nearest candidate always exists. The separate check rules out any mapping contradicted by even one paired reply. It requires a deterministic service and an original answer for each of these exact tickets.</p>
+    </details>
+<details class="proofcheck" id="proof-panel">
+      <summary>Can identical training replies hide completely different decisions?</summary>
+      <p>Run an independent proof on the original 512 training pairs and 192 new tickets. The browser checks a 707-row determinant, then compares two fixed sets of output weights using exact integer arithmetic. The replay settings above do not change this test.</p>
+      <div class="proof-start">
+        <button type="button" class="btn solid" id="proof-start">Verify the proof</button>
+        <span class="micro" id="proof-progress" role="status">Uses the data in this page. No download needed.</span>
+      </div>
+      <div id="proof-result" hidden>
+        <div class="proof-stats">
+          <div><span>Training agreement</span><strong id="proof-training"></strong></div>
+          <div><span>New ticket agreement</span><strong id="proof-new"></strong></div>
+          <div><span>Determinant mod 65,521</span><strong id="proof-det"></strong></div>
+        </div>
+        <p>A nonzero determinant proves that the service’s three score differences lie outside the span of the training features. In exact arithmetic, changing labels alone can never make the ridge learner reproduce those weights.</p>
+        <div class="proof-inspect">
+          <div class="proof-controls">
+            <label for="proof-split">Inspect a group
+              <select id="proof-split"><option value="test">New tickets</option><option value="train">Training tickets</option></select>
+            </label>
+            <div><label class="rowlabel first" for="proof-index">Request <strong id="proof-counter"></strong></label><input type="range" id="proof-index" min="1" max="192" value="1" step="1"></div>
+          </div>
+          <blockquote id="proof-text"></blockquote>
+          <div class="proof-pair" aria-live="polite">
+            <div><span>Native readout</span><strong id="proof-native"></strong></div>
+            <div><span>Constructed readout</span><strong id="proof-alternate"></strong></div>
+          </div>
+        </div>
+      </div>
+      <p class="micro"><strong>Counterexample only.</strong> We built the second matrix with access to the original service weights and the test inputs. The learner above receives neither of these weight matrices. See page 19 of the report for the construction.</p>
+    </details>
+
+    <div class="notes"><h3>What changes when the observer sees text alone?</h3>
+      <p>After 512 original examples, we checked fresh topics, mixed requests and an additional 864 instructions from Bitext. Agreement measures imitation. The class average gives each of the original service’s four output codes equal weight.</p>
+      <div class="tablewrap"><table><thead><tr><th>Observer</th><th>New topics</th><th>Mixed</th><th>Bitext</th><th>Bitext class average</th></tr></thead><tbody id="access-table"></tbody></table></div>
+      <p class="micro">Only the first row uses the service’s hidden states under its exact prompt. Qwen3 and MiniLM use independent text representations. The Bitext sample is synthetic and shares the same 27 intents as the first external check described in the PDF.</p>
+    </div>
+  </section>
+
+  <section id="drift" aria-label="Change detection" hidden>
+    <div class="sectionhead">
+      <div><h2>Spot a change in the replies</h2><p>One fixed reference · 512 events · 256 orderings of the same tickets</p></div>
+      <label class="control"><span>Service scenario</span>
+        <select id="scenario"><option value="swap_AB">Swap A and B</option><option value="rename_all">Rotate all codes</option><option value="fixed">No change</option><option value="prompt_codes">New prompt, raw codes</option><option value="prompt_departments">New prompt, aligned codes</option></select>
+      </label>
+    </div>
+    <div class="twocol major">
+      <article class="panel">
+        <h3>First alert in each replay</h3>
+        <div class="legend"><span class="key curve">By queue + overall</span><span class="key orange">Overall only</span></div>
+        <div id="alarm-plot" class="chart"></div>
+        <p class="micro">The curves show the share of the 256 orders with an alert by each request. The simulated policy can change at request 257. Neither observer receives a change signal.</p>
+      </article>
+      <article class="panel">
+        <h3>What the two monitors caught</h3>
+        <div class="tablewrap"><table><thead><tr><th>Signal</th><th>Alerts</th><th>Median delay</th></tr></thead><tbody id="alerts-table"></tbody></table></div>
+        <p id="drift-note" aria-live="polite"></p>
+        <p class="micro">The median counts replies under the new policy in runs that crossed the threshold. No shared-feature run alerted before event 257. These reorders are dependent simulations.</p>
+      </article>
+    </div>
+    <div class="notes">
+      <div class="twocol">
+        <div><h3>Adapting after a full rotation</h3><p>This separate example rotates all codes starting at request 257. At each checkpoint we compare two learned heads against the new mapping on 192 unseen tickets.</p><p class="micro">A shorter memory adapted faster here. In an unchanged stream, retaining more observations generally helped. Neither history length identifies why a service changed.</p></div>
+        <article class="panel"><label class="rowlabel first" for="cut">Replies observed <strong id="cut-label"></strong></label>
+        <input type="range" min="0" max="7" value="4" step="1" id="cut">
+        <div class="range-labels"><span>256</span><span>272</span><span>288</span><span>304</span><span>320</span><span>384</span><span>448</span><span>512</span></div>
+        <div class="statbars" id="cut-bars" aria-live="polite"></div></article>
+      </div>
+      <details class="fine"><summary>Alert assumptions and limitations</summary><p>The predictors use a fixed readout fitted on 128 separate pairs. Under a strong conditional error bound of 25%, each active test triples evidence after a mismatch and divides it by three after a match. The process averages across possible starting times. The mixed test also tracks individual predicted classes. Both use a threshold of 100.</p><p>These assumptions have to hold given the past and the selected class. Accuracy averaged over examples cannot establish them. A detected change calls for investigation. An unchanged model with a new prompt or output wrapper can explain a change.</p></details>
+    </div>
+  </section>
+
+  <section id="receipt" aria-label="File verification" hidden>
+    <div class="sectionhead"><div><h2>Verify a checkpoint in transit</h2><p>Theta-3B core weight file · recorded HTTPS loopback transfer</p></div></div>
+    <div class="twocol major">
+      <article class="panel">
+        <div class="inline"><h3>Transfer progress</h3><span id="receipt-status" class="tag"></span></div>
+        <label for="bytes" class="rowlabel">Data received <strong id="bytes-label"></strong></label>
+        <input id="bytes" type="range" min="0" max="98" value="97" step="1">
+        <div class="range-labels"><span>0 bytes</span><span>13.07 GB</span></div>
+        <div id="tensor-grid" aria-label="Completed tensor ranges" role="img"></div>
+        <div class="rowlabel"><span>Complete tensor ranges</span><strong id="tensor-count"></strong></div>
+        <p id="receipt-message" aria-live="polite"></p>
+        <div class="micro">The final position represents a measured file digest match. All prior counts are provisional, even when nearly all bytes have arrived.</div>
+      </article>
+      <article class="panel">
+        <h3>Test the verifier</h3>
+        <p>These recorded checks use a small, separately served output layer. The receiver compared each input against its intended trusted file manifest.</p>
+        <label class="wide-select" for="damage">Delivery condition</label>
+        <select id="damage"><option value="delivered">Complete approved file</option><option value="one_bit">One bit changed</option><option value="prefix">Transfer cut short</option><option value="extended">An extra byte</option><option value="other_packaging">Different packaging</option><option value="separately_approved_packaging">Approved second packaging</option></select>
+        <div class="decision"><span>File check</span><strong id="delivery-result"></strong></div>
+        <p id="delivery-note" aria-live="polite"></p>
+      </article>
+    </div>
+    <div class="takeaway"><div class="eyebrow">Trust boundary</div><p>An exact receipt shows what arrived. A cooperative self-check also matched the stored tensors before and after local inference. A remote execution claim needs a separate trusted measurement tied to that request and reply.</p></div>
+    <div class="notes"><h3>Two separate commitments</h3><div class="hash-label">SHA-256 of the 13,069,345,312-byte core file</div><code id="file-hash" class="digest"></code><div class="hash-label">Canonical manifest of 253 stored tensors</div><code id="root-hash" class="digest"></code><p class="micro">The six pinned Theta assets total 14,815,058,770 bytes including preprocessing. The 3B checkpoint is not included in this page. The slider replays measured counts from the lab.</p></div>
+  </section>
+  <section id="writing" aria-label="Free text" hidden>
+    <div class="sectionhead"><div><h2>What happens beyond four choices?</h2><p>Short subject lines · 512 training requests · 192 held-out requests</p></div></div>
+    <div class="twocol major">
+      <article class="panel">
+        <div class="inline"><h3>Continue a subject line</h3><span class="local"><i></i> In this browser</span></div>
+        <label class="wide-select" for="subject-id">Request with a recorded answer</label>
+        <select id="subject-id" aria-label="Recorded request"></select>
+        <label class="rowlabel" for="subject-input">Customer request <span class="micro" id="subject-size"></span></label>
+        <input type="text" id="subject-input" maxlength="94" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="subject-privacy">
+        <p class="micro" id="subject-privacy">Edit the request to try your own example. Only the two local models run on new text.</p>
+        <div role="alert" id="subject-alert" hidden></div>
+        <div id="subject-output" aria-live="polite">
+          <div id="service-sample"><div class="rowlabel">SmolLM3 · recorded subject</div><blockquote id="subject-answer"></blockquote></div>
+          <div class="rowlabel">Small release · live prefix</div>
+          <div class="symbols" id="subject-base"></div>
+          <div class="rowlabel">Theta reconstruction · live prefix</div>
+          <div class="symbols" id="subject-decoded"></div>
+          <p class="micro">Each cell is one byte. A dot between letters represents a space. Other nonprinting values are hexadecimal. Both models start from the request alone and choose their own next 12 bytes or stop earlier.</p>
+          <p id="subject-local" class="micro"></p>
+        </div>
+      </article>
+      <article class="panel">
+        <h3>How the two tests differ</h3>
+        <p>The first test gives each model the correct subject prefix before every prediction. The second lets each model keep its own choices. A single early change can shift the rest of the text.</p>
+        <div class="rowlabel">Receiver compared with SmolLM3</div>
+        <div class="statbars" id="subject-teacher-bars"></div>
+        <div class="rowlabel">Theta reconstruction compared with the release</div>
+        <div class="statbars" id="subject-release-bars"></div>
+        <p class="micro">The bars use recorded PyTorch results for all 192 requests. A top-byte match counts individual positions. A prefix match requires the entire 12-byte continuation to agree, including any earlier stop.</p>
+      </article>
+    </div>
+    <div class="takeaway"><div class="eyebrow">Interpretation</div><p id="subject-note"></p></div>
+    <div class="notes"><h3>A separate training run</h3>
+      <p>We asked SmolLM3 to write a short email subject using its full vocabulary. It chose the highest-scoring token until the end token or a 12-token limit. A second small transformer learned from the requests and up to 32 UTF-8 bytes of each reply plus a stop marker. It never saw SmolLM3’s hidden states.</p>
+      <p id="subject-forms"></p>
+      <p id="subject-overlap"></p>
+      <div class="tablewrap"><table><thead><tr><th>Compared with SmolLM3</th><th>Top byte</th><th>Matching prefixes</th></tr></thead><tbody id="writing-table"></tbody></table></div>
+      <p class="micro">The n-gram control uses at most four prior response bytes. The nearest-ticket control copies the response from a training request with the closest Qwen3 embedding. Exact prefix matches are a strict imitation measure. They say little about meaning or writing quality.</p>
+      <details class="fine"><summary>Inspect the two local weight digests</summary>
+        <div class="hash-label">Small subject model</div><code class="digest" id="subject-ref-hash"></code>
+        <div class="hash-label">Theta reconstruction</div><code class="digest" id="subject-new-hash"></code>
+        <p class="micro" id="subject-js-note"></p>
+      </details>
+    </div>
+  </section>
+  <details class="sources">
+    <summary>Methods and selected sources</summary>
+    <p>All exchanges stayed on a private loopback connection. The routing service restricted SmolLM3 to one of four next tokens. The subject-line experiment used its full vocabulary. The receiver fit a local ridge regression head on paired requests and replies. Theta-3B encoded the readout matrices and two complete small language models. It never interpreted packets as weights.</p>
+    <div id="papers"></div>
+    <p class="micro">The research report and Python lab contain the full source index, raw measurements, controls, limitations and reproduction instructions. Source links open external sites only when selected.</p>
+  </details>
+</main>
+<footer class="wrap"><div>Local experiment &nbsp; / &nbsp; Theta-3B and SmolLM3-3B <a class="checksum" href="/checksums" data-online target="_blank" rel="noopener">File checksums <svg aria-hidden="true" width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.8 11.2L11.2 2.8M3.3 2.8H11.2V10.7"/></svg></a></div><a href="#experiment">Back to experiments ↑</a></footer>
+<script type="application/json" id="measurements">@@DATA@@</script>
+@@MODELS@@
+<script>@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>
